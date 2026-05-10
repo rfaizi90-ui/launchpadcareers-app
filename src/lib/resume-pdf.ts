@@ -4,11 +4,17 @@ export async function downloadElementAsPdf(el: HTMLElement, filename: string) {
     import("jspdf"),
   ]);
 
+  const width = el.scrollWidth || el.offsetWidth || 816;
+  const height = el.scrollHeight || el.offsetHeight;
   const canvas = await html2canvas(el, {
     scale: 2,
     useCORS: true,
     backgroundColor: "#ffffff",
     logging: false,
+    width,
+    height,
+    windowWidth: width,
+    windowHeight: height,
   });
 
   const imgData = canvas.toDataURL("image/jpeg", 0.98);
