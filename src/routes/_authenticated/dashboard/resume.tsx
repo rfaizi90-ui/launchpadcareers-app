@@ -348,7 +348,7 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
           {parsing ? "Parsing your resume…" : "Import resume"}
         </Button>
 
-        <div className="flex items-center gap-2 ml-auto">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:ml-auto">
           <span className="text-xs text-muted-foreground hidden sm:inline">Template:</span>
           {TEMPLATES.map((t) => (
             <button key={t.id} onClick={() => setTemplate(t.id)}
@@ -362,9 +362,9 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
         </div>
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Segmented value={tab} onChange={setTab} options={[{ value: "edit", label: "Edit" }, { value: "preview", label: "Preview" }]} />
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" onClick={onDownload} disabled={downloading}>
             {downloading ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />} Download PDF
           </Button>
