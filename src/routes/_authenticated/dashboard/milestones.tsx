@@ -44,7 +44,7 @@ function Milestones() {
   if (!premium) {
     return (
       <div className="p-4 md:p-8 max-w-2xl mx-auto text-center">
-        <BookHeart className="size-12 mx-auto text-primary mb-4" />
+        <img src="/brand/spot/stars.svg" alt="" className="size-28 mx-auto mb-5 select-none" draggable={false} />
         <h1 className="text-3xl font-semibold">Career memory bank</h1>
         <p className="text-muted-foreground mt-2 mb-6">Build a private bank of your achievements. Premium feature.</p>
         <a href="/dashboard/settings"><Button>Upgrade to premium</Button></a>
@@ -70,7 +70,12 @@ function Milestones() {
         <Button onClick={add}>Add milestone</Button>
       </div>
       <div className="grid gap-3">
-        {items.length === 0 && <p className="text-center text-muted-foreground py-8">No milestones yet.</p>}
+        {items.length === 0 && (
+          <div className="rounded-2xl border border-dashed border-border p-10 text-center text-muted-foreground" style={{ background: "var(--gradient-card)" }}>
+            <img src="/brand/spot/stars.svg" alt="" className="size-20 mx-auto mb-3 select-none opacity-90" draggable={false} />
+            <p>No milestones yet — add your first win above.</p>
+          </div>
+        )}
         {items.map((m) => (
           <div key={m.id} className="rounded-xl border border-border p-4 flex justify-between gap-4">
             <div className="min-w-0">

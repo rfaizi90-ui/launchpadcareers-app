@@ -49,7 +49,7 @@ function Apply() {
   if (!premium) {
     return (
       <div className="p-4 md:p-8 max-w-2xl mx-auto text-center">
-        <MessageSquareQuote className="size-12 mx-auto text-primary mb-4" />
+        <img src="/brand/spot/chat-bubble.svg" alt="" className="size-28 mx-auto mb-5 select-none" draggable={false} />
         <h1 className="text-3xl font-semibold">Response generator</h1>
         <p className="text-muted-foreground mt-2 mb-6">Draft honest, milestone-grounded answers to application questions. Premium feature.</p>
         <Link to="/dashboard/settings"><Button>Upgrade to premium</Button></Link>

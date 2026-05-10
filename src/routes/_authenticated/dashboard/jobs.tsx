@@ -200,9 +200,9 @@ function Jobs() {
       </form>
 
       {jobs.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border p-16 text-center text-muted-foreground">
-          <Briefcase className="size-10 mx-auto mb-4 opacity-50" />
-          <p>No jobs yet. Use the filters above and click <strong>Search jobs</strong>.</p>
+        <div className="rounded-2xl border border-dashed border-border p-12 text-center text-muted-foreground">
+          <img src="/brand/spot/search.svg" alt="" className="size-24 mx-auto mb-4 select-none" draggable={false} />
+          <p>No jobs yet. Tweak the filters above and hit <strong className="text-foreground">Search jobs</strong>.</p>
         </div>
       ) : (
         <div className="grid gap-4">

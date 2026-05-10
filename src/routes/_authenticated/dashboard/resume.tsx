@@ -145,10 +145,10 @@ function LibraryView({ loading, resumes, baseResume, onSetupBase, onTailor, onEd
 
   if (!baseResume) {
     return (
-      <div className="rounded-2xl border border-dashed border-border p-16 text-center" style={{ background: "var(--gradient-card)" }}>
-        <FileText className="size-12 mx-auto mb-4 text-muted-foreground" />
+      <div className="rounded-2xl border border-dashed border-border p-12 text-center" style={{ background: "var(--gradient-card)" }}>
+        <img src="/brand/spot/resume.svg" alt="" className="size-28 mx-auto mb-4 select-none" draggable={false} />
         <h2 className="text-xl font-semibold mb-2">Start by building your base resume</h2>
-        <p className="text-sm text-muted-foreground mb-6">Your base resume is the source of truth. Tailored versions for specific jobs will branch off it.</p>
+        <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto">Your base resume is the source of truth. Tailored versions for specific jobs will branch off it.</p>
         <Button onClick={onSetupBase}><Plus className="size-4" /> Set up base resume</Button>
       </div>
     );
