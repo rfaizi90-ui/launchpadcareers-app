@@ -67,7 +67,6 @@ function SalaryEstimator() {
     <div className="p-4 md:p-8 max-w-4xl mx-auto">
       <div className="flex items-center gap-3 mb-2">
         <h1 className="text-3xl font-semibold tracking-tight font-serif">Salary Estimator</h1>
-        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md bg-[var(--sun)] text-cream">Beta</span>
         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md border-2 border-ink bg-butter">Premium</span>
       </div>
       <p className="text-muted-foreground mb-8">
