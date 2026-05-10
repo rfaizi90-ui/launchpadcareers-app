@@ -1,0 +1,67 @@
+import { createFileRoute, Link, useNavigate, redirect } from "@tanstack/react-router";
+import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
+import { Sparkles } from "lucide-react";
+
+export const Route = createFileRoute("/login")({
+  component: Login,
+  beforeLoad: async () => {
+    if (typeof window === "undefined") return;
+    const { data } = await supabase.auth.getSession();
+    if (data.session) throw redirect({ to: "/dashboard/jobs" });
+  },
+  head: () => ({ meta: [{ title: "Sign in — JobMatch" }] }),
+});
+
+function Login() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    setLoading(false);
+    if (error) return toast.error(error.message);
+    toast.success("Welcome back!");
+    navigate({ to: "/dashboard/jobs" });
+  };
+
+  return (
+    <AuthShell title="Welcome back" subtitle="Sign in to your JobMatch account">
+      <form onSubmit={submit} className="space-y-4">
+        <div className="space-y-2"><Label htmlFor="email">Email</Label><Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+        <div className="space-y-2"><Label htmlFor="pw">Password</Label><Input id="pw" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+        <Button type="submit" className="w-full" disabled={loading}>{loading ? "Signing in…" : "Sign in"}</Button>
+      </form>
+      <p className="text-center text-sm text-muted-foreground mt-6">No account? <Link to="/signup" className="text-primary hover:underline">Create one</Link></p>
+    </AuthShell>
+  );
+}
+
+export function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
+  return (
+    <div className="min-h-screen bg-background grid md:grid-cols-2">
+      <div className="hidden md:flex flex-col justify-between p-12" style={{ background: "var(--gradient-hero)" }}>
+        <Link to="/" className="flex items-center gap-2 text-primary-foreground font-semibold"><Sparkles className="size-5" />JobMatch</Link>
+        <div className="text-primary-foreground">
+          <p className="text-2xl font-medium leading-snug max-w-sm">"Stopped sending the same generic resume. Started getting interviews."</p>
+          <p className="mt-3 text-sm opacity-80">— A JobMatch user</p>
+        </div>
+      </div>
+      <div className="flex items-center justify-center p-8">
+        <div className="w-full max-w-sm">
+          <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+          <p className="text-sm text-muted-foreground mt-1 mb-8">{subtitle}</p>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
