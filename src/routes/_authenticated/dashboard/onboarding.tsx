@@ -1,0 +1,97 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/_authenticated/dashboard/onboarding")({ component: Onboarding });
+
+function Onboarding() {
+  const nav = useNavigate();
+  const [step, setStep] = useState(1);
+  const [form, setForm] = useState({ full_name: "", target_titles: "", seniority: "mid", location_preference: "", remote_preference: "any", salary_min: 80000, salary_max: 150000, industries: "", skills: "" });
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => { (async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    const { data: p } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+    if (p?.full_name) setForm((f) => ({ ...f, full_name: p.full_name || "" }));
+  })(); }, []);
+
+  const set = (k: string, v: any) => setForm((f) => ({ ...f, [k]: v }));
+
+  const finish = async () => {
+    setSaving(true);
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    const { error } = await supabase.from("profiles").update({
+      full_name: form.full_name,
+      target_titles: form.target_titles.split(",").map((s) => s.trim()).filter(Boolean),
+      seniority: form.seniority as any,
+      location_preference: form.location_preference,
+      remote_preference: form.remote_preference as any,
+      salary_min: Number(form.salary_min), salary_max: Number(form.salary_max),
+      industries: form.industries.split(",").map((s) => s.trim()).filter(Boolean),
+      skills: form.skills.split(",").map((s) => s.trim()).filter(Boolean),
+      onboarded: true,
+    }).eq("id", user.id);
+    setSaving(false);
+    if (error) return toast.error(error.message);
+    toast.success("Profile saved!");
+    nav({ to: "/dashboard/jobs" });
+  };
+
+  return (
+    <div className="p-8 max-w-2xl mx-auto">
+      <div className="mb-8">
+        <div className="h-1.5 bg-muted rounded-full overflow-hidden">
+          <div className="h-full bg-primary transition-all" style={{ width: `${(step / 3) * 100}%` }} />
+        </div>
+        <p className="text-xs text-muted-foreground mt-2">Step {step} of 3</p>
+      </div>
+      <div className="rounded-2xl border border-border p-8" style={{ background: "var(--gradient-card)" }}>
+        {step === 1 && (
+          <div className="space-y-4">
+            <h1 className="text-2xl font-semibold">About you</h1>
+            <div><Label>Full name</Label><Input value={form.full_name} onChange={(e) => set("full_name", e.target.value)} /></div>
+            <div><Label>Target job titles (comma separated)</Label><Input placeholder="Product Manager, Senior PM" value={form.target_titles} onChange={(e) => set("target_titles", e.target.value)} /></div>
+            <div><Label>Seniority</Label>
+              <select className="w-full h-10 rounded-md border border-input bg-input px-3" value={form.seniority} onChange={(e) => set("seniority", e.target.value)}>
+                {["junior","mid","senior","lead","executive"].map((s) => <option key={s} value={s}>{s}</option>)}
+              </select>
+            </div>
+          </div>
+        )}
+        {step === 2 && (
+          <div className="space-y-4">
+            <h1 className="text-2xl font-semibold">Location & comp</h1>
+            <div><Label>Preferred location</Label><Input placeholder="San Francisco" value={form.location_preference} onChange={(e) => set("location_preference", e.target.value)} /></div>
+            <div><Label>Remote preference</Label>
+              <select className="w-full h-10 rounded-md border border-input bg-input px-3" value={form.remote_preference} onChange={(e) => set("remote_preference", e.target.value)}>
+                {["remote","hybrid","onsite","any"].map((s) => <option key={s} value={s}>{s}</option>)}
+              </select>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div><Label>Salary min (USD)</Label><Input type="number" value={form.salary_min} onChange={(e) => set("salary_min", e.target.value)} /></div>
+              <div><Label>Salary max (USD)</Label><Input type="number" value={form.salary_max} onChange={(e) => set("salary_max", e.target.value)} /></div>
+            </div>
+          </div>
+        )}
+        {step === 3 && (
+          <div className="space-y-4">
+            <h1 className="text-2xl font-semibold">Industry & skills</h1>
+            <div><Label>Industries (comma separated)</Label><Input placeholder="SaaS, Fintech" value={form.industries} onChange={(e) => set("industries", e.target.value)} /></div>
+            <div><Label>Skills (comma separated)</Label><Input placeholder="React, SQL, product strategy" value={form.skills} onChange={(e) => set("skills", e.target.value)} /></div>
+          </div>
+        )}
+        <div className="flex justify-between mt-8">
+          <Button variant="ghost" onClick={() => setStep((s) => Math.max(1, s - 1))} disabled={step === 1}>Back</Button>
+          {step < 3 ? <Button onClick={() => setStep((s) => s + 1)}>Continue</Button> : <Button onClick={finish} disabled={saving}>{saving ? "Saving…" : "Finish setup"}</Button>}
+        </div>
+      </div>
+    </div>
+  );
+}

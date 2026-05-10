@@ -1,0 +1,51 @@
+import { createFileRoute, Link, useNavigate, redirect } from "@tanstack/react-router";
+import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
+import { AuthShell } from "./login";
+
+export const Route = createFileRoute("/signup")({
+  component: Signup,
+  beforeLoad: async () => {
+    if (typeof window === "undefined") return;
+    const { data } = await supabase.auth.getSession();
+    if (data.session) throw redirect({ to: "/dashboard/jobs" });
+  },
+  head: () => ({ meta: [{ title: "Sign up — JobMatch" }] }),
+});
+
+function Signup() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    const { error } = await supabase.auth.signUp({
+      email, password,
+      options: { data: { full_name: name }, emailRedirectTo: `${window.location.origin}/dashboard/jobs` },
+    });
+    setLoading(false);
+    if (error) return toast.error(error.message);
+    toast.success("Account created!");
+    navigate({ to: "/dashboard/onboarding" });
+  };
+
+  return (
+    <AuthShell title="Create your account" subtitle="Free forever. No credit card.">
+      <form onSubmit={submit} className="space-y-4">
+        <div className="space-y-2"><Label htmlFor="n">Full name</Label><Input id="n" value={name} onChange={(e) => setName(e.target.value)} required /></div>
+        <div className="space-y-2"><Label htmlFor="e">Email</Label><Input id="e" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+        <div className="space-y-2"><Label htmlFor="p">Password</Label><Input id="p" type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+        <Button type="submit" className="w-full" disabled={loading}>{loading ? "Creating…" : "Create account"}</Button>
+      </form>
+      <p className="text-center text-sm text-muted-foreground mt-6">Already have one? <Link to="/login" className="text-primary hover:underline">Sign in</Link></p>
+    </AuthShell>
+  );
+}
