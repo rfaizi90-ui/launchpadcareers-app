@@ -2,7 +2,7 @@ import type { ResumeData } from "@/lib/resume-types";
 
 export function TwoColumnLeft({ data }: { data: ResumeData }) {
   return (
-    <div className="bg-white text-[#1a1a1a] w-[816px] min-h-[1056px] font-sans text-[12px] leading-relaxed">
+    <div data-resume-template className="bg-white text-[#1a1a1a] w-[816px] min-h-[1056px] font-sans text-[12px] leading-relaxed">
       <header className="px-12 pt-10 pb-6 border-b border-gray-300">
         <h1 className="text-[42px] font-bold leading-tight">{data.name || "Your Name"}</h1>
         <p className="text-[18px] text-gray-700">{data.title}</p>
