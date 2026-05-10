@@ -44,7 +44,13 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           );
         })}
       </nav>
-      <div className="p-3 border-t border-sidebar-border">
+      <div className="relative px-3 pt-3 pb-2 border-t border-sidebar-border overflow-hidden">
+        <img
+          src="/brand/spot/blobs.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -bottom-6 -right-4 w-40 opacity-30"
+        />
         <Button variant="ghost" size="sm" className="w-full justify-start" onClick={signOut}>
           <LogOut className="size-4" /> Sign out
         </Button>
