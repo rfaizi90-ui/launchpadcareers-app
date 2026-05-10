@@ -28,9 +28,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex flex-col h-full bg-sidebar text-sidebar-foreground">
       <Link to="/" onClick={onNavigate} className="flex items-center gap-2 font-serif text-lg font-semibold p-5 border-b border-sidebar-border">
-        <span className="size-8 rounded-full grid place-items-center bg-[var(--sun)] border-2 border-ink">
-          <span className="text-cream font-bold text-sm">L</span>
-        </span>
+        <img src="/favicon.png" alt="Launchpad" className="size-8 rounded-md border-2 border-ink" />
         Launchpad
       </Link>
       <nav className="flex-1 p-3 space-y-1">
@@ -80,9 +78,7 @@ export function MobileTopBar() {
         </SheetContent>
       </Sheet>
       <Link to="/" className="flex items-center gap-2 font-serif font-semibold">
-        <span className="size-7 rounded-full grid place-items-center bg-[var(--sun)] border-2 border-ink">
-          <span className="text-cream font-bold text-xs">L</span>
-        </span>
+        <img src="/favicon.png" alt="Launchpad" className="size-7 rounded-md border-2 border-ink" />
         {current?.label || "Launchpad"}
       </Link>
     </div>
