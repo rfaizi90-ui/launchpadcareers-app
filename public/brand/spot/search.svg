@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Magnifying glass over job card">
+<title>Job search spot illustration</title>
+<desc>A magnifying glass inspecting a job listing card.</desc>
+
+<rect x="24" y="54" width="120" height="100" rx="8" fill="#0F0F0F" opacity="0.12"/>
+<rect x="20" y="50" width="120" height="100" rx="8" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="2.5"/>
+
+<rect x="32" y="64" width="60" height="6" rx="3" fill="#FF4F2E"/>
+<rect x="32" y="78" width="80" height="3" rx="1.5" fill="#0F0F0F" opacity="0.4"/>
+<rect x="32" y="86" width="70" height="3" rx="1.5" fill="#0F0F0F" opacity="0.4"/>
+
+<rect x="32" y="104" width="44" height="16" rx="8" fill="#7AE2BC" stroke="#0F0F0F" stroke-width="2"/>
+<text x="54" y="115" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="700" fill="#0F0F0F">Match</text>
+
+<rect x="84" y="104" width="32" height="16" rx="8" fill="#FFD96F" stroke="#0F0F0F" stroke-width="2"/>
+
+<rect x="32" y="132" width="50" height="3" rx="1.5" fill="#0F0F0F" opacity="0.4"/>
+
+<circle cx="130" cy="130" r="50" fill="#FFF5DC" opacity="0.55" stroke="#0F0F0F" stroke-width="3"/>
+<circle cx="130" cy="130" r="50" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.6"/>
+<line x1="167" y1="167" x2="190" y2="190" stroke="#0F0F0F" stroke-width="8" stroke-linecap="round"/>
+<line x1="167" y1="167" x2="186" y2="186" stroke="#FFD96F" stroke-width="3" stroke-linecap="round"/>
+
+<path d="M 130 110 L 134 124 L 148 128 L 134 132 L 130 146 L 126 132 L 112 128 L 126 124 Z" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2" stroke-linejoin="round"/>
+</svg>

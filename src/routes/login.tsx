@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { Sparkles } from "lucide-react";
 import { GoogleButton, OrDivider } from "@/components/GoogleButton";
 
 export const Route = createFileRoute("/login")({
@@ -15,7 +14,7 @@ export const Route = createFileRoute("/login")({
     const { data } = await supabase.auth.getSession();
     if (data.session) throw redirect({ to: "/dashboard/jobs" });
   },
-  head: () => ({ meta: [{ title: "Sign in — JobMatch" }] }),
+  head: () => ({ meta: [{ title: "Sign in — Launchpad" }] }),
 });
 
 function Login() {
@@ -35,7 +34,7 @@ function Login() {
   };
 
   return (
-    <AuthShell title="Welcome back" subtitle="Sign in to your JobMatch account">
+    <AuthShell title="Welcome back" subtitle="Sign in to your Launchpad account">
       <GoogleButton label="Sign in with Google" />
       <OrDivider />
       <form onSubmit={submit} className="space-y-4">
@@ -50,17 +49,23 @@ function Login() {
 
 export function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-background grid md:grid-cols-2">
-      <div className="hidden md:flex flex-col justify-between p-12" style={{ background: "var(--gradient-hero)" }}>
-        <Link to="/" className="flex items-center gap-2 text-primary-foreground font-semibold"><Sparkles className="size-5" />JobMatch</Link>
-        <div className="text-primary-foreground">
-          <p className="text-2xl font-medium leading-snug max-w-sm">"Stopped sending the same generic resume. Started getting interviews."</p>
-          <p className="mt-3 text-sm opacity-80">— A JobMatch user</p>
+    <div className="min-h-screen bg-cream grid md:grid-cols-2">
+      <div className="hidden md:flex flex-col justify-between p-12 bg-[var(--deep-space)] text-cream relative overflow-hidden border-r-2 border-ink">
+        <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold relative z-10">
+          <span className="size-8 rounded-full grid place-items-center bg-[var(--sun)] border-2 border-ink">
+            <span className="text-cream font-bold text-sm">L</span>
+          </span>
+          Launchpad
+        </Link>
+        <img src="/brand/mascot/astro-floating.svg" alt="" className="absolute right-0 bottom-0 w-[420px] opacity-95 animate-bob" aria-hidden />
+        <div className="relative z-10">
+          <p className="font-serif text-3xl font-medium leading-snug max-w-sm">"Stopped sending generic resumes. Started getting interviews."</p>
+          <p className="mt-3 text-sm opacity-75">— A Launchpad user</p>
         </div>
       </div>
       <div className="flex items-center justify-center p-8">
         <div className="w-full max-w-sm">
-          <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+          <h1 className="font-serif text-3xl font-semibold tracking-tight">{title}</h1>
           <p className="text-sm text-muted-foreground mt-1 mb-8">{subtitle}</p>
           {children}
         </div>

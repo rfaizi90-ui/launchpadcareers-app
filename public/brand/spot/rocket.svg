@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" role="img" aria-label="Rocket launching">
+<title>Rocket spot illustration</title>
+<desc>A friendly rocket with porthole, fins, and exhaust flames.</desc>
+
+<path d="M 78 180 Q 80 196 86 218 Q 90 200 92 180 Z" fill="#FFD96F" stroke="#0F0F0F" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 90 180 Q 92 200 100 222 Q 106 200 102 180 Z" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 100 180 Q 102 196 106 216 Q 110 200 110 180 Z" fill="#FFB7C5" stroke="#0F0F0F" stroke-width="2" stroke-linejoin="round"/>
+
+<path d="M 60 130 L 70 180 L 80 180 L 80 130 Z" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 120 130 L 110 180 L 100 180 L 100 130 Z" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+
+<path d="M 70 50 Q 90 18 110 50 L 110 180 L 70 180 Z" fill="#FFF5DC" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+
+<rect x="70" y="100" width="40" height="6" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2"/>
+<rect x="70" y="140" width="40" height="4" fill="#FFD96F" stroke="#0F0F0F" stroke-width="2"/>
+
+<circle cx="90" cy="76" r="15" fill="#4DC3E8" stroke="#0F0F0F" stroke-width="2.5"/>
+<circle cx="90" cy="76" r="10" fill="#1B3A4B"/>
+<circle cx="93" cy="73" r="3.5" fill="#FFFFFF" opacity="0.65"/>
+
+<path d="M 28 58 L 32 66 L 40 68 L 32 70 L 28 78 L 24 70 L 16 68 L 24 66 Z" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M 152 82 L 154 88 L 160 90 L 154 92 L 152 98 L 150 92 L 144 90 L 150 88 Z" fill="#FFB7C5" stroke="#0F0F0F" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="38" cy="138" r="3.5" fill="#7AE2BC" stroke="#0F0F0F" stroke-width="1.5"/>
+<circle cx="148" cy="156" r="4" fill="#4DC3E8" stroke="#0F0F0F" stroke-width="1.5"/>
+</svg>

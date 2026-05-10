@@ -1,30 +1,38 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Briefcase, FileText, MessageSquareQuote, Sparkles, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Landing,
   head: () => ({
     meta: [
-      { title: "JobMatch — AI copilot for job seekers" },
-      { name: "description", content: "Find roles that actually fit, tailor your resume to each job, and draft application responses that sound like you. Powered by AI." },
+      { title: "Launchpad — Your career launchpad" },
+      { name: "description", content: "Find roles that fit. Tailor your resume in a click. Send applications that sound like you — not a robot." },
+      { property: "og:title", content: "Launchpad — Your career launchpad" },
+      { property: "og:description", content: "Find roles that fit. Tailor your resume in a click. Send applications that sound like you." },
     ],
   }),
 });
 
+function Logo() {
+  return (
+    <Link to="/" className="flex items-center gap-2 font-serif font-semibold text-xl tracking-tight">
+      <span className="size-9 rounded-full grid place-items-center bg-[var(--sun)] border-2 border-ink">
+        <span className="text-cream font-bold text-sm">L</span>
+      </span>
+      Launchpad
+    </Link>
+  );
+}
+
 function Nav() {
   return (
-    <header className="sticky top-0 z-30 backdrop-blur bg-background/70 border-b border-border">
+    <header className="sticky top-0 z-30 backdrop-blur bg-cream/85 border-b-2 border-ink">
       <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
-          <span className="size-7 rounded-lg grid place-items-center" style={{ background: "var(--gradient-hero)" }}>
-            <Sparkles className="size-4 text-primary-foreground" />
-          </span>
-          JobMatch
-        </Link>
-        <nav className="flex items-center gap-6 text-sm">
-          <Link to="/pricing" className="text-muted-foreground hover:text-foreground transition">Pricing</Link>
-          <Link to="/login" className="text-muted-foreground hover:text-foreground transition">Sign in</Link>
+        <Logo />
+        <nav className="flex items-center gap-6 text-sm font-medium">
+          <Link to="/pricing" className="hover:text-[var(--sun)] transition">Pricing</Link>
+          <Link to="/login" className="hover:text-[var(--sun)] transition hidden sm:inline">Sign in</Link>
           <Button asChild size="sm">
             <Link to="/signup">Get started</Link>
           </Button>
@@ -37,59 +45,126 @@ function Nav() {
 function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <div className="absolute inset-0 -z-10 opacity-30" style={{ background: "radial-gradient(60% 50% at 50% 0%, oklch(0.65 0.19 255 / 0.4), transparent 70%)" }} />
-      <div className="container mx-auto px-6 pt-24 pb-20 text-center max-w-4xl">
-        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs text-muted-foreground">
-          <Sparkles className="size-3 text-primary" />
-          AI-powered job seeker platform
-        </span>
-        <h1 className="mt-6 text-5xl md:text-6xl font-semibold tracking-tight leading-[1.05]">
-          Land the right role.
-          <br />
-          <span className="bg-clip-text text-transparent" style={{ backgroundImage: "var(--gradient-hero)" }}>
-            Without the busywork.
+      {/* decorative blobs */}
+      <div className="pointer-events-none absolute -top-10 -left-20 w-[420px] opacity-60 animate-drift" aria-hidden>
+        <img src="/brand/spot/blobs.svg" alt="" className="w-full" />
+      </div>
+      <div className="pointer-events-none absolute top-40 -right-16 w-72 opacity-70 animate-drift" style={{ animationDelay: "1.4s" }} aria-hidden>
+        <img src="/brand/spot/stars.svg" alt="" className="w-full" />
+      </div>
+
+      <div className="container mx-auto px-6 pt-20 pb-24 grid md:grid-cols-2 gap-10 items-center relative">
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-butter px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+            ✦ Your career launchpad
           </span>
-        </h1>
-        <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-          JobMatch finds jobs that actually fit, rewrites your resume for each one, and helps you draft application responses that sound like you — not a robot.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button asChild size="lg" className="shadow-[var(--shadow-glow)]">
-            <Link to="/signup">Start free <ArrowRight className="size-4" /></Link>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link to="/pricing">See pricing</Link>
-          </Button>
+          <h1 className="mt-6 font-serif text-5xl md:text-6xl font-semibold tracking-tight leading-[1.02]">
+            Land the role
+            <br />
+            you actually
+            <span className="relative inline-block ml-3">
+              <span className="relative z-10">want.</span>
+              <span className="absolute inset-x-0 bottom-1 h-3 bg-[var(--bloom)] -z-0" aria-hidden />
+            </span>
+          </h1>
+          <p className="mt-6 text-lg text-ink/75 max-w-lg leading-relaxed">
+            Launchpad finds jobs that fit, rewrites your resume for each one, and helps you draft applications that sound like a real human — not an algorithm.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild size="lg" className="shadow-[var(--shadow-card)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[var(--shadow-card-lg)] transition-all">
+              <Link to="/signup">Start free <ArrowRight className="size-4" /></Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="bg-cream border-2 border-ink shadow-[var(--shadow-card-sm)]">
+              <Link to="/pricing">See pricing</Link>
+            </Button>
+          </div>
+          <p className="mt-4 text-sm text-ink/60">Free forever plan. No credit card.</p>
+        </div>
+
+        <div className="relative grid place-items-center">
+          <div className="absolute inset-0 m-auto size-[360px] rounded-full bg-[var(--sky)] border-2 border-ink" aria-hidden />
+          <img
+            src="/brand/mascot/astro-floating.svg"
+            alt="Astro the astronaut, floating in space"
+            className="relative w-[420px] max-w-full animate-bob"
+          />
         </div>
       </div>
     </section>
   );
 }
 
-function Feature({ icon: Icon, eyebrow, title, body }: { icon: typeof Briefcase; eyebrow: string; title: string; body: string }) {
+function FeatureCard({ spot, eyebrow, title, body, tint }: { spot: string; eyebrow: string; title: string; body: string; tint: string }) {
   return (
-    <div className="rounded-2xl border border-border p-8" style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-card)" }}>
-      <div className="size-10 rounded-xl grid place-items-center mb-5" style={{ background: "var(--gradient-hero)" }}>
-        <Icon className="size-5 text-primary-foreground" />
+    <article className="brand-card p-7 flex flex-col">
+      <div className="rounded-xl border-2 border-ink p-4 mb-5 grid place-items-center" style={{ background: tint }}>
+        <img src={spot} alt="" className="h-32" />
       </div>
-      <p className="text-xs uppercase tracking-wider text-primary mb-2">{eyebrow}</p>
-      <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
-      <p className="mt-3 text-muted-foreground leading-relaxed">{body}</p>
-    </div>
+      <p className="text-xs font-bold uppercase tracking-wider text-[var(--sun)]">{eyebrow}</p>
+      <h3 className="mt-2 font-serif text-2xl font-semibold tracking-tight">{title}</h3>
+      <p className="mt-3 text-ink/70 leading-relaxed text-[0.95rem]">{body}</p>
+    </article>
   );
 }
 
 function Features() {
   return (
     <section className="container mx-auto px-6 py-20">
-      <div className="text-center max-w-2xl mx-auto mb-12">
-        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Three layers, one workflow</h2>
-        <p className="mt-3 text-muted-foreground">Each feature builds on the last — from finding roles to landing them.</p>
+      <div className="max-w-2xl mb-12">
+        <p className="text-xs font-bold uppercase tracking-wider text-[var(--sun)]">How it works</p>
+        <h2 className="mt-2 font-serif text-4xl md:text-5xl font-semibold tracking-tight">Three tools. One smoother search.</h2>
       </div>
       <div className="grid md:grid-cols-3 gap-6">
-        <Feature icon={Briefcase} eyebrow="Layer 1" title="Job dashboard" body="Set your profile once. We pull fresh listings, score every one for fit, and send a daily digest of the best matches." />
-        <Feature icon={FileText} eyebrow="Layer 2" title="Resume tailoring" body="Paste your base resume and pick a job. Get a tailored version with reordered bullets, integrated keywords, and a sharper summary — without fabrication." />
-        <Feature icon={MessageSquareQuote} eyebrow="Layer 3 · Premium" title="Application responses" body="Build a memory bank of your real achievements. We draw from it to write 150-250 word responses that sound like a sharp, self-aware professional — not AI." />
+        <FeatureCard
+          spot="/brand/spot/search.svg"
+          eyebrow="Find"
+          title="Jobs that actually fit"
+          body="Tell us what you're after. We pull fresh listings, score every one for fit, and send a digest of the best matches."
+          tint="var(--butter)"
+        />
+        <FeatureCard
+          spot="/brand/spot/resume.svg"
+          eyebrow="Tailor"
+          title="A resume per role"
+          body="Pick a job, get a sharper resume — reordered bullets, integrated keywords, a tighter summary. No fabrication."
+          tint="var(--mint)"
+        />
+        <FeatureCard
+          spot="/brand/spot/chat-bubble.svg"
+          eyebrow="Reply"
+          title="Replies that sound like you"
+          body="Build a memory bank of real wins. Launchpad uses it to draft 150–250 word answers that read like a thoughtful human."
+          tint="var(--bloom)"
+        />
+      </div>
+    </section>
+  );
+}
+
+function Showcase() {
+  return (
+    <section className="bg-[var(--deep-space)] text-cream border-y-2 border-ink relative overflow-hidden">
+      <div className="container mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+        <div className="relative grid place-items-center order-2 md:order-1">
+          <div className="absolute inset-0 m-auto size-[300px] rounded-full bg-[var(--butter)]" aria-hidden />
+          <img src="/brand/mascot/astro-laptop.svg" alt="Astro typing on a laptop" className="relative w-[340px] animate-bob" />
+        </div>
+        <div className="order-1 md:order-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--butter)]">Your unfair advantage</p>
+          <h2 className="mt-2 font-serif text-4xl md:text-5xl font-semibold tracking-tight">Built for the messy middle of the job hunt.</h2>
+          <ul className="mt-6 space-y-3 text-cream/85 text-[1.05rem]">
+            {[
+              "Stop tweaking the same resume at midnight.",
+              "Stop ghosting promising listings because you're tired.",
+              "Stop sending applications that sound like everyone else.",
+            ].map((t) => (
+              <li key={t} className="flex gap-3"><Check className="size-5 text-[var(--mint)] mt-1 shrink-0" />{t}</li>
+            ))}
+          </ul>
+          <Button asChild size="lg" className="mt-8 bg-[var(--sun)] text-cream border-2 border-ink shadow-[var(--shadow-card)]">
+            <Link to="/signup">Try it free <ArrowRight className="size-4" /></Link>
+          </Button>
+        </div>
       </div>
     </section>
   );
@@ -98,23 +173,27 @@ function Features() {
 function PricingTeaser() {
   return (
     <section className="container mx-auto px-6 py-20">
+      <div className="text-center max-w-xl mx-auto mb-10">
+        <p className="text-xs font-bold uppercase tracking-wider text-[var(--sun)]">Pricing</p>
+        <h2 className="mt-2 font-serif text-4xl md:text-5xl font-semibold tracking-tight">Free to start. Worth it to stay.</h2>
+      </div>
       <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <div className="rounded-2xl border border-border p-8 bg-card">
-          <p className="text-sm text-muted-foreground">Free</p>
-          <p className="text-3xl font-semibold mt-1">$0<span className="text-base text-muted-foreground font-normal">/forever</span></p>
+        <div className="brand-card p-8">
+          <p className="text-sm font-semibold">Free</p>
+          <p className="font-serif text-4xl font-semibold mt-1">$0<span className="text-base font-sans text-ink/60 font-normal">/forever</span></p>
           <ul className="mt-6 space-y-2 text-sm">
-            {["Job dashboard with AI scoring", "Daily email digest", "3 resume tailors per month"].map((f) => (
-              <li key={f} className="flex gap-2"><Check className="size-4 text-success mt-0.5" />{f}</li>
+            {["Job search with AI scoring", "Daily, weekly or monthly digest", "3 resume tailors per month"].map((f) => (
+              <li key={f} className="flex gap-2"><Check className="size-4 text-[var(--sun)] mt-0.5" />{f}</li>
             ))}
           </ul>
         </div>
-        <div className="rounded-2xl border border-primary/40 p-8 relative" style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-glow)" }}>
-          <span className="absolute -top-3 left-8 text-xs px-3 py-1 rounded-full bg-primary text-primary-foreground">Premium</span>
-          <p className="text-sm text-muted-foreground">Premium</p>
-          <p className="text-3xl font-semibold mt-1">$19<span className="text-base text-muted-foreground font-normal">/month</span></p>
+        <div className="brand-card p-8 relative bg-[var(--butter)]">
+          <span className="absolute -top-3 left-8 text-xs px-3 py-1 rounded-full bg-[var(--sun)] text-cream border-2 border-ink font-semibold">Premium</span>
+          <p className="text-sm font-semibold">Premium</p>
+          <p className="font-serif text-4xl font-semibold mt-1">$19<span className="text-base font-sans text-ink/70 font-normal">/month</span></p>
           <ul className="mt-6 space-y-2 text-sm">
-            {["Everything in Free", "Unlimited resume tailoring", "AI application responses", "Career memory bank", "Priority job refresh"].map((f) => (
-              <li key={f} className="flex gap-2"><Check className="size-4 text-success mt-0.5" />{f}</li>
+            {["Everything in Free", "Unlimited resume tailoring", "AI application replies", "Career memory bank", "Priority job refresh"].map((f) => (
+              <li key={f} className="flex gap-2"><Check className="size-4 text-ink mt-0.5" />{f}</li>
             ))}
           </ul>
           <Button asChild className="mt-6 w-full" size="lg"><Link to="/signup">Start free trial</Link></Button>
@@ -124,14 +203,32 @@ function PricingTeaser() {
   );
 }
 
+function CTA() {
+  return (
+    <section className="container mx-auto px-6 pb-24">
+      <div className="brand-card p-12 text-center bg-[var(--bloom)] relative overflow-hidden">
+        <img src="/brand/spot/rocket.svg" alt="" className="absolute -right-6 -bottom-6 w-40 opacity-90 hidden md:block" aria-hidden />
+        <h2 className="font-serif text-4xl md:text-5xl font-semibold tracking-tight max-w-xl mx-auto">Ready when you are.</h2>
+        <p className="mt-3 text-ink/75 max-w-md mx-auto">Set up takes about two minutes. Astro will be waiting.</p>
+        <Button asChild size="lg" className="mt-7 shadow-[var(--shadow-card)]">
+          <Link to="/signup">Create your account <ArrowRight className="size-4" /></Link>
+        </Button>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
-    <footer className="border-t border-border mt-10">
-      <div className="container mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-        <p>© {new Date().getFullYear()} JobMatch</p>
+    <footer className="border-t-2 border-ink bg-cream">
+      <div className="container mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+        <div className="flex items-center gap-2 text-ink/70">
+          <span className="size-6 rounded-full bg-[var(--sun)] border-2 border-ink" />
+          © {new Date().getFullYear()} Launchpad
+        </div>
         <div className="flex gap-6">
-          <Link to="/pricing" className="hover:text-foreground">Pricing</Link>
-          <Link to="/login" className="hover:text-foreground">Sign in</Link>
+          <Link to="/pricing" className="hover:text-[var(--sun)]">Pricing</Link>
+          <Link to="/login" className="hover:text-[var(--sun)]">Sign in</Link>
         </div>
       </div>
     </footer>
@@ -140,12 +237,14 @@ function Footer() {
 
 function Landing() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-cream text-ink">
       <Nav />
       <main>
         <Hero />
         <Features />
+        <Showcase />
         <PricingTeaser />
+        <CTA />
       </main>
       <Footer />
     </div>

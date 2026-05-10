@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" role="img" aria-label="Astro mascot - floating in space pose">
+<title>Astro - Floating</title>
+<desc>The Launchpad astronaut mascot floating weightlessly with arms out and stars surrounding.</desc>
+
+<path d="M 28 50 L 32 60 L 42 62 L 32 65 L 28 75 L 24 65 L 14 62 L 24 60 Z" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M 245 65 L 248 73 L 256 75 L 248 77 L 245 85 L 242 77 L 234 75 L 242 73 Z" fill="#FFB7C5" stroke="#0F0F0F" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M 30 200 L 33 207 L 40 209 L 33 211 L 30 218 L 27 211 L 20 209 L 27 207 Z" fill="#7AE2BC" stroke="#0F0F0F" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M 240 220 L 243 227 L 250 229 L 243 231 L 240 238 L 237 231 L 230 229 L 237 227 Z" fill="#4DC3E8" stroke="#0F0F0F" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="60" cy="120" r="4" fill="#FFB7C5" stroke="#0F0F0F" stroke-width="1.5"/>
+<circle cx="220" cy="140" r="3.5" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.5"/>
+<circle cx="50" cy="245" r="3" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.5"/>
+
+<g transform="rotate(8 140 140)">
+<rect x="170" y="160" width="22" height="58" rx="4" fill="#7AE2BC" stroke="#0F0F0F" stroke-width="2.5"/>
+<line x1="173" y1="176" x2="189" y2="176" stroke="#0F0F0F" stroke-width="1.2"/>
+<line x1="173" y1="194" x2="189" y2="194" stroke="#0F0F0F" stroke-width="1.2"/>
+
+<path d="M 116 220 L 114 248 Q 114 255 121 255 L 132 254 Q 138 254 138 248 L 138 220 Z" fill="#FFF5DC" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 142 220 L 142 248 Q 142 255 148 256 L 160 256 Q 166 254 166 248 L 164 220 Z" fill="#FFF5DC" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 110 251 Q 110 264 116 264 L 138 263 Q 142 262 142 256 L 142 248 L 110 248 Z" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 138 251 Q 138 264 144 264 L 166 264 Q 170 262 170 256 L 168 248 L 138 248 Z" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+
+<path d="M 96 132 Q 90 154 90 180 L 90 218 Q 90 230 100 230 L 180 230 Q 190 230 190 218 L 190 180 Q 190 154 184 132 Z" fill="#FFF5DC" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="118" y="156" width="44" height="32" rx="4" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2"/>
+<path d="M 140 163 L 144 169 L 144 181 Q 144 183 142 183 L 138 183 Q 136 183 136 181 L 136 169 Z" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M 136 179 L 132 185 L 136 185 Z" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M 144 179 L 148 185 L 144 185 Z" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="90" y1="202" x2="190" y2="202" stroke="#0F0F0F" stroke-width="2"/>
+<rect x="134" y="199" width="12" height="8" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.5"/>
+
+<path d="M 96 144 Q 70 140 60 155 Q 52 170 60 178 L 70 174 Q 78 168 86 162 Q 96 156 100 150 Z" fill="#FFF5DC" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="58" cy="172" r="9" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2.5"/>
+<path d="M 184 144 Q 210 140 220 155 Q 228 170 220 178 L 210 174 Q 202 168 194 162 Q 184 156 180 150 Z" fill="#FFF5DC" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="222" cy="172" r="9" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2.5"/>
+
+<ellipse cx="140" cy="138" rx="44" ry="8" fill="#FFD96F" stroke="#0F0F0F" stroke-width="2.5"/>
+<circle cx="140" cy="92" r="55" fill="#FFF5DC" stroke="#0F0F0F" stroke-width="3"/>
+<path d="M 102 80 Q 102 58 140 54 Q 178 58 178 80 Q 178 110 140 114 Q 102 110 102 80 Z" fill="#4DC3E8" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 110 70 Q 115 60 132 58 Q 134 64 118 76 Z" fill="#FFFFFF" opacity="0.5"/>
+<path d="M 124 84 Q 130 80 136 84" fill="none" stroke="#0F0F0F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M 144 84 Q 150 80 156 84" fill="none" stroke="#0F0F0F" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="121" cy="93" rx="5" ry="2.5" fill="#FFB7C5" opacity="0.75"/>
+<ellipse cx="159" cy="93" rx="5" ry="2.5" fill="#FFB7C5" opacity="0.75"/>
+<path d="M 128 96 Q 140 106 152 96" fill="none" stroke="#0F0F0F" stroke-width="2" stroke-linecap="round"/>
+<line x1="140" y1="37" x2="140" y2="22" stroke="#0F0F0F" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="140" cy="17" r="5" fill="#FFD96F" stroke="#0F0F0F" stroke-width="2"/>
+</g>
+</svg>

@@ -73,18 +73,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "JobMatch — AI copilot for job seekers" },
-      { name: "description", content: "Find roles that fit, tailor your resume, and draft thoughtful application responses with AI." },
-      { property: "og:title", content: "JobMatch — AI copilot for job seekers" },
-      { property: "og:description", content: "Find roles that fit, tailor your resume, and draft thoughtful application responses with AI." },
+      { title: "Launchpad — Your career launchpad" },
+      { name: "description", content: "Find roles that fit. Tailor your resume in a click. Send applications that sound like you." },
+      { property: "og:title", content: "Launchpad — Your career launchpad" },
+      { property: "og:description", content: "Find roles that fit. Tailor your resume in a click. Send applications that sound like you." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "JobMatch — AI copilot for job seekers" },
-      { name: "twitter:description", content: "Find roles that fit, tailor your resume, and draft thoughtful application responses with AI." },
+      { name: "twitter:title", content: "Launchpad — Your career launchpad" },
+      { name: "twitter:description", content: "Find roles that fit. Tailor your resume in a click. Send applications that sound like you." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/9fee4ba6-ec82-4720-9f71-8c02774c8f71/id-preview-d022ee21--35914d02-0e1a-4e52-8d50-076951dc2242.lovable.app-1778406893436.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/9fee4ba6-ec82-4720-9f71-8c02774c8f71/id-preview-d022ee21--35914d02-0e1a-4e52-8d50-076951dc2242.lovable.app-1778406893436.png" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -117,7 +120,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
-      <Toaster position="top-right" theme="dark" />
+      <Toaster position="top-right" theme="light" />
     </QueryClientProvider>
   );
 }

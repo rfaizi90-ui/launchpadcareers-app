@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" role="img" aria-label="Astro mascot in thinking pose">
+<title>Astro - Thinking</title>
+<desc>The Launchpad astronaut in a thoughtful pose with a hand on chin and thought bubble.</desc>
+
+<ellipse cx="140" cy="270" rx="62" ry="5" fill="#0F0F0F" opacity="0.18"/>
+
+<g transform="translate(210 50)">
+<ellipse cx="0" cy="0" rx="32" ry="20" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="2.5"/>
+<circle cx="-12" cy="0" r="2.5" fill="#0F0F0F"/>
+<circle cx="0" cy="0" r="2.5" fill="#0F0F0F"/>
+<circle cx="12" cy="0" r="2.5" fill="#0F0F0F"/>
+<circle cx="-22" cy="18" r="5" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="2"/>
+<circle cx="-28" cy="28" r="3" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="1.5"/>
+</g>
+
+<path d="M 38 90 L 41 98 L 49 100 L 41 102 L 38 110 L 35 102 L 27 100 L 35 98 Z" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="40" cy="200" r="3.5" fill="#7AE2BC" stroke="#0F0F0F" stroke-width="1.5"/>
+<circle cx="240" cy="220" r="3" fill="#4DC3E8" stroke="#0F0F0F" stroke-width="1.5"/>
+
+<rect x="170" y="155" width="22" height="60" rx="4" fill="#7AE2BC" stroke="#0F0F0F" stroke-width="2.5"/>
+<line x1="173" y1="172" x2="189" y2="172" stroke="#0F0F0F" stroke-width="1.2"/>
+<line x1="173" y1="190" x2="189" y2="190" stroke="#0F0F0F" stroke-width="1.2"/>
+
+<path d="M 112 218 L 112 250 Q 112 256 118 256 L 132 256 Q 138 256 138 250 L 138 218 Z" fill="#FFF5DC" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 142 218 L 142 250 Q 142 256 148 256 L 162 256 Q 168 256 168 250 L 168 218 Z" fill="#FFF5DC" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 108 250 Q 108 264 115 264 L 140 264 Q 144 264 144 258 L 144 248 L 108 248 Z" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 136 250 Q 136 264 143 264 L 168 264 Q 172 264 172 258 L 172 248 L 136 248 Z" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+
+<path d="M 96 130 Q 90 152 90 178 L 90 218 Q 90 228 100 228 L 180 228 Q 190 228 190 218 L 190 178 Q 190 152 184 130 Z" fill="#FFF5DC" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="118" y="155" width="44" height="32" rx="4" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2"/>
+<path d="M 140 162 L 144 168 L 144 180 Q 144 182 142 182 L 138 182 Q 136 182 136 180 L 136 168 Z" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M 136 178 L 132 184 L 136 184 Z" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M 144 178 L 148 184 L 144 184 Z" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="90" y1="200" x2="190" y2="200" stroke="#0F0F0F" stroke-width="2"/>
+<rect x="134" y="197" width="12" height="8" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.5"/>
+
+<path d="M 96 142 Q 86 160 84 200 Q 84 215 92 218 L 102 215 Q 102 200 100 184 Q 98 165 104 146 Z" fill="#FFF5DC" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="94" cy="220" r="9" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2.5"/>
+
+<path d="M 184 142 Q 198 138 200 120 Q 200 105 192 102 L 184 110 Q 184 122 180 130 Q 176 138 180 144 Z" fill="#FFF5DC" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="195" cy="105" r="10" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2.5"/>
+
+<ellipse cx="140" cy="138" rx="44" ry="8" fill="#FFD96F" stroke="#0F0F0F" stroke-width="2.5"/>
+<circle cx="140" cy="92" r="55" fill="#FFF5DC" stroke="#0F0F0F" stroke-width="3"/>
+<path d="M 102 80 Q 102 58 140 54 Q 178 58 178 80 Q 178 110 140 114 Q 102 110 102 80 Z" fill="#4DC3E8" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 110 70 Q 115 60 132 58 Q 134 64 118 76 Z" fill="#FFFFFF" opacity="0.5"/>
+<path d="M 122 80 Q 128 76 134 80" fill="none" stroke="#0F0F0F" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="150" cy="84" rx="3" ry="4" fill="#0F0F0F"/>
+<circle cx="151" cy="82" r="1.2" fill="#FFFFFF"/>
+<ellipse cx="121" cy="93" rx="5" ry="2.5" fill="#FFB7C5" opacity="0.75"/>
+<ellipse cx="159" cy="93" rx="5" ry="2.5" fill="#FFB7C5" opacity="0.75"/>
+<path d="M 132 98 Q 138 96 144 99" fill="none" stroke="#0F0F0F" stroke-width="2" stroke-linecap="round"/>
+
+<line x1="140" y1="37" x2="140" y2="22" stroke="#0F0F0F" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="140" cy="17" r="5" fill="#FFD96F" stroke="#0F0F0F" stroke-width="2"/>
+</svg>

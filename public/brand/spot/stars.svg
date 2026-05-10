@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cluster of decorative stars and sparkles">
+<title>Stars spot illustration</title>
+<desc>A scattered cluster of stars, sparkles, and dots used as a decorative pattern.</desc>
+
+<path d="M 60 46 L 66 64 L 84 68 L 66 72 L 60 90 L 54 72 L 36 68 L 54 64 Z" fill="#FFD96F" stroke="#0F0F0F" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 174 70 L 178 82 L 190 86 L 178 89 L 174 100 L 170 89 L 158 86 L 170 82 Z" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 120 124 L 127 142 L 145 146 L 127 150 L 120 168 L 113 150 L 95 146 L 113 142 Z" fill="#FFB7C5" stroke="#0F0F0F" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 40 168 L 44 178 L 54 181 L 44 184 L 40 194 L 36 184 L 26 181 L 36 178 Z" fill="#7AE2BC" stroke="#0F0F0F" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 198 184 L 201 192 L 209 194 L 201 196 L 198 204 L 195 196 L 187 194 L 195 192 Z" fill="#4DC3E8" stroke="#0F0F0F" stroke-width="1.8" stroke-linejoin="round"/>
+
+<circle cx="184" cy="40" r="5" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.8"/>
+<circle cx="36" cy="116" r="4.5" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="1.8"/>
+<circle cx="212" cy="138" r="4" fill="#FFB7C5" stroke="#0F0F0F" stroke-width="1.8"/>
+<circle cx="92" cy="206" r="4" fill="#FFD96F" stroke="#0F0F0F" stroke-width="1.8"/>
+<circle cx="160" cy="218" r="3" fill="#4DC3E8" stroke="#0F0F0F" stroke-width="1.5"/>
+</svg>
