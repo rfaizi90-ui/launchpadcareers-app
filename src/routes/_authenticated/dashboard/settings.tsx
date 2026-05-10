@@ -53,7 +53,7 @@ function ProfilePage() {
     toast.success("Profile saved");
   };
 
-  const changeTier = async (tier: Tier) => {
+  const changeTier = async (tier: Tier): Promise<void> => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
     const { error } = await supabase.from("profiles").update({ subscription_tier: tier } as any).eq("id", user.id);
