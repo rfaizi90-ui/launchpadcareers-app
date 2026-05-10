@@ -15,7 +15,7 @@ export const Route = createFileRoute("/signup")({
     const { data } = await supabase.auth.getSession();
     if (data.session) throw redirect({ to: "/dashboard/jobs" });
   },
-  head: () => ({ meta: [{ title: "Sign up — JobMatch" }] }),
+  head: () => ({ meta: [{ title: "Sign up — Launchpad" }] }),
 });
 
 function Signup() {

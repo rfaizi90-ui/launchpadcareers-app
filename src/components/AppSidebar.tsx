@@ -1,5 +1,5 @@
 import { Link, useNavigate, useLocation } from "@tanstack/react-router";
-import { Briefcase, FileText, MessageSquareQuote, Sparkles, BookHeart, LogOut, User } from "lucide-react";
+import { Briefcase, FileText, MessageSquareQuote, BookHeart, LogOut, User } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -22,11 +22,11 @@ export function AppSidebar() {
   };
   return (
     <aside className="hidden md:flex w-60 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
-      <Link to="/" className="flex items-center gap-2 font-semibold p-5 border-b border-sidebar-border">
-        <span className="size-7 rounded-lg grid place-items-center" style={{ background: "var(--gradient-hero)" }}>
-          <Sparkles className="size-4 text-primary-foreground" />
+      <Link to="/" className="flex items-center gap-2 font-serif text-lg font-semibold p-5 border-b border-sidebar-border">
+        <span className="size-8 rounded-full grid place-items-center bg-[var(--sun)] border-2 border-ink">
+          <span className="text-cream font-bold text-sm">L</span>
         </span>
-        JobMatch
+        Launchpad
       </Link>
       <nav className="flex-1 p-3 space-y-1">
         {items.map((it) => {
