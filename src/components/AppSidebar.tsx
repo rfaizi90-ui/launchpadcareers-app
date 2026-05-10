@@ -21,7 +21,7 @@ export function AppSidebar() {
     nav({ to: "/" });
   };
   return (
-    <aside className="hidden md:flex w-60 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
+    <aside className="hidden md:flex w-60 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground h-screen sticky top-0 shrink-0">
       <Link to="/" className="flex items-center gap-2 font-serif text-lg font-semibold p-5 border-b border-sidebar-border">
         <span className="size-8 rounded-full grid place-items-center bg-[var(--sun)] border-2 border-ink">
           <span className="text-cream font-bold text-sm">L</span>
@@ -32,7 +32,7 @@ export function AppSidebar() {
         {items.map((it) => {
           const active = loc.pathname.startsWith(it.to);
           return (
-            <Link key={it.to} to={it.to} className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition ${active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/50"}`}>
+            <Link key={it.to} to={it.to} className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition ${active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-cream/70 hover:text-cream hover:bg-sidebar-accent/50"}`}>
               <it.icon className="size-4" /> {it.label}
             </Link>
           );
