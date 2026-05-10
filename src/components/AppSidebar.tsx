@@ -1,7 +1,10 @@
 import { Link, useNavigate, useLocation } from "@tanstack/react-router";
-import { Briefcase, FileText, MessageSquareQuote, BookHeart, LogOut, User, DollarSign } from "lucide-react";
+import { Briefcase, FileText, MessageSquareQuote, BookHeart, LogOut, User, DollarSign, Menu } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 const items = [
@@ -13,17 +16,18 @@ const items = [
   { to: "/dashboard/settings", label: "Profile", icon: User },
 ] as const;
 
-export function AppSidebar() {
-  const nav = useNavigate();
+function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const loc = useLocation();
+  const nav = useNavigate();
   const signOut = async () => {
     await supabase.auth.signOut();
     toast.success("Signed out");
+    onNavigate?.();
     nav({ to: "/" });
   };
   return (
-    <aside className="hidden md:flex w-60 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground h-screen sticky top-0 shrink-0">
-      <Link to="/" className="flex items-center gap-2 font-serif text-lg font-semibold p-5 border-b border-sidebar-border">
+    <div className="flex flex-col h-full bg-sidebar text-sidebar-foreground">
+      <Link to="/" onClick={onNavigate} className="flex items-center gap-2 font-serif text-lg font-semibold p-5 border-b border-sidebar-border">
         <span className="size-8 rounded-full grid place-items-center bg-[var(--sun)] border-2 border-ink">
           <span className="text-cream font-bold text-sm">L</span>
         </span>
@@ -33,7 +37,7 @@ export function AppSidebar() {
         {items.map((it) => {
           const active = loc.pathname.startsWith(it.to);
           return (
-            <Link key={it.to} to={it.to} className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition ${active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-cream/70 hover:text-cream hover:bg-sidebar-accent/50"}`}>
+            <Link key={it.to} to={it.to} onClick={onNavigate} className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition ${active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-cream/70 hover:text-cream hover:bg-sidebar-accent/50"}`}>
               <it.icon className="size-4" /> <span className="flex-1">{it.label}</span>
               {"beta" in it && it.beta && (
                 <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--sun)] text-cream">Beta</span>
@@ -47,6 +51,40 @@ export function AppSidebar() {
           <LogOut className="size-4" /> Sign out
         </Button>
       </div>
+    </div>
+  );
+}
+
+export function AppSidebar() {
+  return (
+    <aside className="hidden md:flex w-60 flex-col border-r border-sidebar-border h-screen sticky top-0 shrink-0">
+      <SidebarContent />
     </aside>
+  );
+}
+
+export function MobileTopBar() {
+  const [open, setOpen] = useState(false);
+  const loc = useLocation();
+  useEffect(() => { setOpen(false); }, [loc.pathname]);
+  const current = items.find((i) => loc.pathname.startsWith(i.to));
+  return (
+    <div className="md:hidden sticky top-0 z-30 flex items-center gap-3 border-b border-sidebar-border bg-sidebar text-sidebar-foreground px-4 py-3">
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger asChild>
+          <Button variant="ghost" size="icon" className="text-cream hover:bg-sidebar-accent/50"><Menu className="size-5" /></Button>
+        </SheetTrigger>
+        <SheetContent side="left" className="p-0 w-64 bg-sidebar border-sidebar-border">
+          <VisuallyHidden><SheetTitle>Navigation</SheetTitle></VisuallyHidden>
+          <SidebarContent onNavigate={() => setOpen(false)} />
+        </SheetContent>
+      </Sheet>
+      <Link to="/" className="flex items-center gap-2 font-serif font-semibold">
+        <span className="size-7 rounded-full grid place-items-center bg-[var(--sun)] border-2 border-ink">
+          <span className="text-cream font-bold text-xs">L</span>
+        </span>
+        {current?.label || "Launchpad"}
+      </Link>
+    </div>
   );
 }
