@@ -114,7 +114,6 @@ function Jobs() {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Job dashboard</h1>
-          <p className="text-muted-foreground mt-1">Search Adzuna and score roles against your profile.</p>
         </div>
       </div>
 
