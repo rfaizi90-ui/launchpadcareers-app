@@ -17,9 +17,7 @@ export const Route = createFileRoute("/")({
 function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2 font-serif font-semibold text-xl tracking-tight">
-      <span className="size-9 rounded-full grid place-items-center bg-[var(--sun)] border-2 border-ink">
-        <span className="text-cream font-bold text-sm">L</span>
-      </span>
+      <img src="/favicon.png" alt="Launchpad" className="size-10" />
       Launchpad
     </Link>
   );
