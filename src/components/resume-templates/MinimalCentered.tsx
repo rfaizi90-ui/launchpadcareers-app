@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 
 export function MinimalCentered({ data }: { data: ResumeData }) {
   return (
-    <div className="bg-white text-[#222] w-[816px] min-h-[1056px] px-16 py-14 font-serif text-[12px] leading-relaxed">
+    <div data-resume-template className="bg-white text-[#222] w-[816px] min-h-[1056px] px-16 py-14 font-serif text-[12px] leading-relaxed">
       <header className="text-center">
         <h1 className="text-[36px] font-extrabold tracking-wide">{(data.name || "YOUR NAME").toUpperCase()}</h1>
         <p className="text-[16px] mt-1">{data.title}</p>
