@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { AuthShell } from "./login";
+import { GoogleButton, OrDivider } from "@/components/GoogleButton";
 
 export const Route = createFileRoute("/signup")({
   component: Signup,
@@ -39,6 +40,8 @@ function Signup() {
 
   return (
     <AuthShell title="Create your account" subtitle="Free forever. No credit card.">
+      <GoogleButton label="Sign up with Google" />
+      <OrDivider />
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-2"><Label htmlFor="n">Full name</Label><Input id="n" value={name} onChange={(e) => setName(e.target.value)} required /></div>
         <div className="space-y-2"><Label htmlFor="e">Email</Label><Input id="e" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
