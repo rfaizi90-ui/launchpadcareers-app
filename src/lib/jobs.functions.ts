@@ -4,7 +4,25 @@ import { getUserFromToken } from "./auth.server";
 import { callAIJson } from "./ai.server";
 import { SCORE_PROMPT } from "./prompts";
 
-const FetchInput = z.object({ accessToken: z.string().min(10), country: z.string().length(2).default("us") });
+const FetchInput = z.object({
+  accessToken: z.string().min(10),
+  country: z.string().length(2).default("us"),
+  what: z.string().optional(),
+  where: z.string().optional(),
+  skills: z.string().optional(), // comma-separated, mapped to what_and
+  exclude: z.string().optional(), // comma-separated, mapped to what_exclude
+  distance_km: z.number().int().positive().max(500).optional(),
+  salary_min: z.number().int().nonnegative().optional(),
+  salary_max: z.number().int().nonnegative().optional(),
+  full_time: z.boolean().optional(),
+  part_time: z.boolean().optional(),
+  contract: z.boolean().optional(),
+  permanent: z.boolean().optional(),
+  max_days_old: z.number().int().positive().max(365).optional(),
+  sort_by: z.enum(["relevance", "date", "salary"]).optional(),
+  remote_only: z.boolean().optional(),
+  results_per_page: z.number().int().min(1).max(50).default(20),
+});
 
 type AdzunaJob = {
   id: string;
@@ -30,15 +48,39 @@ export const fetchJobs = createServerFn({ method: "POST" })
     const appKey = process.env.ADZUNA_APP_KEY;
     if (!appId || !appKey) throw new Error("Adzuna keys not configured");
 
-    const what = (profile.target_titles?.[0] || "software engineer").toString();
-    const where = profile.location_preference || "";
+    const what = (data.what?.trim() || profile.target_titles?.[0] || "software engineer").toString();
+    const where = (data.where?.trim() ?? profile.location_preference ?? "").toString();
     const country = data.country;
-    const url = `https://api.adzuna.com/v1/api/jobs/${country}/search/1?app_id=${appId}&app_key=${appKey}&what=${encodeURIComponent(what)}&where=${encodeURIComponent(where)}&results_per_page=20&content-type=application/json`;
 
+    const params = new URLSearchParams();
+    params.set("app_id", appId);
+    params.set("app_key", appKey);
+    params.set("results_per_page", String(data.results_per_page));
+    params.set("content-type", "application/json");
+    if (what) params.set("what", what);
+    if (where) params.set("where", where);
+    if (data.skills?.trim()) params.set("what_and", data.skills.trim().replace(/,\s*/g, " "));
+    if (data.exclude?.trim()) params.set("what_exclude", data.exclude.trim().replace(/,\s*/g, " "));
+    if (data.distance_km) params.set("distance", String(data.distance_km));
+    if (data.salary_min) params.set("salary_min", String(data.salary_min));
+    if (data.salary_max) params.set("salary_max", String(data.salary_max));
+    if (data.full_time) params.set("full_time", "1");
+    if (data.part_time) params.set("part_time", "1");
+    if (data.contract) params.set("contract", "1");
+    if (data.permanent) params.set("permanent", "1");
+    if (data.max_days_old) params.set("max_days_old", String(data.max_days_old));
+    if (data.sort_by) params.set("sort_by", data.sort_by);
+
+    const url = `https://api.adzuna.com/v1/api/jobs/${country}/search/1?${params.toString()}`;
     const r = await fetch(url);
     if (!r.ok) throw new Error(`Adzuna error ${r.status}`);
     const adz = (await r.json()) as { results?: AdzunaJob[] };
-    const results = adz.results ?? [];
+    let results = adz.results ?? [];
+    if (data.remote_only) {
+      results = results.filter(
+        (j) => /remote/i.test(j.description || "") || /remote/i.test(j.title || "")
+      );
+    }
 
     // Upsert jobs and dedupe via external_id
     const rows = results.map((j) => ({
