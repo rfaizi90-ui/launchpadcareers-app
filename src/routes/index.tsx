@@ -46,10 +46,10 @@ function Hero() {
   return (
     <section className="relative overflow-hidden">
       {/* decorative blobs */}
-      <div className="pointer-events-none absolute -top-10 -left-20 w-[420px] opacity-60 animate-drift" aria-hidden>
+      <div className="pointer-events-none absolute -top-32 -left-40 w-[360px] opacity-60 animate-drift" aria-hidden>
         <img src="/brand/spot/blobs.svg" alt="" className="w-full" />
       </div>
-      <div className="pointer-events-none absolute top-40 -right-16 w-72 opacity-70 animate-drift" style={{ animationDelay: "1.4s" }} aria-hidden>
+      <div className="pointer-events-none absolute top-10 -right-20 w-64 opacity-70 animate-drift" style={{ animationDelay: "1.4s" }} aria-hidden>
         <img src="/brand/spot/stars.svg" alt="" className="w-full" />
       </div>
 
