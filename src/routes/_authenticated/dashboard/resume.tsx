@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
-import { tailorResume, parseResumeText } from "@/lib/resume.functions";
+import { tailorResume, parseResumeText, extractMilestones } from "@/lib/resume.functions";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -35,6 +35,7 @@ function Resume() {
 
 function Builder() {
   const parseFn = useServerFn(parseResumeText);
+  const milestonesFn = useServerFn(extractMilestones);
   const [data, setData] = useState<ResumeData>(emptyResume);
   const [template, setTemplate] = useState<TemplateId>("classic-sidebar");
   const [parsing, setParsing] = useState(false);
@@ -58,6 +59,31 @@ function Builder() {
       const parsed = await parseFn({ data: { accessToken: session.access_token, text } });
       setData({ ...emptyResume, ...parsed, photo: data.photo });
       toast.success("Resume imported");
+      // Auto-extract milestones in the background so the user has something to review
+      (async () => {
+        try {
+          const ms = await milestonesFn({ data: { accessToken: session.access_token, text } });
+          if (!ms.length) return;
+          const { data: { user } } = await supabase.auth.getUser();
+          if (!user) return;
+          const rows = ms.map((m) => ({
+            user_id: user.id,
+            title: m.title,
+            situation: m.situation,
+            action: m.action,
+            result: m.result,
+            skills_demonstrated: m.skills_demonstrated || [],
+          }));
+          const { error } = await supabase.from("milestones").insert(rows);
+          if (error) throw error;
+          toast.success(`Added ${ms.length} milestones from your resume`, {
+            description: "Review them on the Milestones page.",
+          });
+        } catch (err: any) {
+          console.error("milestone extraction failed", err);
+          toast.error("Couldn't auto-extract milestones");
+        }
+      })();
     } catch (err: any) {
       toast.error(err.message || "Failed to import");
     } finally {
