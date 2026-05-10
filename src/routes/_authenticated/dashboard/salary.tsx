@@ -55,7 +55,7 @@ function SalaryEstimator() {
   if (!premium) {
     return (
       <div className="p-4 md:p-8 max-w-2xl mx-auto text-center">
-        <DollarSign className="size-12 mx-auto text-primary mb-4" />
+        <img src="/brand/spot/rocket.svg" alt="" className="size-28 mx-auto mb-5 select-none" draggable={false} />
         <h1 className="text-3xl font-semibold">Salary Estimator</h1>
         <p className="text-muted-foreground mt-2 mb-6">Predict market salary for any role using live data. Premium feature.</p>
         <Link to="/dashboard/settings"><Button>Upgrade to premium</Button></Link>
