@@ -52,7 +52,6 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
     <div className="min-h-screen bg-cream grid md:grid-cols-2">
       <div className="hidden md:flex flex-col justify-between p-12 bg-[var(--deep-space)] text-cream relative overflow-hidden border-r-2 border-ink">
         <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold relative z-10">
-          <img src="/favicon.png" alt="Launchpad" className="size-9" />
           Launchpad
         </Link>
         <img src="/brand/mascot/astro-floating.svg" alt="" className="absolute right-0 top-8 w-[360px] opacity-95 animate-bob" aria-hidden />

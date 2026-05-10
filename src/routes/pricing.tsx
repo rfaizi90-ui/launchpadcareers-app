@@ -18,7 +18,6 @@ function Pricing() {
       <header className="border-b-2 border-ink bg-cream">
         <div className="container mx-auto px-6 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold">
-            <img src="/favicon.png" alt="Launchpad" className="size-10" />
             Launchpad
           </Link>
           <Button asChild size="sm"><Link to="/signup">Get started</Link></Button>
