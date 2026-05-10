@@ -4,7 +4,7 @@ import { Mail, Phone, MapPin, Globe, User, Briefcase, GraduationCap } from "luci
 export function ClassicSidebar({ data }: { data: ResumeData }) {
   return (
     <div className="bg-white text-[#1f2937] w-[816px] min-h-[1056px] flex font-sans text-[12px] leading-snug">
-      <aside className="w-[260px] bg-[#e9edf2] p-6 flex flex-col gap-6">
+      <aside className="w-[260px] shrink-0 bg-[#e9edf2] p-6 flex flex-col gap-6">
         <div className="-mt-6 -mx-6 h-[160px] bg-[#2c3e50] relative">
           {data.photo && (
             <img
@@ -37,7 +37,7 @@ export function ClassicSidebar({ data }: { data: ResumeData }) {
           </div>
         )}
       </aside>
-      <main className="flex-1 flex flex-col">
+      <main className="flex-1 min-w-0 flex flex-col">
         <div className="bg-[#2c3e50] text-white px-8 py-8">
           <h1 className="text-[34px] font-extrabold tracking-wide leading-tight">{data.name || "YOUR NAME"}</h1>
           <p className="tracking-[0.3em] text-[12px] mt-1 text-white/90">{(data.title || "").toUpperCase()}</p>
