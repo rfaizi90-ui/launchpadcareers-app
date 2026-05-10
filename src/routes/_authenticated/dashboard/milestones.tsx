@@ -54,7 +54,10 @@ function Milestones() {
 
   return (
     <div className="p-8 max-w-4xl mx-auto">
-      <h1 className="text-3xl font-semibold tracking-tight mb-2">Career memory bank</h1>
+      <div className="flex items-center gap-3 mb-2">
+        <h1 className="text-3xl font-semibold tracking-tight">Career memory bank</h1>
+        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md border-2 border-ink bg-butter">Premium</span>
+      </div>
       <h2 className="text-base text-muted-foreground mb-6 max-w-3xl">
         Capture your proudest professional wins here — projects you led, problems you solved, results you delivered. The Response Generator pulls from this bank to draft honest, specific answers to application questions in your voice.
       </h2>

@@ -62,6 +62,7 @@ function Apply() {
       <div className="flex items-center gap-3 mb-6">
         <MessageSquareQuote className="size-7 text-primary" />
         <h1 className="text-3xl font-semibold tracking-tight">Response generator</h1>
+        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md border-2 border-ink bg-butter">Premium</span>
       </div>
       <p className="text-muted-foreground mb-6">Drafts honest, milestone-grounded answers to application questions.</p>
 
