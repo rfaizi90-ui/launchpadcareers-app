@@ -57,8 +57,8 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
           </span>
           Launchpad
         </Link>
-        <img src="/brand/mascot/astro-floating.svg" alt="" className="absolute right-0 bottom-0 w-[420px] opacity-95 animate-bob" aria-hidden />
-        <div className="relative z-10">
+        <img src="/brand/mascot/astro-floating.svg" alt="" className="absolute right-0 top-8 w-[360px] opacity-95 animate-bob" aria-hidden />
+        <div className="relative z-10 mt-auto">
           <p className="font-serif text-3xl font-medium leading-snug max-w-sm">"Stopped sending generic resumes. Started getting interviews."</p>
           <p className="mt-3 text-sm opacity-75">— A Launchpad user</p>
         </div>
