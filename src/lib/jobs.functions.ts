@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getUserFromToken } from "./auth.server";
 import { callAIJson } from "./ai.server";
 import { SCORE_PROMPT } from "./prompts";
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 const FetchInput = z.object({
   accessToken: z.string().min(10),
@@ -133,13 +134,20 @@ export const fetchJobs = createServerFn({ method: "POST" })
       posted_at: j.created || null,
     }));
 
+    let jobs: any[] = [];
     if (rows.length) {
-      await supabase.from("jobs").upsert(rows, { onConflict: "external_id", ignoreDuplicates: true });
+      const { error: upsertErr } = await supabaseAdmin
+        .from("jobs")
+        .upsert(rows, { onConflict: "external_id" });
+      if (upsertErr) console.error("jobs upsert failed", upsertErr);
+      const externalIds = rows.map((r) => r.external_id);
+      const { data: jobsRows, error: selErr } = await supabaseAdmin
+        .from("jobs")
+        .select("*")
+        .in("external_id", externalIds);
+      if (selErr) console.error("jobs select failed", selErr);
+      jobs = jobsRows ?? [];
     }
-
-    const externalIds = rows.map((r) => r.external_id);
-    const { data: jobsRows } = await supabase.from("jobs").select("*").in("external_id", externalIds);
-    const jobs = jobsRows ?? [];
 
     // Score each via AI (in parallel, capped)
     const profileForAI = {
