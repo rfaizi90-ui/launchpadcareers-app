@@ -53,7 +53,7 @@ function Hero() {
         <img src="/brand/spot/stars.svg" alt="" className="w-full" />
       </div>
 
-      <div className="container mx-auto px-6 pt-20 pb-24 grid md:grid-cols-2 gap-10 items-center relative">
+      <div className="container mx-auto px-6 pt-8 md:pt-10 pb-20 grid md:grid-cols-2 gap-10 items-center relative">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-butter px-3 py-1 text-xs font-semibold uppercase tracking-wider">
             ✦ Your career launchpad
