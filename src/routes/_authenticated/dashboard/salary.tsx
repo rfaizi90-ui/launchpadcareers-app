@@ -91,13 +91,27 @@ function SalaryEstimator() {
       </form>
 
       {result !== null && (
-        <div className="brand-card p-8 mt-6 text-center bg-[var(--mint)]">
-          <p className="text-xs font-bold uppercase tracking-wider mb-2">Predicted annual salary</p>
-          <div className="flex items-center justify-center gap-2">
-            <DollarSign className="size-8" />
-            <span className="font-serif text-5xl font-semibold">{result > 0 ? fmt(result).replace("$", "") : "—"}</span>
+        <div className="brand-card p-8 mt-6 text-center bg-[var(--mint)] relative overflow-hidden">
+          <img
+            src="/brand/spot/rocket.svg"
+            alt=""
+            aria-hidden="true"
+            className="absolute -top-3 -right-3 size-24 opacity-90 rotate-12 pointer-events-none hidden sm:block"
+          />
+          <img
+            src="/brand/spot/stars.svg"
+            alt=""
+            aria-hidden="true"
+            className="absolute -bottom-4 -left-4 size-20 opacity-70 pointer-events-none hidden sm:block"
+          />
+          <div className="relative">
+            <p className="text-xs font-bold uppercase tracking-wider mb-2">Predicted annual salary</p>
+            <div className="flex items-center justify-center gap-2">
+              <DollarSign className="size-8" />
+              <span className="font-serif text-5xl font-semibold">{result > 0 ? fmt(result).replace("$", "") : "—"}</span>
+            </div>
+            <p className="text-xs text-ink/60 mt-3">Estimate based on Adzuna market data. Actual offers may vary.</p>
           </div>
-          <p className="text-xs text-ink/60 mt-3">Estimate based on Adzuna market data. Actual offers may vary.</p>
         </div>
       )}
     </div>
