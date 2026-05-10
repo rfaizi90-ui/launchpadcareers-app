@@ -67,6 +67,7 @@ export async function downloadElementAsPdf(el: HTMLElement, filename: string) {
   }
 }
 
+
 async function waitForImages(root: HTMLElement) {
   const images = Array.from(root.querySelectorAll("img"));
   await Promise.all(
