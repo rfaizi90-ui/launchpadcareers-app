@@ -9,11 +9,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { MessageSquareQuote, Copy, RefreshCw, Sparkles } from "lucide-react";
+import { usePremium } from "@/hooks/use-premium";
+import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated/dashboard/apply")({ component: Apply });
 
 function Apply() {
   const fn = useServerFn(generateResponse);
+  const premium = usePremium();
   const [form, setForm] = useState({ question: "", jobTitle: "", company: "", jobDescription: "" });
   const [out, setOut] = useState<ResponseOutput | null>(null);
   const [loading, setLoading] = useState(false);
@@ -41,6 +44,18 @@ function Apply() {
     navigator.clipboard.writeText(text);
     toast.success("Copied");
   };
+
+  if (premium === null) return null;
+  if (!premium) {
+    return (
+      <div className="p-8 max-w-2xl mx-auto text-center">
+        <MessageSquareQuote className="size-12 mx-auto text-primary mb-4" />
+        <h1 className="text-3xl font-semibold">Response generator</h1>
+        <p className="text-muted-foreground mt-2 mb-6">Draft honest, milestone-grounded answers to application questions. Premium feature.</p>
+        <Link to="/dashboard/settings"><Button>Upgrade to premium</Button></Link>
+      </div>
+    );
+  }
 
   return (
     <div className="p-8 max-w-4xl mx-auto">
