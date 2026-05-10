@@ -648,9 +648,19 @@ function EditableResume({ data, onChange, template, setTemplate, previewRef }: {
         <div className="space-y-4">
           {data.experience.map((e, i) => (
             <div key={i} className="rounded-md border border-border p-3 space-y-1">
-              <div className="flex gap-2">
+              <div className="flex gap-2 items-start">
                 <Editable className="font-semibold text-sm flex-1" value={e.role} onChange={(v) => update("experience", data.experience.map((x, j) => j === i ? { ...x, role: v } : x))} placeholder="Role" />
                 <Editable className="text-sm text-muted-foreground flex-1" value={e.company} onChange={(v) => update("experience", data.experience.map((x, j) => j === i ? { ...x, company: v } : x))} placeholder="Company" />
+                <button
+                  title="Delete experience"
+                  className="text-muted-foreground hover:text-destructive shrink-0 p-1"
+                  onClick={() => {
+                    if (!confirm("Delete this experience?")) return;
+                    update("experience", data.experience.filter((_, j) => j !== i));
+                  }}
+                >
+                  <Trash2 className="size-4" />
+                </button>
               </div>
               <div className="text-xs text-muted-foreground">
                 <Editable className="inline-block" value={e.start} onChange={(v) => update("experience", data.experience.map((x, j) => j === i ? { ...x, start: v } : x))} placeholder="Start" />
