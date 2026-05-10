@@ -185,11 +185,11 @@ function Jobs() {
           </div>
         )}
 
-        <div className="flex items-center justify-between gap-3 pt-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           <Button type="button" variant="ghost" size="sm" onClick={() => setShowAdvanced((s) => !s)}>
             <SlidersHorizontal className="size-4" /> {showAdvanced ? "Hide" : "More"} filters
           </Button>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <SaveAlertDialog filters={filters} />
             <Button type="button" variant="outline" onClick={() => setFilters(defaultFilters)} disabled={loading}>Reset</Button>
             <Button type="submit" disabled={loading}>
