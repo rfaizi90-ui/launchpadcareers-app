@@ -16,9 +16,9 @@ export async function downloadElementAsPdf(el: HTMLElement, filename: string) {
   sandbox.style.zIndex = "-1";
 
   const clone = el.cloneNode(true) as HTMLElement;
-  const target = (clone.matches("[data-resume-template]")
+  const target = clone.matches("[data-resume-template]")
     ? clone
-    : clone.querySelector<HTMLElement>("[data-resume-template]") || clone);
+    : clone.querySelector<HTMLElement>("[data-resume-template]") || clone;
 
   target.style.transform = "none";
   target.style.boxShadow = "none";
@@ -69,8 +69,14 @@ export async function downloadElementAsPdf(el: HTMLElement, filename: string) {
 
 async function waitForImages(root: HTMLElement) {
   const images = Array.from(root.querySelectorAll("img"));
-  await Promise.all(images.map(async (img) => {
-    if (img.complete && img.naturalWidth > 0) return;
-    try { await img.decode(); } catch { /* ignore failed optional images */ }
-  }));
+  await Promise.all(
+    images.map(async (img) => {
+      if (img.complete && img.naturalWidth > 0) return;
+      try {
+        await img.decode();
+      } catch {
+        /* ignore failed optional images */
+      }
+    }),
+  );
 }
