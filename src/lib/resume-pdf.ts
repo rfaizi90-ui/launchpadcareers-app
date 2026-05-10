@@ -8,24 +8,25 @@ export async function downloadElementAsPdf(el: HTMLElement, filename: string) {
 
   const sandbox = document.createElement("div");
   sandbox.style.position = "fixed";
-  sandbox.style.left = "0";
+  sandbox.style.left = "-10000px";
   sandbox.style.top = "0";
   sandbox.style.width = "816px";
   sandbox.style.background = "#ffffff";
   sandbox.style.pointerEvents = "none";
-  sandbox.style.zIndex = "-1";
 
   const clone = el.cloneNode(true) as HTMLElement;
   const target = clone.matches("[data-resume-template]")
     ? clone
     : clone.querySelector<HTMLElement>("[data-resume-template]") || clone;
 
-  target.style.transform = "none";
-  target.style.boxShadow = "none";
-  target.style.margin = "0";
-  target.style.width = "816px";
-  sandbox.appendChild(target);
-  document.body.appendChild(sandbox);
+    target.style.transform = "none";
+    target.style.boxShadow = "none";
+    target.style.margin = "0";
+    target.style.width = "816px";
+    target.style.maxWidth = "816px";
+    target.style.boxSizing = "border-box";
+    sandbox.appendChild(target);
+    document.body.appendChild(sandbox);
 
   try {
     await waitForImages(target);
