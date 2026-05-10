@@ -45,7 +45,7 @@ function Onboarding() {
   };
 
   return (
-    <div className="p-8 max-w-2xl mx-auto">
+    <div className="p-4 md:p-8 max-w-2xl mx-auto">
       <div className="mb-8">
         <div className="h-1.5 bg-muted rounded-full overflow-hidden">
           <div className="h-full bg-primary transition-all" style={{ width: `${(step / 3) * 100}%` }} />

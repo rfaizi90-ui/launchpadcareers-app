@@ -48,7 +48,7 @@ function Apply() {
   if (premium === null) return null;
   if (!premium) {
     return (
-      <div className="p-8 max-w-2xl mx-auto text-center">
+      <div className="p-4 md:p-8 max-w-2xl mx-auto text-center">
         <MessageSquareQuote className="size-12 mx-auto text-primary mb-4" />
         <h1 className="text-3xl font-semibold">Response generator</h1>
         <p className="text-muted-foreground mt-2 mb-6">Draft honest, milestone-grounded answers to application questions. Premium feature.</p>
@@ -58,7 +58,7 @@ function Apply() {
   }
 
   return (
-    <div className="p-8 max-w-4xl mx-auto">
+    <div className="p-4 md:p-8 max-w-4xl mx-auto">
       <div className="flex items-center gap-3 mb-6">
         <MessageSquareQuote className="size-7 text-primary" />
         <h1 className="text-3xl font-semibold tracking-tight">Response generator</h1>

@@ -43,7 +43,7 @@ function Milestones() {
 
   if (!premium) {
     return (
-      <div className="p-8 max-w-2xl mx-auto text-center">
+      <div className="p-4 md:p-8 max-w-2xl mx-auto text-center">
         <BookHeart className="size-12 mx-auto text-primary mb-4" />
         <h1 className="text-3xl font-semibold">Career memory bank</h1>
         <p className="text-muted-foreground mt-2 mb-6">Build a private bank of your achievements. Premium feature.</p>
@@ -53,7 +53,7 @@ function Milestones() {
   }
 
   return (
-    <div className="p-8 max-w-4xl mx-auto">
+    <div className="p-4 md:p-8 max-w-4xl mx-auto">
       <div className="flex items-center gap-3 mb-2">
         <h1 className="text-3xl font-semibold tracking-tight">Career memory bank</h1>
         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md border-2 border-ink bg-butter">Premium</span>

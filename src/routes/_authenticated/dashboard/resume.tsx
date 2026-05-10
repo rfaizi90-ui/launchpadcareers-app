@@ -55,7 +55,7 @@ function ResumePage() {
   const goEdit = (id: string | null) => { setEditingId(id); setView("base"); };
 
   return (
-    <div className="p-8 max-w-7xl mx-auto">
+    <div className="p-4 md:p-8 max-w-7xl mx-auto">
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <h1 className="text-3xl font-semibold tracking-tight">Resume</h1>
         <Segmented
