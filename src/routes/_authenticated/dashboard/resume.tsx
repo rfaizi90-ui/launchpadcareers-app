@@ -608,7 +608,7 @@ function StepIndicator({ step }: { step: 1 | 2 | 3 }) {
 function EditableResume({ data, onChange, template, setTemplate, previewRef }: {
   data: ResumeData; onChange: (d: ResumeData) => void;
   template: TemplateId; setTemplate: (t: TemplateId) => void;
-  previewRef: React.RefObject<HTMLDivElement>;
+  previewRef: React.RefObject<HTMLDivElement | null>;
 }) {
   const update = <K extends keyof ResumeData>(k: K, v: ResumeData[K]) => onChange({ ...data, [k]: v });
 
