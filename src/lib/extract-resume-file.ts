@@ -19,6 +19,7 @@ export async function extractTextFromFile(file: File): Promise<string> {
   }
 
   if (name.endsWith(".docx")) {
+    // @ts-expect-error - mammoth browser build has no types
     const mammoth: any = await import("mammoth/mammoth.browser");
     const buf = await file.arrayBuffer();
     const r = await mammoth.extractRawText({ arrayBuffer: buf });
