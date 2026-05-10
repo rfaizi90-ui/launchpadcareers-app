@@ -1,0 +1,86 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { generateResponse, type ResponseOutput } from "@/lib/application.functions";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
+import { MessageSquareQuote, Copy, RefreshCw, Sparkles } from "lucide-react";
+
+export const Route = createFileRoute("/_authenticated/dashboard/apply")({ component: Apply });
+
+function Apply() {
+  const fn = useServerFn(generateResponse);
+  const [form, setForm] = useState({ question: "", jobTitle: "", company: "", jobDescription: "" });
+  const [out, setOut] = useState<ResponseOutput | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const run = async (regenerate = false) => {
+    if (!form.question || !form.jobTitle || !form.company) {
+      toast.error("Question, job title, and company are required");
+      return;
+    }
+    setLoading(true);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) throw new Error("Sign in required");
+      const result = await fn({ data: { ...form, accessToken: session.access_token, regenerate } });
+      setOut(result);
+      toast.success(regenerate ? "New angle generated" : "Response drafted");
+    } catch (e: any) {
+      toast.error(e.message || "Failed to generate");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const copy = (text: string) => {
+    navigator.clipboard.writeText(text);
+    toast.success("Copied");
+  };
+
+  return (
+    <div className="p-8 max-w-4xl mx-auto">
+      <div className="flex items-center gap-3 mb-6">
+        <MessageSquareQuote className="size-7 text-primary" />
+        <h1 className="text-3xl font-semibold tracking-tight">Application response generator</h1>
+      </div>
+      <p className="text-muted-foreground mb-6">Drafts honest, milestone-grounded answers to application questions.</p>
+
+      <div className="rounded-2xl border border-border p-6 space-y-4" style={{ background: "var(--gradient-card)" }}>
+        <div className="grid sm:grid-cols-2 gap-3">
+          <div><Label>Job title</Label><Input value={form.jobTitle} onChange={(e) => setForm({ ...form, jobTitle: e.target.value })} placeholder="Senior Product Designer" /></div>
+          <div><Label>Company</Label><Input value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} placeholder="Acme Inc" /></div>
+        </div>
+        <div><Label>Application question</Label><Textarea rows={3} value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} placeholder="Tell us about a time you..." /></div>
+        <div><Label>Job description (optional)</Label><Textarea rows={4} value={form.jobDescription} onChange={(e) => setForm({ ...form, jobDescription: e.target.value })} /></div>
+        <Button onClick={() => run(false)} disabled={loading}>
+          <Sparkles className="size-4" /> {loading ? "Drafting..." : "Generate response"}
+        </Button>
+      </div>
+
+      {out && (
+        <div className="mt-6 rounded-2xl border border-border p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="text-sm text-muted-foreground">
+              <span className="font-medium text-foreground">Angle:</span> {out.angle} · <span className="font-medium text-foreground">Milestone:</span> {out.milestone_used}
+            </div>
+            <div className="flex gap-2">
+              <Button size="sm" variant="ghost" onClick={() => copy(out.response)}><Copy className="size-4" /> Copy</Button>
+              <Button size="sm" variant="outline" onClick={() => run(true)} disabled={loading}><RefreshCw className="size-4" /> Different angle</Button>
+            </div>
+          </div>
+          <div className="rounded-xl bg-muted/40 p-4 whitespace-pre-wrap text-sm leading-relaxed">{out.response}</div>
+          {out.alternative && (
+            <div className="text-sm text-muted-foreground border-t border-border pt-3">
+              <span className="font-medium text-foreground">Alternative opener:</span> {out.alternative}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
