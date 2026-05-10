@@ -22,6 +22,7 @@ import { Route as AuthenticatedDashboardOnboardingRouteImport } from './routes/_
 import { Route as AuthenticatedDashboardMilestonesRouteImport } from './routes/_authenticated/dashboard/milestones'
 import { Route as AuthenticatedDashboardJobsRouteImport } from './routes/_authenticated/dashboard/jobs'
 import { Route as AuthenticatedDashboardApplyRouteImport } from './routes/_authenticated/dashboard/apply'
+import { Route as ApiPublicHooksDigestRouteImport } from './routes/api/public/hooks/digest'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -94,6 +95,11 @@ const AuthenticatedDashboardApplyRoute =
     path: '/apply',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const ApiPublicHooksDigestRoute = ApiPublicHooksDigestRouteImport.update({
+  id: '/api/public/hooks/digest',
+  path: '/api/public/hooks/digest',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/resume': typeof AuthenticatedDashboardResumeRoute
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
+  '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/dashboard/resume': typeof AuthenticatedDashboardResumeRoute
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
+  '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/resume': typeof AuthenticatedDashboardResumeRoute
   '/_authenticated/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
+  '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -153,6 +162,7 @@ export interface FileRouteTypes {
     | '/dashboard/resume'
     | '/dashboard/settings'
     | '/dashboard/'
+    | '/api/public/hooks/digest'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
     | '/dashboard/resume'
     | '/dashboard/settings'
     | '/dashboard'
+    | '/api/public/hooks/digest'
   id:
     | '__root__'
     | '/'
@@ -181,6 +192,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/resume'
     | '/_authenticated/dashboard/settings'
     | '/_authenticated/dashboard/'
+    | '/api/public/hooks/digest'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -189,6 +201,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
   SignupRoute: typeof SignupRoute
+  ApiPublicHooksDigestRoute: typeof ApiPublicHooksDigestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -284,6 +297,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardApplyRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/api/public/hooks/digest': {
+      id: '/api/public/hooks/digest'
+      path: '/api/public/hooks/digest'
+      fullPath: '/api/public/hooks/digest'
+      preLoaderRoute: typeof ApiPublicHooksDigestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -333,6 +353,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
   SignupRoute: SignupRoute,
+  ApiPublicHooksDigestRoute: ApiPublicHooksDigestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
