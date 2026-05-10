@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
 import { tailorResume, parseResumeText, extractMilestones } from "@/lib/resume.functions";
@@ -332,18 +332,42 @@ function serializeResumeToText(d: ResumeData): string {
 
 function Tailor() {
   const tailorFn = useServerFn(tailorResume);
-  const [content, setContent] = useState("");
   const [jd, setJd] = useState("");
   const [out, setOut] = useState<{ tailored_resume: string; changes: string[]; gaps: string[] } | null>(null);
   const [loading, setLoading] = useState(false);
+  const [savedResume, setSavedResume] = useState<{ id: string; label: string | null; content: string | null; created_at: string | null } | null>(null);
+  const [loadingResume, setLoadingResume] = useState(true);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return;
+        const { data, error } = await supabase
+          .from("resumes")
+          .select("id,label,content,created_at")
+          .eq("user_id", user.id)
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (error) throw error;
+        setSavedResume(data);
+      } catch (e: any) {
+        toast.error(e.message || "Couldn't load saved resume");
+      } finally {
+        setLoadingResume(false);
+      }
+    })();
+  }, []);
 
   const generate = async () => {
-    if (!content.trim() || !jd.trim()) return toast.error("Need both resume and job description");
+    if (!savedResume?.content) return toast.error("Save a resume in the Builder tab first");
+    if (!jd.trim()) return toast.error("Paste a job description");
     setLoading(true);
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) throw new Error("No session");
-      const r = await tailorFn({ data: { accessToken: session.access_token, resumeContent: content, jobDescription: jd } });
+      const r = await tailorFn({ data: { accessToken: session.access_token, resumeContent: savedResume.content, jobDescription: jd } });
       setOut(r);
     } catch (e: any) { toast.error(e.message); } finally { setLoading(false); }
   };
@@ -351,13 +375,26 @@ function Tailor() {
   return (
     <div className="grid lg:grid-cols-2 gap-6">
       <div className="space-y-4 rounded-2xl border border-border p-6" style={{ background: "var(--gradient-card)" }}>
-        <div><Label>Your resume (plain text)</Label>
-          <Textarea rows={12} value={content} onChange={(e) => setContent(e.target.value)} placeholder="Paste your full resume here…" />
+        <div>
+          <Label>Your saved resume</Label>
+          {loadingResume ? (
+            <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" /> Loading…</div>
+          ) : savedResume ? (
+            <div className="mt-2 rounded-lg border border-border bg-input p-3">
+              <div className="text-sm font-medium">{savedResume.label || "Resume"}</div>
+              {savedResume.created_at && <div className="text-xs text-muted-foreground mt-0.5">Saved {new Date(savedResume.created_at).toLocaleDateString()}</div>}
+              <pre className="whitespace-pre-wrap text-xs text-muted-foreground mt-3 max-h-48 overflow-auto">{(savedResume.content || "").slice(0, 600)}{(savedResume.content || "").length > 600 ? "…" : ""}</pre>
+            </div>
+          ) : (
+            <div className="mt-2 rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
+              No saved resume yet. Build and save one in the <span className="font-medium text-foreground">Builder</span> tab first.
+            </div>
+          )}
         </div>
         <div><Label>Target job description</Label>
           <Textarea rows={8} value={jd} onChange={(e) => setJd(e.target.value)} placeholder="Paste the job description…" />
         </div>
-        <Button onClick={generate} disabled={loading}>{loading ? <><Loader2 className="size-4 animate-spin" /> Tailoring…</> : "Tailor for this job"}</Button>
+        <Button onClick={generate} disabled={loading || !savedResume}>{loading ? <><Loader2 className="size-4 animate-spin" /> Tailoring…</> : "Tailor for this job"}</Button>
       </div>
       <div className="rounded-2xl border border-border p-6" style={{ background: "var(--gradient-card)" }}>
         {!out ? (
