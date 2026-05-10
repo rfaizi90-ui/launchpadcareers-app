@@ -9,15 +9,13 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Loader2, DollarSign, Sparkles } from "lucide-react";
 import { toast } from "sonner";
-import { inferCountry } from "@/lib/locations";
 
 export const Route = createFileRoute("/_authenticated/dashboard/salary")({ component: SalaryEstimator });
 
 function SalaryEstimator() {
   const fn = useServerFn(estimateSalary);
   const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [location, setLocation] = useState("");
+  const [skills, setSkills] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<number | null>(null);
 
@@ -28,17 +26,12 @@ function SalaryEstimator() {
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) throw new Error("Sign in required");
-      const country = inferCountry(location, "us");
-      const parts = location.split(",").map((s) => s.trim()).filter(Boolean);
-      // location1 should be a state/region — usually the second token (e.g. "San Francisco, CA, United States" → "CA").
-      const location1 = parts.length >= 2 ? parts[parts.length - 2] : parts[0];
       const out = await fn({
         data: {
           accessToken: session.access_token,
-          country,
+          country: "us",
           title,
-          description,
-          location1: location1 || undefined,
+          description: skills || undefined,
         },
       });
       if (out.error) {
@@ -63,7 +56,7 @@ function SalaryEstimator() {
         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md border-2 border-ink bg-butter">Premium</span>
       </div>
       <p className="text-muted-foreground mb-8">
-        Paste a job title and description — we'll predict the market salary using live data.
+        Enter a job title (and optionally a few key skills) — we'll predict the market salary using live data.
       </p>
 
       <form onSubmit={run} className="brand-card p-6 space-y-4">
@@ -72,15 +65,11 @@ function SalaryEstimator() {
           <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Senior Product Designer" required />
         </div>
         <div>
-          <Label className="text-xs">Location</Label>
-          <Input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="San Francisco, CA, United States" />
-        </div>
-        <div>
-          <Label className="text-xs">Job description</Label>
-          <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={8} placeholder="Paste the full job description here…" required />
+          <Label className="text-xs">Specific skills <span className="text-ink/50 font-normal">(optional)</span></Label>
+          <Textarea value={skills} onChange={(e) => setSkills(e.target.value)} rows={5} placeholder="e.g. Figma, design systems, prototyping, user research" />
         </div>
         <div className="flex justify-end">
-          <Button type="submit" disabled={loading || !title || !description}>
+          <Button type="submit" disabled={loading || !title}>
             {loading ? <><Loader2 className="size-4 animate-spin" /> Estimating…</> : <><Sparkles className="size-4" /> Estimate salary</>}
           </Button>
         </div>
