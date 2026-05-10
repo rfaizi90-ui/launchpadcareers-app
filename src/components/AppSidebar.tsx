@@ -1,5 +1,5 @@
 import { Link, useNavigate, useLocation } from "@tanstack/react-router";
-import { Briefcase, FileText, MessageSquareQuote, Sparkles, Settings, BookHeart, LogOut } from "lucide-react";
+import { Briefcase, FileText, MessageSquareQuote, Sparkles, BookHeart, LogOut, User } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -8,8 +8,8 @@ const items = [
   { to: "/dashboard/jobs", label: "Jobs", icon: Briefcase },
   { to: "/dashboard/resume", label: "Resume", icon: FileText },
   { to: "/dashboard/milestones", label: "Milestones", icon: BookHeart },
-  { to: "/dashboard/apply", label: "Apply", icon: MessageSquareQuote },
-  { to: "/dashboard/settings", label: "Settings", icon: Settings },
+  { to: "/dashboard/apply", label: "Response Generator", icon: MessageSquareQuote },
+  { to: "/dashboard/settings", label: "Profile", icon: User },
 ] as const;
 
 export function AppSidebar() {

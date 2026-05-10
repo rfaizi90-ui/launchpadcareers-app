@@ -54,7 +54,10 @@ function Milestones() {
 
   return (
     <div className="p-8 max-w-4xl mx-auto">
-      <h1 className="text-3xl font-semibold tracking-tight mb-6">Career memory bank</h1>
+      <h1 className="text-3xl font-semibold tracking-tight mb-2">Career memory bank</h1>
+      <h2 className="text-base text-muted-foreground mb-6 max-w-3xl">
+        Capture your proudest professional wins here — projects you led, problems you solved, results you delivered. The Response Generator pulls from this bank to draft honest, specific answers to application questions in your voice.
+      </h2>
       <div className="rounded-2xl border border-border p-6 mb-6 space-y-3" style={{ background: "var(--gradient-card)" }}>
         <div><Label>Title</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
         <div><Label>Situation</Label><Textarea rows={2} value={form.situation} onChange={(e) => setForm({ ...form, situation: e.target.value })} /></div>

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
 import { fetchJobs } from "@/lib/jobs.functions";
@@ -9,8 +9,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import {
+  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+} from "@/components/ui/dialog";
 import { toast } from "sonner";
-import { Briefcase, MapPin, Loader2, ExternalLink, Search, SlidersHorizontal } from "lucide-react";
+import { Briefcase, MapPin, Loader2, ExternalLink, Search, SlidersHorizontal, BellPlus } from "lucide-react";
+import { inferCountry, suggestLocations } from "@/lib/locations";
 
 export const Route = createFileRoute("/_authenticated/dashboard/jobs")({ component: Jobs });
 
@@ -21,13 +26,12 @@ type Filters = {
   where: string;
   skills: string;
   exclude: string;
-  experience: string; // junior | mid | senior | "" -> appended to what
+  experience: string;
   distance_km: string;
   salary_min: string;
   salary_max: string;
   max_days_old: string;
   sort_by: "relevance" | "date" | "salary";
-  country: string;
   full_time: boolean;
   part_time: boolean;
   contract: boolean;
@@ -46,7 +50,6 @@ const defaultFilters: Filters = {
   salary_max: "",
   max_days_old: "30",
   sort_by: "relevance",
-  country: "us",
   full_time: false,
   part_time: false,
   contract: false,
@@ -76,10 +79,11 @@ function Jobs() {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) throw new Error("No session");
       const whatWithExp = [filters.experience, filters.what].filter(Boolean).join(" ").trim();
+      const country = inferCountry(filters.where, "us");
       const out = await fetchFn({
         data: {
           accessToken: session.access_token,
-          country: filters.country || "us",
+          country,
           what: whatWithExp || undefined,
           where: filters.where || undefined,
           skills: filters.skills || undefined,
@@ -119,7 +123,7 @@ function Jobs() {
             <Input value={filters.what} onChange={(e) => update("what", e.target.value)} placeholder="e.g. product designer" />
           </Field>
           <Field label="Location">
-            <Input value={filters.where} onChange={(e) => update("where", e.target.value)} placeholder="City, state, or country" />
+            <LocationAutocomplete value={filters.where} onChange={(v) => update("where", v)} />
           </Field>
           <Field label="Experience">
             <Select value={filters.experience || "any"} onValueChange={(v) => update("experience", v === "any" ? "" : v)}>
@@ -137,6 +141,11 @@ function Jobs() {
           <Field label="Skills (comma separated)">
             <Input value={filters.skills} onChange={(e) => update("skills", e.target.value)} placeholder="figma, react, sql" />
           </Field>
+        </div>
+
+        <div className="flex items-center gap-3 rounded-lg border border-border bg-background/40 px-3 py-2 w-fit">
+          <Switch checked={filters.remote_only} onCheckedChange={(v) => update("remote_only", v)} id="remote-toggle" />
+          <Label htmlFor="remote-toggle" className="cursor-pointer">Remote only</Label>
         </div>
 
         {showAdvanced && (
@@ -166,23 +175,7 @@ function Jobs() {
                 </SelectContent>
               </Select>
             </Field>
-            <Field label="Country">
-              <Select value={filters.country} onValueChange={(v) => update("country", v)}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="us">United States</SelectItem>
-                  <SelectItem value="gb">United Kingdom</SelectItem>
-                  <SelectItem value="ca">Canada</SelectItem>
-                  <SelectItem value="au">Australia</SelectItem>
-                  <SelectItem value="de">Germany</SelectItem>
-                  <SelectItem value="fr">France</SelectItem>
-                  <SelectItem value="nl">Netherlands</SelectItem>
-                  <SelectItem value="in">India</SelectItem>
-                </SelectContent>
-              </Select>
-            </Field>
             <div className="lg:col-span-4 flex flex-wrap gap-5 pt-1">
-              <Toggle label="Remote only" checked={filters.remote_only} onChange={(v) => update("remote_only", v)} />
               <Toggle label="Full-time" checked={filters.full_time} onChange={(v) => update("full_time", v)} />
               <Toggle label="Part-time" checked={filters.part_time} onChange={(v) => update("part_time", v)} />
               <Toggle label="Contract" checked={filters.contract} onChange={(v) => update("contract", v)} />
@@ -196,6 +189,7 @@ function Jobs() {
             <SlidersHorizontal className="size-4" /> {showAdvanced ? "Hide" : "More"} filters
           </Button>
           <div className="flex gap-2">
+            <SaveAlertDialog filters={filters} />
             <Button type="button" variant="outline" onClick={() => setFilters(defaultFilters)} disabled={loading}>Reset</Button>
             <Button type="submit" disabled={loading}>
               {loading ? <><Loader2 className="size-4 animate-spin" /> Searching…</> : <><Search className="size-4" /> Search jobs</>}
@@ -233,6 +227,124 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
       <Checkbox checked={checked} onCheckedChange={(v) => onChange(Boolean(v))} />
       {label}
     </label>
+  );
+}
+
+function LocationAutocomplete({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const [highlight, setHighlight] = useState(0);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const suggestions = useMemo(() => suggestLocations(value, 8), [value]);
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, []);
+
+  const pick = (label: string) => { onChange(label); setOpen(false); };
+
+  return (
+    <div className="relative" ref={wrapperRef}>
+      <Input
+        value={value}
+        placeholder="Start typing a city or country…"
+        onChange={(e) => { onChange(e.target.value); setOpen(true); setHighlight(0); }}
+        onFocus={() => setOpen(true)}
+        onKeyDown={(e) => {
+          if (!open || suggestions.length === 0) return;
+          if (e.key === "ArrowDown") { e.preventDefault(); setHighlight((h) => Math.min(h + 1, suggestions.length - 1)); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); setHighlight((h) => Math.max(h - 1, 0)); }
+          else if (e.key === "Enter") { e.preventDefault(); pick(suggestions[highlight].label); }
+          else if (e.key === "Escape") setOpen(false);
+        }}
+        autoComplete="off"
+      />
+      {open && suggestions.length > 0 && (
+        <div className="absolute z-20 mt-1 w-full rounded-lg border border-border bg-popover shadow-lg max-h-72 overflow-auto">
+          {suggestions.map((s, i) => (
+            <button
+              type="button"
+              key={s.label}
+              onMouseDown={(e) => { e.preventDefault(); pick(s.label); }}
+              onMouseEnter={() => setHighlight(i)}
+              className={`w-full text-left px-3 py-2 text-sm flex items-center gap-2 ${i === highlight ? "bg-accent text-accent-foreground" : "hover:bg-accent/50"}`}
+            >
+              <MapPin className="size-3 text-muted-foreground" /> {s.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SaveAlertDialog({ filters }: { filters: Filters }) {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [frequency, setFrequency] = useState<"daily" | "weekly" | "monthly">("weekly");
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      const auto = [filters.what, filters.where].filter(Boolean).join(" — ") || "My job alert";
+      setName(auto);
+    }
+  }, [open, filters.what, filters.where]);
+
+  const save = async () => {
+    setSaving(true);
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("Sign in required");
+      const { error } = await supabase.from("job_alerts").insert({
+        user_id: user.id, name: name.trim() || "My job alert",
+        filters: filters as any, frequency,
+      } as any);
+      if (error) throw error;
+      toast.success("Job alert saved");
+      setOpen(false);
+    } catch (e: any) { toast.error(e.message); }
+    finally { setSaving(false); }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button type="button" variant="outline"><BellPlus className="size-4" /> Save as alert</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Create job alert</DialogTitle>
+          <DialogDescription>
+            We'll email you new matches for this exact search at the frequency you choose. You can manage alerts anytime in your Profile.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="space-y-3">
+          <div>
+            <Label className="text-xs">Alert name</Label>
+            <Input value={name} onChange={(e) => setName(e.target.value)} />
+          </div>
+          <div>
+            <Label className="text-xs">Frequency</Label>
+            <Select value={frequency} onValueChange={(v: any) => setFrequency(v)}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="daily">Daily</SelectItem>
+                <SelectItem value="weekly">Weekly</SelectItem>
+                <SelectItem value="monthly">Monthly</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+        <DialogFooter>
+          <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+          <Button onClick={save} disabled={saving}>{saving ? "Saving…" : "Create alert"}</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
 

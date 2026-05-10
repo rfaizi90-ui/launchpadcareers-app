@@ -46,7 +46,7 @@ function Apply() {
     <div className="p-8 max-w-4xl mx-auto">
       <div className="flex items-center gap-3 mb-6">
         <MessageSquareQuote className="size-7 text-primary" />
-        <h1 className="text-3xl font-semibold tracking-tight">Application response generator</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Response generator</h1>
       </div>
       <p className="text-muted-foreground mb-6">Drafts honest, milestone-grounded answers to application questions.</p>
 

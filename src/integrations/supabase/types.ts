@@ -43,6 +43,33 @@ export type Database = {
           },
         ]
       }
+      job_alerts: {
+        Row: {
+          created_at: string
+          filters: Json
+          frequency: string
+          id: string
+          name: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          filters?: Json
+          frequency?: string
+          id?: string
+          name: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          filters?: Json
+          frequency?: string
+          id?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       job_scores: {
         Row: {
           created_at: string | null
@@ -176,6 +203,7 @@ export type Database = {
           created_at: string | null
           currency: string | null
           digest_enabled: boolean | null
+          digest_frequency: string
           experience_years: number | null
           full_name: string | null
           id: string
@@ -195,6 +223,7 @@ export type Database = {
           created_at?: string | null
           currency?: string | null
           digest_enabled?: boolean | null
+          digest_frequency?: string
           experience_years?: number | null
           full_name?: string | null
           id: string
@@ -214,6 +243,7 @@ export type Database = {
           created_at?: string | null
           currency?: string | null
           digest_enabled?: boolean | null
+          digest_frequency?: string
           experience_years?: number | null
           full_name?: string | null
           id?: string
