@@ -374,16 +374,16 @@ function SaveAlertDialog({ filters }: { filters: Filters }) {
 
 function JobCard({ job, onView }: { job: Job; onView: () => void }) {
   return (
-    <div className="rounded-2xl border border-border p-6 hover:border-primary/40 transition" style={{ background: "var(--gradient-card)" }}>
+    <div className="rounded-2xl border border-border p-5 sm:p-6 hover:border-primary/40 transition overflow-hidden min-w-0" style={{ background: "var(--gradient-card)" }}>
       <div className="min-w-0">
-        <h3 className="font-semibold text-lg truncate">{job.title}</h3>
-        <p className="text-sm text-muted-foreground">{job.company}</p>
-        <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
-          {job.location && <span className="inline-flex items-center gap-1"><MapPin className="size-3" />{job.location}</span>}
+        <h3 className="font-semibold text-lg break-words">{job.title}</h3>
+        <p className="text-sm text-muted-foreground break-words">{job.company}</p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-xs text-muted-foreground">
+          {job.location && <span className="inline-flex items-center gap-1 min-w-0 break-words"><MapPin className="size-3 shrink-0" />{job.location}</span>}
           {job.is_remote && <Badge variant="outline" className="text-xs">Remote</Badge>}
         </div>
       </div>
-      <div className="mt-4 flex gap-2">
+      <div className="mt-4 flex flex-wrap gap-2">
         <Button size="sm" variant="outline" onClick={onView}>View</Button>
         {job.url && <Button asChild size="sm" variant="ghost"><a href={job.url} target="_blank" rel="noreferrer">Original <ExternalLink className="size-3" /></a></Button>}
       </div>
