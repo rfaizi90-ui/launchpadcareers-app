@@ -164,7 +164,7 @@ function LibraryView({ loading, resumes, baseResume, onSetupBase, onTailor, onEd
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <ResumeCard r={baseResume} isBase onEdit={onEdit} onDeleted={onChanged} />
         {tailored.map((r) => (
-          <ResumeCard key={r.id} r={r} onEdit={onEdit} onDeleted={onChanged} />
+          <ResumeCard key={`${r.id}:${(r.content || "").length}`} r={r} onEdit={onEdit} onDeleted={onChanged} />
         ))}
       </div>
     </div>
