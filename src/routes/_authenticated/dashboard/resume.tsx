@@ -382,8 +382,8 @@ function Tailor() {
           ) : savedResume ? (
             <div className="mt-2 rounded-lg border border-border bg-input p-3">
               <div className="text-sm font-medium">{savedResume.label || "Resume"}</div>
-              <div className="text-xs text-muted-foreground mt-0.5">Saved {new Date(savedResume.created_at).toLocaleDateString()}</div>
-              <pre className="whitespace-pre-wrap text-xs text-muted-foreground mt-3 max-h-48 overflow-auto">{savedResume.content.slice(0, 600)}{savedResume.content.length > 600 ? "…" : ""}</pre>
+              {savedResume.created_at && <div className="text-xs text-muted-foreground mt-0.5">Saved {new Date(savedResume.created_at).toLocaleDateString()}</div>}
+              <pre className="whitespace-pre-wrap text-xs text-muted-foreground mt-3 max-h-48 overflow-auto">{(savedResume.content || "").slice(0, 600)}{(savedResume.content || "").length > 600 ? "…" : ""}</pre>
             </div>
           ) : (
             <div className="mt-2 rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
