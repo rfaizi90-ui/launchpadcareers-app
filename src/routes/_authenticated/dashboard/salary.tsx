@@ -30,16 +30,21 @@ function SalaryEstimator() {
       if (!session) throw new Error("Sign in required");
       const country = inferCountry(location, "us");
       const parts = location.split(",").map((s) => s.trim()).filter(Boolean);
+      // location1 should be a state/region — usually the second token (e.g. "San Francisco, CA, United States" → "CA").
+      const location1 = parts.length >= 2 ? parts[parts.length - 2] : parts[0];
       const out = await fn({
         data: {
           accessToken: session.access_token,
           country,
           title,
           description,
-          location0: parts[parts.length - 1] || undefined,
-          location1: parts[0] || undefined,
+          location1: location1 || undefined,
         },
       });
+      if (out.error) {
+        toast.error(out.error);
+        return;
+      }
       setResult(out.predicted || 0);
     } catch (e: any) {
       toast.error(e.message || "Could not estimate salary");

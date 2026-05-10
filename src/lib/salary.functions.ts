@@ -19,23 +19,32 @@ export const estimateSalary = createServerFn({ method: "POST" })
     const appKey = process.env.ADZUNA_APP_KEY;
     if (!appId || !appKey) throw new Error("Adzuna keys not configured");
 
+    // Adzuna jobsworth wants location0 = country name (e.g. "US"), location1 = state/region.
+    const COUNTRY_NAMES: Record<string, string> = {
+      us: "US", gb: "UK", ca: "Canada", au: "Australia", de: "Germany",
+      fr: "France", nl: "Netherlands", in: "India", sg: "Singapore",
+      za: "South Africa", nz: "New Zealand", at: "Austria", be: "Belgium",
+      br: "Brazil", ch: "Switzerland", es: "Spain", it: "Italy",
+      mx: "Mexico", pl: "Poland",
+    };
+
     const params = new URLSearchParams();
     params.set("app_id", appId);
     params.set("app_key", appKey);
-    params.set("title", data.title);
-    params.set("description", data.description);
-    if (data.location0) params.set("location0", data.location0);
+    params.set("title", data.title.slice(0, 200));
+    params.set("description", data.description.slice(0, 4000));
+    params.set("location0", COUNTRY_NAMES[data.country] ?? "US");
     if (data.location1) params.set("location1", data.location1);
     params.set("content-type", "application/json");
 
     const url = `https://api.adzuna.com/v1/api/jobs/${data.country}/jobsworth?${params.toString()}`;
     const r = await fetch(url);
     if (!r.ok) {
-      const t = await r.text();
-      throw new Error(`Adzuna jobsworth error ${r.status}: ${t.slice(0, 200)}`);
+      const text = await r.text();
+      console.error("Adzuna jobsworth error", r.status, text.slice(0, 300));
+      return { predicted: 0, error: `We couldn't estimate this role right now (status ${r.status}). Try a shorter description or a different location.` as string };
     }
     const json = await r.json();
-    // Adzuna jobsworth returns a number (predicted salary) or { value }
     const predicted: number = typeof json === "number" ? json : (json?.value ?? json?.salary ?? 0);
-    return { predicted, raw: json };
+    return { predicted, error: null as string | null };
   });
