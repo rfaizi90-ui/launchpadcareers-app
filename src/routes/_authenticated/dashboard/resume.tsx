@@ -85,7 +85,12 @@ function ResumePage() {
         <BaseResumeView
           key={editingId || "new"}
           resumeId={editingId}
-          onSaved={async () => { await refresh(); toast.success("Saved"); }}
+          onSaved={async (savedId?: string) => {
+            await refresh();
+            if (savedId && savedId !== editingId) setEditingId(savedId);
+            toast.success("Resume saved");
+            setView("library");
+          }}
         />
       )}
 
