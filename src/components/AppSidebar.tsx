@@ -1,0 +1,48 @@
+import { Link, useNavigate, useLocation } from "@tanstack/react-router";
+import { Briefcase, FileText, MessageSquareQuote, Sparkles, Settings, BookHeart, LogOut } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+
+const items = [
+  { to: "/dashboard/jobs", label: "Jobs", icon: Briefcase },
+  { to: "/dashboard/resume", label: "Resume", icon: FileText },
+  { to: "/dashboard/milestones", label: "Milestones", icon: BookHeart },
+  { to: "/dashboard/apply", label: "Apply", icon: MessageSquareQuote },
+  { to: "/dashboard/settings", label: "Settings", icon: Settings },
+] as const;
+
+export function AppSidebar() {
+  const nav = useNavigate();
+  const loc = useLocation();
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    toast.success("Signed out");
+    nav({ to: "/" });
+  };
+  return (
+    <aside className="hidden md:flex w-60 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
+      <Link to="/" className="flex items-center gap-2 font-semibold p-5 border-b border-sidebar-border">
+        <span className="size-7 rounded-lg grid place-items-center" style={{ background: "var(--gradient-hero)" }}>
+          <Sparkles className="size-4 text-primary-foreground" />
+        </span>
+        JobMatch
+      </Link>
+      <nav className="flex-1 p-3 space-y-1">
+        {items.map((it) => {
+          const active = loc.pathname.startsWith(it.to);
+          return (
+            <Link key={it.to} to={it.to} className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition ${active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/50"}`}>
+              <it.icon className="size-4" /> {it.label}
+            </Link>
+          );
+        })}
+      </nav>
+      <div className="p-3 border-t border-sidebar-border">
+        <Button variant="ghost" size="sm" className="w-full justify-start" onClick={signOut}>
+          <LogOut className="size-4" /> Sign out
+        </Button>
+      </div>
+    </aside>
+  );
+}
