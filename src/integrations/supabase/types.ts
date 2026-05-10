@@ -233,27 +233,36 @@ export type Database = {
       }
       resumes: {
         Row: {
+          company_name: string | null
           content: string | null
           created_at: string | null
           id: string
           is_base: boolean | null
+          job_title: string | null
           label: string | null
+          resume_type: string
           user_id: string
         }
         Insert: {
+          company_name?: string | null
           content?: string | null
           created_at?: string | null
           id?: string
           is_base?: boolean | null
+          job_title?: string | null
           label?: string | null
+          resume_type?: string
           user_id: string
         }
         Update: {
+          company_name?: string | null
           content?: string | null
           created_at?: string | null
           id?: string
           is_base?: boolean | null
+          job_title?: string | null
           label?: string | null
+          resume_type?: string
           user_id?: string
         }
         Relationships: [
