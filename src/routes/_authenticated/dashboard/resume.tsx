@@ -195,12 +195,17 @@ function ResumeCard({ r, isBase, onEdit, onDeleted }: {
   return (
     <div className="rounded-2xl border border-border p-5 relative flex flex-col gap-3" style={{ background: "var(--gradient-card)" }}>
       {isBase && (
-        <span className="absolute top-3 left-3 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-primary/15 text-primary">
+        <span className="absolute top-2 left-2 z-10 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-1 rounded-md bg-primary text-primary-foreground shadow-sm">
           <BadgeCheck className="size-3" /> Base
         </span>
       )}
-      <div className="aspect-[3/4] rounded-lg bg-muted/40 overflow-hidden border border-border grid place-items-center">
-        <FileText className="size-10 text-muted-foreground/50" />
+      <div className="aspect-[3/4] rounded-lg bg-white overflow-hidden border border-border relative">
+        <div
+          className="absolute top-0 left-0 origin-top-left pointer-events-none"
+          style={{ transform: "scale(0.32)", width: 816 }}
+        >
+          <ResumeTemplate template="classic-sidebar" data={data} />
+        </div>
       </div>
       <div>
         <div className="font-semibold text-sm line-clamp-2">{r.label || (isBase ? "Base resume" : "Untitled resume")}</div>
