@@ -54,7 +54,7 @@ function SalaryEstimator() {
   if (premium === null) return null;
   if (!premium) {
     return (
-      <div className="p-8 max-w-2xl mx-auto text-center">
+      <div className="p-4 md:p-8 max-w-2xl mx-auto text-center">
         <DollarSign className="size-12 mx-auto text-primary mb-4" />
         <h1 className="text-3xl font-semibold">Salary Estimator</h1>
         <p className="text-muted-foreground mt-2 mb-6">Predict market salary for any role using live data. Premium feature.</p>
@@ -64,7 +64,7 @@ function SalaryEstimator() {
   }
 
   return (
-    <div className="p-8 max-w-4xl mx-auto">
+    <div className="p-4 md:p-8 max-w-4xl mx-auto">
       <div className="flex items-center gap-3 mb-2">
         <h1 className="text-3xl font-semibold tracking-tight font-serif">Salary Estimator</h1>
         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md bg-[var(--sun)] text-cream">Beta</span>

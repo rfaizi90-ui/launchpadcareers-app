@@ -70,7 +70,7 @@ function ProfilePage() {
   const isPremium = tier === "premium";
 
   return (
-    <div className="p-8 max-w-3xl mx-auto">
+    <div className="p-4 md:p-8 max-w-3xl mx-auto">
       <div className="flex items-center gap-3 mb-6">
         <User className="size-7 text-primary" />
         <h1 className="text-3xl font-semibold tracking-tight">Profile</h1>

@@ -110,7 +110,7 @@ function Jobs() {
   const update = <K extends keyof Filters>(k: K, v: Filters[K]) => setFilters((f) => ({ ...f, [k]: v }));
 
   return (
-    <div className="p-8 max-w-6xl mx-auto">
+    <div className="p-4 md:p-8 max-w-6xl mx-auto">
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Job dashboard</h1>
@@ -185,11 +185,11 @@ function Jobs() {
           </div>
         )}
 
-        <div className="flex items-center justify-between gap-3 pt-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           <Button type="button" variant="ghost" size="sm" onClick={() => setShowAdvanced((s) => !s)}>
             <SlidersHorizontal className="size-4" /> {showAdvanced ? "Hide" : "More"} filters
           </Button>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <SaveAlertDialog filters={filters} />
             <Button type="button" variant="outline" onClick={() => setFilters(defaultFilters)} disabled={loading}>Reset</Button>
             <Button type="submit" disabled={loading}>
