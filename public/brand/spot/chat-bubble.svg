@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" role="img" aria-label="AI chat bubble with sparkle">
+<title>AI chat bubble spot illustration</title>
+<desc>A chat bubble with AI sparkle and typing dots, representing AI-generated responses.</desc>
+
+<path d="M 24 24 L 184 24 Q 194 24 194 34 L 194 114 Q 194 124 184 124 L 74 124 L 50 152 L 56 124 L 34 124 Q 24 124 24 114 L 24 34 Q 24 24 34 24 Z" fill="#0F0F0F" opacity="0.12"/>
+<path d="M 20 20 L 180 20 Q 190 20 190 30 L 190 110 Q 190 120 180 120 L 70 120 L 46 148 L 52 120 L 30 120 Q 20 120 20 110 L 20 30 Q 20 20 30 20 Z" fill="#FFF5DC" stroke="#0F0F0F" stroke-width="2.5" stroke-linejoin="round"/>
+
+<path d="M 52 56 L 58 70 L 72 74 L 58 78 L 52 92 L 46 78 L 32 74 L 46 70 Z" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2" stroke-linejoin="round"/>
+
+<circle cx="100" cy="70" r="7" fill="#4DC3E8" stroke="#0F0F0F" stroke-width="2"/>
+<circle cx="124" cy="70" r="7" fill="#FF4F2E" stroke="#0F0F0F" stroke-width="2"/>
+<circle cx="148" cy="70" r="7" fill="#FFD96F" stroke="#0F0F0F" stroke-width="2"/>
+
+<rect x="90" y="92" width="80" height="4" rx="2" fill="#0F0F0F" opacity="0.25"/>
+<rect x="90" y="102" width="60" height="4" rx="2" fill="#0F0F0F" opacity="0.25"/>
+</svg>
