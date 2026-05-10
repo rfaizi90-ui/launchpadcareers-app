@@ -80,6 +80,34 @@ function Hero() {
         </div>
 
         <div className="relative grid place-items-center">
+          {/* Floating proof chips in the gap */}
+          <div
+            className="hidden md:flex absolute -left-32 lg:-left-44 top-6 z-20 items-center gap-2 brand-card bg-cream px-3 py-2 rotate-[-6deg] shadow-[var(--shadow-card-sm)] animate-bob"
+            style={{ animationDelay: "0.4s" }}
+          >
+            <span className="text-xl">✨</span>
+            <div className="leading-tight">
+              <div className="font-serif text-base font-semibold">3.2× more</div>
+              <div className="text-[11px] text-ink/60 uppercase tracking-wider">interview rate</div>
+            </div>
+          </div>
+          <div
+            className="hidden md:flex absolute -left-20 lg:-left-28 bottom-8 z-20 items-center gap-2 brand-card bg-butter px-3 py-2 rotate-[4deg] shadow-[var(--shadow-card-sm)] animate-bob"
+            style={{ animationDelay: "1.1s" }}
+          >
+            <span className="text-xl">⚡</span>
+            <div className="leading-tight">
+              <div className="font-serif text-base font-semibold">60 sec</div>
+              <div className="text-[11px] text-ink/60 uppercase tracking-wider">tailored resume</div>
+            </div>
+          </div>
+          <img
+            src="/brand/spot/stars.svg"
+            alt=""
+            aria-hidden
+            className="hidden md:block absolute left-2 lg:left-6 top-1/2 -translate-y-1/2 w-20 opacity-80 animate-drift pointer-events-none"
+            style={{ animationDelay: "0.7s" }}
+          />
           <div className="absolute inset-0 m-auto size-[360px] rounded-full bg-[var(--sky)] border-2 border-ink" aria-hidden />
           <img
             src="/brand/mascot/astro-floating.svg"
