@@ -25,6 +25,15 @@ function Milestones() {
   };
   useEffect(() => { load(); }, []);
 
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("milestones:new")) {
+        localStorage.removeItem("milestones:new");
+        window.dispatchEvent(new Event("milestones:new"));
+      }
+    } catch {}
+  }, []);
+
   const add = async () => {
     if (!form.title) return toast.error("Title required");
     const { data: { user } } = await supabase.auth.getUser();
