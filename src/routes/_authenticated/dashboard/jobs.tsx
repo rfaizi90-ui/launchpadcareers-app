@@ -190,7 +190,7 @@ function Jobs() {
           </Button>
           <div className="flex flex-wrap gap-2">
             <SaveAlertDialog filters={filters} />
-            <Button type="button" variant="outline" onClick={() => { setFilters(defaultFilters); setJobs([]); }} disabled={loading}>Reset</Button>
+            <Button type="button" variant="outline" onClick={() => setFilters(defaultFilters)} disabled={loading}>Reset</Button>
             <Button type="submit" disabled={loading}>
               {loading ? <><Loader2 className="size-4 animate-spin" /> Searching…</> : <><Search className="size-4" /> Search jobs</>}
             </Button>
