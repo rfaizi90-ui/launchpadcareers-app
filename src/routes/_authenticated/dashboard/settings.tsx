@@ -14,7 +14,7 @@ function Settings() {
   const nav = useNavigate();
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState<any>(null);
-  const [form, setForm] = useState({ full_name: "", target_job_title: "", location: "", min_salary: "", remote_only: false, daily_digest_enabled: true });
+  const [form, setForm] = useState({ full_name: "", target_title: "", location_preference: "", salary_min: "", remote_preference: "any", digest_enabled: true });
 
   useEffect(() => { (async () => {
     const { data: { user } } = await supabase.auth.getUser();
@@ -24,11 +24,11 @@ function Settings() {
       setProfile(data);
       setForm({
         full_name: data.full_name || "",
-        target_job_title: data.target_job_title || "",
-        location: data.location || "",
-        min_salary: data.min_salary?.toString() || "",
-        remote_only: !!data.remote_only,
-        daily_digest_enabled: data.daily_digest_enabled !== false,
+        target_title: (data.target_titles || [])[0] || "",
+        location_preference: data.location_preference || "",
+        salary_min: data.salary_min?.toString() || "",
+        remote_preference: data.remote_preference || "any",
+        digest_enabled: data.digest_enabled !== false,
       });
     }
     setLoading(false);
@@ -39,11 +39,11 @@ function Settings() {
     if (!user) return;
     const { error } = await supabase.from("profiles").update({
       full_name: form.full_name,
-      target_job_title: form.target_job_title,
-      location: form.location,
-      min_salary: form.min_salary ? parseInt(form.min_salary) : null,
-      remote_only: form.remote_only,
-      daily_digest_enabled: form.daily_digest_enabled,
+      target_titles: form.target_title ? [form.target_title] : [],
+      location_preference: form.location_preference,
+      salary_min: form.salary_min ? parseInt(form.salary_min) : null,
+      remote_preference: form.remote_preference,
+      digest_enabled: form.digest_enabled,
     }).eq("id", user.id);
     if (error) return toast.error(error.message);
     toast.success("Settings saved");
@@ -66,14 +66,14 @@ function Settings() {
         <h2 className="font-semibold">Profile</h2>
         <div><Label>Full name</Label><Input value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} /></div>
         <div className="grid sm:grid-cols-2 gap-3">
-          <div><Label>Target job title</Label><Input value={form.target_job_title} onChange={(e) => setForm({ ...form, target_job_title: e.target.value })} /></div>
-          <div><Label>Location</Label><Input value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} /></div>
+          <div><Label>Target job title</Label><Input value={form.target_title} onChange={(e) => setForm({ ...form, target_title: e.target.value })} /></div>
+          <div><Label>Location</Label><Input value={form.location_preference} onChange={(e) => setForm({ ...form, location_preference: e.target.value })} /></div>
         </div>
         <div className="grid sm:grid-cols-2 gap-3">
-          <div><Label>Minimum salary</Label><Input type="number" value={form.min_salary} onChange={(e) => setForm({ ...form, min_salary: e.target.value })} /></div>
+          <div><Label>Minimum salary</Label><Input type="number" value={form.salary_min} onChange={(e) => setForm({ ...form, salary_min: e.target.value })} /></div>
           <div className="flex items-center justify-between rounded-lg border border-border px-3 py-2 mt-6 sm:mt-0">
             <Label>Remote only</Label>
-            <Switch checked={form.remote_only} onCheckedChange={(v) => setForm({ ...form, remote_only: v })} />
+            <Switch checked={form.remote_preference === "remote"} onCheckedChange={(v) => setForm({ ...form, remote_preference: v ? "remote" : "any" })} />
           </div>
         </div>
         <div className="flex items-center justify-between rounded-lg border border-border px-3 py-2">
@@ -81,7 +81,7 @@ function Settings() {
             <Label>Daily email digest</Label>
             <p className="text-xs text-muted-foreground">Top job matches in your inbox at 8am UTC.</p>
           </div>
-          <Switch checked={form.daily_digest_enabled} onCheckedChange={(v) => setForm({ ...form, daily_digest_enabled: v })} />
+          <Switch checked={form.digest_enabled} onCheckedChange={(v) => setForm({ ...form, digest_enabled: v })} />
         </div>
         <Button onClick={save}>Save changes</Button>
       </section>
