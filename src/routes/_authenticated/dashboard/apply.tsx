@@ -57,7 +57,7 @@ function Apply() {
         </div>
         <div><Label>Application question</Label><Textarea rows={3} value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} placeholder="Tell us about a time you..." /></div>
         <div><Label>Job description (optional)</Label><Textarea rows={4} value={form.jobDescription} onChange={(e) => setForm({ ...form, jobDescription: e.target.value })} /></div>
-        <Button onClick={() => run(false)} disabled={loading} variant="hero">
+        <Button onClick={() => run(false)} disabled={loading}>
           <Sparkles className="size-4" /> {loading ? "Drafting..." : "Generate response"}
         </Button>
       </div>
