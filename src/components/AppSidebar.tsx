@@ -1,5 +1,5 @@
 import { Link, useNavigate, useLocation } from "@tanstack/react-router";
-import { Briefcase, FileText, MessageSquareQuote, BookHeart, LogOut, User } from "lucide-react";
+import { Briefcase, FileText, MessageSquareQuote, BookHeart, LogOut, User, DollarSign } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -9,6 +9,7 @@ const items = [
   { to: "/dashboard/resume", label: "Resume", icon: FileText },
   { to: "/dashboard/milestones", label: "Milestones", icon: BookHeart },
   { to: "/dashboard/apply", label: "Response Generator", icon: MessageSquareQuote },
+  { to: "/dashboard/salary", label: "Salary Estimator", icon: DollarSign, beta: true },
   { to: "/dashboard/settings", label: "Profile", icon: User },
 ] as const;
 
@@ -33,7 +34,10 @@ export function AppSidebar() {
           const active = loc.pathname.startsWith(it.to);
           return (
             <Link key={it.to} to={it.to} className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition ${active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-cream/70 hover:text-cream hover:bg-sidebar-accent/50"}`}>
-              <it.icon className="size-4" /> {it.label}
+              <it.icon className="size-4" /> <span className="flex-1">{it.label}</span>
+              {"beta" in it && it.beta && (
+                <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--sun)] text-cream">Beta</span>
+              )}
             </Link>
           );
         })}
