@@ -49,7 +49,7 @@ function ProfilePage() {
       digest_enabled: true,
     } as any).eq("id", user.id);
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Profile saved");
   };
 
@@ -57,7 +57,7 @@ function ProfilePage() {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
     const { error } = await supabase.from("profiles").update({ subscription_tier: tier } as any).eq("id", user.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setProfile((p: any) => ({ ...p, subscription_tier: tier }));
     toast.success(tier === "premium" ? "Welcome to Premium!" : "Downgraded to Free");
   };
