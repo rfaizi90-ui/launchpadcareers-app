@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Sparkles } from "lucide-react";
+import { GoogleButton, OrDivider } from "@/components/GoogleButton";
 
 export const Route = createFileRoute("/login")({
   component: Login,
@@ -35,6 +36,8 @@ function Login() {
 
   return (
     <AuthShell title="Welcome back" subtitle="Sign in to your JobMatch account">
+      <GoogleButton label="Sign in with Google" />
+      <OrDivider />
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-2"><Label htmlFor="email">Email</Label><Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
         <div className="space-y-2"><Label htmlFor="pw">Password</Label><Input id="pw" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} /></div>
