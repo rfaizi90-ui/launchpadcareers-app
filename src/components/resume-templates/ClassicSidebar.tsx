@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin, Globe, User, Briefcase, GraduationCap } from "luci
 
 export function ClassicSidebar({ data }: { data: ResumeData }) {
   return (
-    <div className="bg-white text-[#1f2937] w-[816px] min-h-[1056px] flex font-sans text-[12px] leading-snug">
+    <div data-resume-template className="bg-white text-[#1f2937] w-[816px] min-h-[1056px] flex font-sans text-[12px] leading-snug">
       <aside className="w-[260px] shrink-0 bg-[#e9edf2] p-6 flex flex-col gap-6">
         <div className="-mt-6 -mx-6 h-[160px] bg-[#2c3e50] relative">
           {data.photo && (

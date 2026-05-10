@@ -2,7 +2,7 @@ import type { ResumeData } from "@/lib/resume-types";
 
 export function BannerSections({ data }: { data: ResumeData }) {
   return (
-    <div className="bg-white text-[#1a1a1a] w-[816px] min-h-[1056px] px-14 py-12 font-sans text-[12px] leading-relaxed">
+    <div data-resume-template className="bg-white text-[#1a1a1a] w-[816px] min-h-[1056px] px-14 py-12 font-sans text-[12px] leading-relaxed">
       <header className="text-center pb-4 border-b border-gray-300">
         <h1 className="text-[34px] font-extrabold tracking-wide uppercase">{data.name || "Your Name"}</h1>
         <p className="font-semibold mt-1">{data.title}</p>

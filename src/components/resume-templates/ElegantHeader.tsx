@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 
 export function ElegantHeader({ data }: { data: ResumeData }) {
   return (
-    <div className="bg-white text-[#1f2937] w-[816px] min-h-[1056px] font-sans text-[12px] leading-relaxed">
+    <div data-resume-template className="bg-white text-[#1f2937] w-[816px] min-h-[1056px] font-sans text-[12px] leading-relaxed">
       <header className="bg-[#2c3e50] text-white px-12 py-10 flex items-center gap-8">
         {data.photo && (
           <img src={data.photo} alt={data.name} className="w-[140px] h-[140px] rounded-full object-cover border-4 border-white" />
