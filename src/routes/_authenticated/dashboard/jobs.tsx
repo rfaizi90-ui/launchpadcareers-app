@@ -14,12 +14,12 @@ import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
-import { Briefcase, MapPin, Loader2, ExternalLink, Search, SlidersHorizontal, BellPlus } from "lucide-react";
+import { Briefcase, MapPin, Loader2, ExternalLink, Search, SlidersHorizontal, BellPlus, X } from "lucide-react";
 import { inferCountry, suggestLocations } from "@/lib/locations";
 
 export const Route = createFileRoute("/_authenticated/dashboard/jobs")({ component: Jobs });
 
-type Job = { id: string; title: string | null; company: string | null; location: string | null; url: string | null; is_remote: boolean | null; score?: number; reason?: string };
+type Job = { id: string; title: string | null; company: string | null; location: string | null; url: string | null; is_remote: boolean | null; description?: string | null; score?: number; reason?: string };
 
 type Filters = {
   what: string;
@@ -63,6 +63,7 @@ function Jobs() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [filters, setFilters] = useState<Filters>(defaultFilters);
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [openJob, setOpenJob] = useState<Job | null>(null);
 
   const loadCached = async () => {
     const { data: scores } = await supabase.from("job_scores").select("score, reason, job_id, jobs(*)").order("score", { ascending: false }).limit(50);
@@ -205,7 +206,30 @@ function Jobs() {
         </div>
       ) : (
         <div className="grid gap-4">
-          {jobs.map((j) => <JobCard key={j.id} job={j} />)}
+          {jobs.map((j) => <JobCard key={j.id} job={j} onView={() => setOpenJob(j)} />)}
+        </div>
+      )}
+
+      {openJob && (
+        <div className="fixed inset-0 z-40 flex" role="dialog" aria-modal="true">
+          <div className="flex-1 bg-ink/40" onClick={() => setOpenJob(null)} />
+          <aside className="w-full max-w-xl bg-background border-l-2 border-ink shadow-2xl overflow-y-auto">
+            <div className="sticky top-0 bg-background border-b-2 border-ink px-6 py-4 flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h2 className="font-serif text-xl font-semibold truncate">{openJob.title}</h2>
+                <p className="text-sm text-muted-foreground truncate">{openJob.company}{openJob.location ? ` • ${openJob.location}` : ""}</p>
+              </div>
+              <button onClick={() => setOpenJob(null)} className="p-1 hover:bg-muted rounded" aria-label="Close"><X className="size-5" /></button>
+            </div>
+            <div className="px-6 py-5 space-y-4">
+              {openJob.url && (
+                <Button asChild size="sm"><a href={openJob.url} target="_blank" rel="noreferrer">Open original posting <ExternalLink className="size-3" /></a></Button>
+              )}
+              <div className="prose prose-sm max-w-none whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
+                {openJob.description || "No description available for this role."}
+              </div>
+            </div>
+          </aside>
         </div>
       )}
     </div>
@@ -348,26 +372,20 @@ function SaveAlertDialog({ filters }: { filters: Filters }) {
   );
 }
 
-function JobCard({ job }: { job: Job }) {
-  const score = job.score ?? 0;
-  const tone = score >= 70 ? "bg-success/20 text-success border-success/30" : score >= 40 ? "bg-warning/20 text-warning border-warning/30" : "bg-muted text-muted-foreground border-border";
-  const label = score >= 70 ? "High" : score >= 40 ? "Medium" : "Low";
+function JobCard({ job, onView }: { job: Job; onView: () => void }) {
   return (
     <div className="rounded-2xl border border-border p-6 hover:border-primary/40 transition" style={{ background: "var(--gradient-card)" }}>
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h3 className="font-semibold text-lg truncate">{job.title}</h3>
-          <p className="text-sm text-muted-foreground">{job.company}</p>
-          <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
-            {job.location && <span className="inline-flex items-center gap-1"><MapPin className="size-3" />{job.location}</span>}
-            {job.is_remote && <Badge variant="outline" className="text-xs">Remote</Badge>}
-          </div>
-          {job.reason && <p className="text-sm text-muted-foreground mt-3 italic">"{job.reason}"</p>}
+      <div className="min-w-0">
+        <h3 className="font-semibold text-lg truncate">{job.title}</h3>
+        <p className="text-sm text-muted-foreground">{job.company}</p>
+        <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
+          {job.location && <span className="inline-flex items-center gap-1"><MapPin className="size-3" />{job.location}</span>}
+          {job.is_remote && <Badge variant="outline" className="text-xs">Remote</Badge>}
         </div>
-        <Badge className={`shrink-0 ${tone}`} variant="outline">{label} · {score}</Badge>
       </div>
       <div className="mt-4 flex gap-2">
-        {job.url && <Button asChild size="sm" variant="outline"><a href={job.url} target="_blank" rel="noreferrer">View <ExternalLink className="size-3" /></a></Button>}
+        <Button size="sm" variant="outline" onClick={onView}>View</Button>
+        {job.url && <Button asChild size="sm" variant="ghost"><a href={job.url} target="_blank" rel="noreferrer">Original <ExternalLink className="size-3" /></a></Button>}
       </div>
     </div>
   );
