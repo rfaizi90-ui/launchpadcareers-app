@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
 import { tailorResume, parseResumeText, extractMilestones } from "@/lib/resume.functions";
@@ -335,7 +335,7 @@ function Tailor() {
   const [jd, setJd] = useState("");
   const [out, setOut] = useState<{ tailored_resume: string; changes: string[]; gaps: string[] } | null>(null);
   const [loading, setLoading] = useState(false);
-  const [savedResume, setSavedResume] = useState<{ id: string; label: string; content: string; created_at: string } | null>(null);
+  const [savedResume, setSavedResume] = useState<{ id: string; label: string | null; content: string | null; created_at: string | null } | null>(null);
   const [loadingResume, setLoadingResume] = useState(true);
 
   useEffect(() => {
