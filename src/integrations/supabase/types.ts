@@ -14,7 +14,291 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      digest_log: {
+        Row: {
+          id: string
+          job_ids: string[] | null
+          sent_at: string | null
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          job_ids?: string[] | null
+          sent_at?: string | null
+          user_id: string
+        }
+        Update: {
+          id?: string
+          job_ids?: string[] | null
+          sent_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "digest_log_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      job_scores: {
+        Row: {
+          created_at: string | null
+          job_id: string
+          reason: string | null
+          score: number | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          job_id: string
+          reason?: string | null
+          score?: number | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          job_id?: string
+          reason?: string | null
+          score?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_scores_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "job_scores_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jobs: {
+        Row: {
+          company: string | null
+          description: string | null
+          external_id: string | null
+          fetched_at: string | null
+          id: string
+          is_remote: boolean | null
+          location: string | null
+          posted_at: string | null
+          salary_max: number | null
+          salary_min: number | null
+          source: string | null
+          title: string | null
+          url: string | null
+        }
+        Insert: {
+          company?: string | null
+          description?: string | null
+          external_id?: string | null
+          fetched_at?: string | null
+          id?: string
+          is_remote?: boolean | null
+          location?: string | null
+          posted_at?: string | null
+          salary_max?: number | null
+          salary_min?: number | null
+          source?: string | null
+          title?: string | null
+          url?: string | null
+        }
+        Update: {
+          company?: string | null
+          description?: string | null
+          external_id?: string | null
+          fetched_at?: string | null
+          id?: string
+          is_remote?: boolean | null
+          location?: string | null
+          posted_at?: string | null
+          salary_max?: number | null
+          salary_min?: number | null
+          source?: string | null
+          title?: string | null
+          url?: string | null
+        }
+        Relationships: []
+      }
+      milestones: {
+        Row: {
+          action: string | null
+          created_at: string | null
+          id: string
+          result: string | null
+          situation: string | null
+          skills_demonstrated: string[] | null
+          title: string | null
+          user_id: string
+        }
+        Insert: {
+          action?: string | null
+          created_at?: string | null
+          id?: string
+          result?: string | null
+          situation?: string | null
+          skills_demonstrated?: string[] | null
+          title?: string | null
+          user_id: string
+        }
+        Update: {
+          action?: string | null
+          created_at?: string | null
+          id?: string
+          result?: string | null
+          situation?: string | null
+          skills_demonstrated?: string[] | null
+          title?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "milestones_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string | null
+          currency: string | null
+          digest_enabled: boolean | null
+          experience_years: number | null
+          full_name: string | null
+          id: string
+          industries: string[] | null
+          location_preference: string | null
+          onboarded: boolean | null
+          remote_preference: string | null
+          salary_max: number | null
+          salary_min: number | null
+          seniority: string | null
+          skills: string[] | null
+          subscription_tier: string | null
+          target_titles: string[] | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          currency?: string | null
+          digest_enabled?: boolean | null
+          experience_years?: number | null
+          full_name?: string | null
+          id: string
+          industries?: string[] | null
+          location_preference?: string | null
+          onboarded?: boolean | null
+          remote_preference?: string | null
+          salary_max?: number | null
+          salary_min?: number | null
+          seniority?: string | null
+          skills?: string[] | null
+          subscription_tier?: string | null
+          target_titles?: string[] | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          currency?: string | null
+          digest_enabled?: boolean | null
+          experience_years?: number | null
+          full_name?: string | null
+          id?: string
+          industries?: string[] | null
+          location_preference?: string | null
+          onboarded?: boolean | null
+          remote_preference?: string | null
+          salary_max?: number | null
+          salary_min?: number | null
+          seniority?: string | null
+          skills?: string[] | null
+          subscription_tier?: string | null
+          target_titles?: string[] | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      resumes: {
+        Row: {
+          content: string | null
+          created_at: string | null
+          id: string
+          is_base: boolean | null
+          label: string | null
+          user_id: string
+        }
+        Insert: {
+          content?: string | null
+          created_at?: string | null
+          id?: string
+          is_base?: boolean | null
+          label?: string | null
+          user_id: string
+        }
+        Update: {
+          content?: string | null
+          created_at?: string | null
+          id?: string
+          is_base?: boolean | null
+          label?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "resumes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      saved_jobs: {
+        Row: {
+          job_id: string
+          saved_at: string | null
+          user_id: string
+        }
+        Insert: {
+          job_id: string
+          saved_at?: string | null
+          user_id: string
+        }
+        Update: {
+          job_id?: string
+          saved_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_jobs_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "saved_jobs_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
