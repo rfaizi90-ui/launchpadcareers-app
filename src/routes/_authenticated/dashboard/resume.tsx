@@ -240,7 +240,7 @@ function ResumeCard({ r, isBase, onEdit, onDeleted }: {
 
 /* ---------------- View 2: Base resume editor ---------------- */
 
-function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSaved: () => void | Promise<void> }) {
+function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSaved: (savedId?: string) => void | Promise<void> }) {
   const parseFn = useServerFn(parseResumeText);
   const milestonesFn = useServerFn(extractMilestones);
   const [data, setData] = useState<ResumeData>(emptyResume);
@@ -324,21 +324,26 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
       if (resumeId) {
         const { error } = await supabase.from("resumes").update({ content, label }).eq("id", resumeId);
         if (error) throw error;
+        await onSaved(resumeId);
       } else {
         // Upsert base: if a base already exists, update it instead of inserting
         const { data: existing } = await supabase.from("resumes").select("id").eq("user_id", user.id).eq("resume_type", "base").maybeSingle();
         if (existing) {
           const { error } = await supabase.from("resumes").update({ content, label }).eq("id", existing.id);
           if (error) throw error;
+          await onSaved(existing.id);
         } else {
-          const { error } = await supabase.from("resumes").insert({
+          const { data: inserted, error } = await supabase.from("resumes").insert({
             user_id: user.id, label, content, is_base: true, resume_type: "base",
-          });
+          }).select("id").single();
           if (error) throw error;
+          await onSaved(inserted?.id);
         }
       }
-      await onSaved();
-    } catch (e: any) { toast.error(e.message); }
+    } catch (e: any) {
+      console.error("Resume save failed", e);
+      toast.error(e.message || "Failed to save resume");
+    }
     finally { setSaving(false); }
   };
 
