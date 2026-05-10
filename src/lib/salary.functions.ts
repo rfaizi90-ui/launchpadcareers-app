@@ -12,7 +12,11 @@ const Input = z.object({
 export const estimateSalary = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => Input.parse(d))
   .handler(async ({ data }) => {
-    await getUserFromToken(data.accessToken);
+    const { userId, supabase } = await getUserFromToken(data.accessToken);
+    const { data: profile } = await supabase.from("profiles").select("subscription_tier").eq("id", userId).single();
+    if (profile?.subscription_tier !== "premium") {
+      throw new Error("Premium feature — upgrade to estimate salaries.");
+    }
     const appId = process.env.ADZUNA_APP_ID;
     const appKey = process.env.ADZUNA_APP_KEY;
     if (!appId || !appKey) throw new Error("Adzuna keys not configured");

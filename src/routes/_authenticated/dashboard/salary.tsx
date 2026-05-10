@@ -9,11 +9,14 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Loader2, DollarSign, Sparkles } from "lucide-react";
 import { toast } from "sonner";
+import { usePremium } from "@/hooks/use-premium";
+import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated/dashboard/salary")({ component: SalaryEstimator });
 
 function SalaryEstimator() {
   const fn = useServerFn(estimateSalary);
+  const premium = usePremium();
   const [title, setTitle] = useState("");
   const [skills, setSkills] = useState("");
   const [loading, setLoading] = useState(false);
@@ -47,6 +50,18 @@ function SalaryEstimator() {
   };
 
   const fmt = (n: number) => new Intl.NumberFormat(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
+
+  if (premium === null) return null;
+  if (!premium) {
+    return (
+      <div className="p-8 max-w-2xl mx-auto text-center">
+        <DollarSign className="size-12 mx-auto text-primary mb-4" />
+        <h1 className="text-3xl font-semibold">Salary Estimator</h1>
+        <p className="text-muted-foreground mt-2 mb-6">Predict market salary for any role using live data. Premium feature.</p>
+        <Link to="/dashboard/settings"><Button>Upgrade to premium</Button></Link>
+      </div>
+    );
+  }
 
   return (
     <div className="p-8 max-w-4xl mx-auto">
