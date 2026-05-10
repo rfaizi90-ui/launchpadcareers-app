@@ -1,0 +1,80 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
+import { BookHeart, Trash2 } from "lucide-react";
+
+export const Route = createFileRoute("/_authenticated/dashboard/milestones")({ component: Milestones });
+
+function Milestones() {
+  const [items, setItems] = useState<any[]>([]);
+  const [premium, setPremium] = useState(false);
+  const [form, setForm] = useState({ title: "", situation: "", action: "", result: "", skills_demonstrated: "" });
+
+  const load = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    const { data: p } = await supabase.from("profiles").select("subscription_tier").eq("id", user.id).single();
+    setPremium(p?.subscription_tier === "premium");
+    const { data } = await supabase.from("milestones").select("*").eq("user_id", user.id).order("created_at", { ascending: false });
+    setItems(data || []);
+  };
+  useEffect(() => { load(); }, []);
+
+  const add = async () => {
+    if (!form.title) return toast.error("Title required");
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    const { error } = await supabase.from("milestones").insert({
+      user_id: user.id, ...form,
+      skills_demonstrated: form.skills_demonstrated.split(",").map((s) => s.trim()).filter(Boolean),
+    });
+    if (error) return toast.error(error.message);
+    toast.success("Milestone added");
+    setForm({ title: "", situation: "", action: "", result: "", skills_demonstrated: "" });
+    load();
+  };
+
+  const del = async (id: string) => { await supabase.from("milestones").delete().eq("id", id); load(); };
+
+  if (!premium) {
+    return (
+      <div className="p-8 max-w-2xl mx-auto text-center">
+        <BookHeart className="size-12 mx-auto text-primary mb-4" />
+        <h1 className="text-3xl font-semibold">Career memory bank</h1>
+        <p className="text-muted-foreground mt-2 mb-6">Build a private bank of your achievements. Premium feature.</p>
+        <a href="/dashboard/settings"><Button>Upgrade to premium</Button></a>
+      </div>
+    );
+  }
+
+  return (
+    <div className="p-8 max-w-4xl mx-auto">
+      <h1 className="text-3xl font-semibold tracking-tight mb-6">Career memory bank</h1>
+      <div className="rounded-2xl border border-border p-6 mb-6 space-y-3" style={{ background: "var(--gradient-card)" }}>
+        <div><Label>Title</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
+        <div><Label>Situation</Label><Textarea rows={2} value={form.situation} onChange={(e) => setForm({ ...form, situation: e.target.value })} /></div>
+        <div><Label>Action</Label><Textarea rows={2} value={form.action} onChange={(e) => setForm({ ...form, action: e.target.value })} /></div>
+        <div><Label>Result</Label><Textarea rows={2} value={form.result} onChange={(e) => setForm({ ...form, result: e.target.value })} /></div>
+        <div><Label>Skills (comma separated)</Label><Input value={form.skills_demonstrated} onChange={(e) => setForm({ ...form, skills_demonstrated: e.target.value })} /></div>
+        <Button onClick={add}>Add milestone</Button>
+      </div>
+      <div className="grid gap-3">
+        {items.length === 0 && <p className="text-center text-muted-foreground py-8">No milestones yet.</p>}
+        {items.map((m) => (
+          <div key={m.id} className="rounded-xl border border-border p-4 flex justify-between gap-4">
+            <div className="min-w-0">
+              <h3 className="font-semibold">{m.title}</h3>
+              <p className="text-sm text-muted-foreground line-clamp-2 mt-1">{m.result}</p>
+            </div>
+            <Button size="icon" variant="ghost" onClick={() => del(m.id)}><Trash2 className="size-4" /></Button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

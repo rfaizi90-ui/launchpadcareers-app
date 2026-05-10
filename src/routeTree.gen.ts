@@ -18,6 +18,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard/index'
 import { Route as AuthenticatedDashboardResumeRouteImport } from './routes/_authenticated/dashboard/resume'
 import { Route as AuthenticatedDashboardOnboardingRouteImport } from './routes/_authenticated/dashboard/onboarding'
+import { Route as AuthenticatedDashboardMilestonesRouteImport } from './routes/_authenticated/dashboard/milestones'
 import { Route as AuthenticatedDashboardJobsRouteImport } from './routes/_authenticated/dashboard/jobs'
 
 const SignupRoute = SignupRouteImport.update({
@@ -67,6 +68,12 @@ const AuthenticatedDashboardOnboardingRoute =
     path: '/onboarding',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardMilestonesRoute =
+  AuthenticatedDashboardMilestonesRouteImport.update({
+    id: '/milestones',
+    path: '/milestones',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardJobsRoute =
   AuthenticatedDashboardJobsRouteImport.update({
     id: '/jobs',
@@ -81,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/dashboard/jobs': typeof AuthenticatedDashboardJobsRoute
+  '/dashboard/milestones': typeof AuthenticatedDashboardMilestonesRoute
   '/dashboard/onboarding': typeof AuthenticatedDashboardOnboardingRoute
   '/dashboard/resume': typeof AuthenticatedDashboardResumeRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
@@ -91,6 +99,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
   '/dashboard/jobs': typeof AuthenticatedDashboardJobsRoute
+  '/dashboard/milestones': typeof AuthenticatedDashboardMilestonesRoute
   '/dashboard/onboarding': typeof AuthenticatedDashboardOnboardingRoute
   '/dashboard/resume': typeof AuthenticatedDashboardResumeRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
@@ -104,6 +113,7 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/_authenticated/dashboard/jobs': typeof AuthenticatedDashboardJobsRoute
+  '/_authenticated/dashboard/milestones': typeof AuthenticatedDashboardMilestonesRoute
   '/_authenticated/dashboard/onboarding': typeof AuthenticatedDashboardOnboardingRoute
   '/_authenticated/dashboard/resume': typeof AuthenticatedDashboardResumeRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/dashboard'
     | '/dashboard/jobs'
+    | '/dashboard/milestones'
     | '/dashboard/onboarding'
     | '/dashboard/resume'
     | '/dashboard/'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/signup'
     | '/dashboard/jobs'
+    | '/dashboard/milestones'
     | '/dashboard/onboarding'
     | '/dashboard/resume'
     | '/dashboard'
@@ -139,6 +151,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/_authenticated/dashboard'
     | '/_authenticated/dashboard/jobs'
+    | '/_authenticated/dashboard/milestones'
     | '/_authenticated/dashboard/onboarding'
     | '/_authenticated/dashboard/resume'
     | '/_authenticated/dashboard/'
@@ -217,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardOnboardingRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/milestones': {
+      id: '/_authenticated/dashboard/milestones'
+      path: '/milestones'
+      fullPath: '/dashboard/milestones'
+      preLoaderRoute: typeof AuthenticatedDashboardMilestonesRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/jobs': {
       id: '/_authenticated/dashboard/jobs'
       path: '/jobs'
@@ -229,6 +249,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardJobsRoute: typeof AuthenticatedDashboardJobsRoute
+  AuthenticatedDashboardMilestonesRoute: typeof AuthenticatedDashboardMilestonesRoute
   AuthenticatedDashboardOnboardingRoute: typeof AuthenticatedDashboardOnboardingRoute
   AuthenticatedDashboardResumeRoute: typeof AuthenticatedDashboardResumeRoute
   AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
@@ -237,6 +258,8 @@ interface AuthenticatedDashboardRouteChildren {
 const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
   {
     AuthenticatedDashboardJobsRoute: AuthenticatedDashboardJobsRoute,
+    AuthenticatedDashboardMilestonesRoute:
+      AuthenticatedDashboardMilestonesRoute,
     AuthenticatedDashboardOnboardingRoute:
       AuthenticatedDashboardOnboardingRoute,
     AuthenticatedDashboardResumeRoute: AuthenticatedDashboardResumeRoute,
