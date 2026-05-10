@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { Briefcase, MapPin, Loader2, ExternalLink, Search, SlidersHorizontal, BellPlus } from "lucide-react";
-import { CITIES, inferCountry, suggestLocations } from "@/lib/locations";
+import { inferCountry, suggestLocations } from "@/lib/locations";
 
 export const Route = createFileRoute("/_authenticated/dashboard/jobs")({ component: Jobs });
 
