@@ -292,6 +292,10 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
             action: m.action, result: m.result, skills_demonstrated: m.skills_demonstrated || [],
           }));
           await supabase.from("milestones").insert(rows);
+          try {
+            localStorage.setItem("milestones:new", "1");
+            window.dispatchEvent(new Event("milestones:new"));
+          } catch {}
           toast.success(`Added ${ms.length} milestones`, { description: "Review them on the Milestones page." });
         } catch (err) { console.error(err); }
       })();

@@ -11,6 +11,14 @@ import { BookHeart, Trash2 } from "lucide-react";
 export const Route = createFileRoute("/_authenticated/dashboard/milestones")({ component: Milestones });
 
 function Milestones() {
+  if (typeof window !== "undefined") {
+    try {
+      if (localStorage.getItem("milestones:new")) {
+        localStorage.removeItem("milestones:new");
+        window.dispatchEvent(new Event("milestones:new"));
+      }
+    } catch {}
+  }
   const [items, setItems] = useState<any[]>([]);
   const [premium, setPremium] = useState(false);
   const [form, setForm] = useState({ title: "", situation: "", action: "", result: "", skills_demonstrated: "" });
