@@ -526,6 +526,16 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
             </div>
           ) : (
             <>
+              <div className="sticky top-0 z-10 -mx-2 px-2 py-3 backdrop-blur bg-background/80 border-b border-border flex flex-wrap items-center gap-3 justify-between">
+                <div className="text-sm">
+                  <span className="font-medium">Review your tailored resume</span>
+                  <span className="text-muted-foreground"> — click any text to edit, then save when ready.</span>
+                </div>
+                <div className="flex gap-2">
+                  <Button variant="outline" size="sm" onClick={reset}><ArrowLeft className="size-4" /> Start over</Button>
+                  <Button size="sm" onClick={saveVersion}><Save className="size-4" /> Save this version</Button>
+                </div>
+              </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div className="rounded-2xl border border-border p-5 overflow-auto" style={{ background: "var(--gradient-card)" }}>
                   <h3 className="text-sm font-semibold mb-3">Tailored resume <span className="text-xs text-muted-foreground font-normal">(click any text to edit)</span></h3>
@@ -548,7 +558,7 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
                   )}
                 </div>
               </div>
-              <div className="flex gap-3 justify-end">
+              <div className="flex gap-3 justify-end pt-2">
                 <Button variant="outline" onClick={reset}><ArrowLeft className="size-4" /> Start over</Button>
                 <Button onClick={saveVersion}><Save className="size-4" /> Save this version</Button>
               </div>
@@ -562,9 +572,11 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
           <CheckCircle2 className="size-12 mx-auto text-primary mb-3" />
           <h2 className="text-xl font-semibold mb-1">Saved!</h2>
           <p className="text-sm text-muted-foreground mb-6">{savedRow.label}</p>
-          <div className="flex justify-center mb-6">
-            <div className="origin-top scale-[0.4]" style={{ transformOrigin: "top center", height: 420 }}>
-              <div ref={previewRef} className="shadow-2xl"><ResumeTemplate template={template} data={tailoredData} /></div>
+          <div className="mb-6 max-h-[420px] overflow-auto rounded-lg border border-border bg-muted/20 p-4">
+            <div className="flex justify-center">
+              <div className="origin-top scale-[0.55]" style={{ transformOrigin: "top center" }}>
+                <div ref={previewRef} className="shadow-2xl"><ResumeTemplate template={template} data={tailoredData} /></div>
+              </div>
             </div>
           </div>
           <div className="flex flex-wrap gap-3 justify-center">
@@ -636,9 +648,19 @@ function EditableResume({ data, onChange, template, setTemplate, previewRef }: {
         <div className="space-y-4">
           {data.experience.map((e, i) => (
             <div key={i} className="rounded-md border border-border p-3 space-y-1">
-              <div className="flex gap-2">
+              <div className="flex gap-2 items-start">
                 <Editable className="font-semibold text-sm flex-1" value={e.role} onChange={(v) => update("experience", data.experience.map((x, j) => j === i ? { ...x, role: v } : x))} placeholder="Role" />
                 <Editable className="text-sm text-muted-foreground flex-1" value={e.company} onChange={(v) => update("experience", data.experience.map((x, j) => j === i ? { ...x, company: v } : x))} placeholder="Company" />
+                <button
+                  title="Delete experience"
+                  className="text-muted-foreground hover:text-destructive shrink-0 p-1"
+                  onClick={() => {
+                    if (!confirm("Delete this experience?")) return;
+                    update("experience", data.experience.filter((_, j) => j !== i));
+                  }}
+                >
+                  <Trash2 className="size-4" />
+                </button>
               </div>
               <div className="text-xs text-muted-foreground">
                 <Editable className="inline-block" value={e.start} onChange={(v) => update("experience", data.experience.map((x, j) => j === i ? { ...x, start: v } : x))} placeholder="Start" />

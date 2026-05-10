@@ -43,4 +43,10 @@ export const emptyResume: ResumeData = {
   languages: [],
 };
 
-export type TemplateId = "classic-sidebar" | "minimal-centered";
+export type TemplateId =
+  | "classic-sidebar"
+  | "minimal-centered"
+  | "modern-timeline"
+  | "two-column-left"
+  | "banner-sections"
+  | "elegant-header";
