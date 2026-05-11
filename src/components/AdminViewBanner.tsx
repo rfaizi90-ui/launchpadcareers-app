@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { Shield } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function AdminViewBanner() {
   const [isAdmin, setIsAdmin] = useState(false);
@@ -26,12 +27,12 @@ export function AdminViewBanner() {
 
   if (!isAdmin) return null;
   return (
-    <div className="sticky top-0 z-40 w-full bg-[var(--sun)] text-ink border-b border-ink/20 px-4 py-2 flex items-center justify-center gap-3 text-sm font-medium">
+    <div className="sticky top-0 z-40 w-full bg-[var(--sun)] text-ink border-b border-ink/20 px-4 py-2 flex items-center justify-center gap-3 text-sm font-medium flex-wrap">
       <Shield className="size-4" />
       <span>You're viewing the user app as an admin.</span>
-      <Link to="/admin" className="underline font-semibold hover:opacity-80">
-        Switch to Admin view
-      </Link>
+      <Button asChild size="sm" variant="outline" className="bg-ink text-cream border-ink hover:bg-ink/90 hover:text-cream">
+        <Link to="/admin">Open Admin Account</Link>
+      </Button>
     </div>
   );
 }
