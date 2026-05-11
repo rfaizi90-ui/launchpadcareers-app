@@ -1,20 +1,24 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { searchJobs, type TheirStackJob } from "@/lib/jobs.functions";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MapPin, Loader2, ExternalLink, Search, Building2, X } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { MapPin, Loader2, ExternalLink, Search, Building2, X, Lock, ChevronLeft, ChevronRight } from "lucide-react";
 import { suggestLocations } from "@/lib/locations";
+import { usePremium } from "@/hooks/use-premium";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/jobs")({ component: Jobs });
 
-const LIMIT = 20;
+const FREE_LIMIT = 3;
+const PAID_PAGE_SIZE = 5;
+
 const SENIORITIES = [
   { value: "junior", label: "Junior" },
   { value: "mid", label: "Mid" },
@@ -35,77 +39,60 @@ const EMPLOYMENT = [
 
 type Filters = {
   query: string;
-  remote: "any" | "remote" | "onsite";
+  remote: boolean;
   location: string;
   seniority: string[];
   employment: string[];
 };
 
-const defaults: Filters = { query: "", remote: "any", location: "", seniority: [], employment: [] };
-
-function useDebounced<T>(value: T, delay = 300): T {
-  const [v, setV] = useState(value);
-  useEffect(() => {
-    const id = setTimeout(() => setV(value), delay);
-    return () => clearTimeout(id);
-  }, [value, delay]);
-  return v;
-}
+const defaults: Filters = { query: "", remote: false, location: "", seniority: [], employment: [] };
 
 function Jobs() {
   const fetchFn = useServerFn(searchJobs);
+  const premium = usePremium();
   const [filters, setFilters] = useState<Filters>(defaults);
+  const [submitted, setSubmitted] = useState<Filters | null>(null);
+  const [page, setPage] = useState(0);
   const [openJob, setOpenJob] = useState<TheirStackJob | null>(null);
-  const debouncedFilters = useDebounced(filters, 300);
 
-  const queryKey = useMemo(() => ["jobs", debouncedFilters], [debouncedFilters]);
+  const limit = premium ? PAID_PAGE_SIZE : FREE_LIMIT;
+  const offset = premium ? page * PAID_PAGE_SIZE : 0;
 
-  const {
-    data,
-    isLoading,
-    isFetching,
-    isFetchingNextPage,
-    fetchNextPage,
-    hasNextPage,
-    error,
-    refetch,
-  } = useInfiniteQuery({
-    queryKey,
-    initialPageParam: 0,
-    queryFn: async ({ pageParam, signal }) => {
-      const out = await fetchFn({
+  const { data, isLoading, isFetching, error, refetch } = useQuery({
+    queryKey: ["jobs", submitted, page, premium],
+    enabled: !!submitted,
+    queryFn: async ({ signal }) =>
+      fetchFn({
         data: {
-          query: debouncedFilters.query,
-          remote: debouncedFilters.remote,
-          location: debouncedFilters.location,
-          seniority: debouncedFilters.seniority,
-          employment: debouncedFilters.employment,
-          offset: pageParam as number,
-          limit: LIMIT,
+          query: submitted!.query,
+          remote: submitted!.remote ? "remote" : "any",
+          location: submitted!.location,
+          seniority: submitted!.seniority,
+          employment: submitted!.employment,
+          offset,
+          limit,
         },
         signal,
-      });
-      return { ...out, offset: pageParam as number };
-    },
-    getNextPageParam: (last) => (last.jobs.length === LIMIT ? (last as any).offset + LIMIT : undefined),
-    staleTime: 30_000,
+      }),
+    staleTime: 60_000,
   });
 
-  const jobs = useMemo(() => data?.pages.flatMap((p) => p.jobs) ?? [], [data]);
-
-  const sentinel = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!sentinel.current) return;
-    const obs = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && hasNextPage && !isFetchingNextPage) fetchNextPage();
-    }, { rootMargin: "400px" });
-    obs.observe(sentinel.current);
-    return () => obs.disconnect();
-  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+  const jobs = data?.jobs ?? [];
 
   const update = <K extends keyof Filters>(k: K, v: Filters[K]) => setFilters((f) => ({ ...f, [k]: v }));
   const toggleArr = (k: "seniority" | "employment", v: string) =>
     setFilters((f) => ({ ...f, [k]: f[k].includes(v) ? f[k].filter((x) => x !== v) : [...f[k], v] }));
+
+  const onSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!filters.query.trim()) { toast.error("Job title is required"); return; }
+    if (!filters.location.trim()) { toast.error("Location is required"); return; }
+    setPage(0);
+    setSubmitted({ ...filters });
+  };
+
+  const canPrev = premium && page > 0;
+  const canNext = premium && jobs.length === PAID_PAGE_SIZE;
 
   return (
     <div className="p-4 md:p-8 max-w-6xl mx-auto">
@@ -114,30 +101,29 @@ function Jobs() {
         <p className="text-sm text-muted-foreground mt-1">Live results powered by TheirStack — posted in the last 15 days.</p>
       </div>
 
-      <div className="rounded-2xl border border-border p-5 md:p-6 mb-6 space-y-4" style={{ background: "var(--gradient-card)" }}>
+      <form onSubmit={onSearch} className="rounded-2xl border border-border p-5 md:p-6 mb-6 space-y-4" style={{ background: "var(--gradient-card)" }}>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <Field label="Job title">
+          <Field label="Job title *">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-              <Input className="pl-9" value={filters.query} onChange={(e) => update("query", e.target.value)} placeholder="e.g. product manager" />
+              <Input className="pl-9" value={filters.query} onChange={(e) => update("query", e.target.value)} placeholder="e.g. product manager" required />
             </div>
           </Field>
-          <Field label="Location">
+          <Field label="Location *">
             <LocationAutocomplete value={filters.location} onChange={(v) => update("location", v)} />
           </Field>
-          <Field label="Work type">
-            <Select value={filters.remote} onValueChange={(v: any) => update("remote", v)}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="any">Any</SelectItem>
-                <SelectItem value="remote">Remote only</SelectItem>
-                <SelectItem value="onsite">Onsite only</SelectItem>
-              </SelectContent>
-            </Select>
+          <Field label="Remote only">
+            <div className="h-10 flex items-center gap-3">
+              <Switch checked={filters.remote} onCheckedChange={(v) => update("remote", Boolean(v))} />
+              <span className="text-sm text-muted-foreground">{filters.remote ? "On" : "Off"}</span>
+            </div>
           </Field>
-          <div className="flex items-end">
-            <Button type="button" variant="outline" className="w-full" onClick={() => setFilters(defaults)}>
-              Reset filters
+          <div className="flex items-end gap-2">
+            <Button type="submit" className="flex-1" disabled={isFetching}>
+              {isFetching ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" />} Search
+            </Button>
+            <Button type="button" variant="outline" onClick={() => { setFilters(defaults); setSubmitted(null); setPage(0); }}>
+              Reset
             </Button>
           </div>
         </div>
@@ -158,9 +144,14 @@ function Jobs() {
             </div>
           </Field>
         </div>
-      </div>
+      </form>
 
-      {error ? (
+      {!submitted ? (
+        <div className="rounded-2xl border border-dashed border-border p-12 text-center text-muted-foreground">
+          <Search className="size-10 mx-auto mb-3 opacity-50" />
+          <p>Enter a job title and location, then hit Search.</p>
+        </div>
+      ) : error ? (
         <ErrorState message={(error as Error).message} onRetry={() => refetch()} />
       ) : isLoading ? (
         <SkeletonList />
@@ -171,22 +162,28 @@ function Jobs() {
           <div className="grid gap-4">
             {jobs.map((j) => <JobCard key={j.id} job={j} onView={() => setOpenJob(j)} />)}
           </div>
-          <div ref={sentinel} className="h-10" />
-          {isFetchingNextPage && (
-            <div className="flex justify-center py-6 text-muted-foreground">
-              <Loader2 className="size-5 animate-spin" />
+
+          {!premium && (
+            <div className="mt-6 rounded-2xl border-2 border-dashed border-primary/40 p-6 md:p-8 text-center" style={{ background: "var(--gradient-card)" }}>
+              <Lock className="size-8 mx-auto mb-3 text-primary" />
+              <h3 className="text-lg font-semibold mb-1">See more matching jobs</h3>
+              <p className="text-sm text-muted-foreground mb-4">Free accounts see {FREE_LIMIT} results. Upgrade for unlimited browsing with pagination.</p>
+              <Button asChild><Link to="/pricing">Upgrade to Premium</Link></Button>
             </div>
           )}
-          {!hasNextPage && jobs.length > 0 && (
-            <p className="text-center text-xs text-muted-foreground py-6">You've reached the end of the results.</p>
+
+          {premium && (
+            <div className="mt-6 flex items-center justify-between">
+              <Button variant="outline" disabled={!canPrev || isFetching} onClick={() => setPage((p) => Math.max(0, p - 1))}>
+                <ChevronLeft className="size-4" /> Previous
+              </Button>
+              <span className="text-sm text-muted-foreground">Page {page + 1}</span>
+              <Button variant="outline" disabled={!canNext || isFetching} onClick={() => setPage((p) => p + 1)}>
+                Next <ChevronRight className="size-4" />
+              </Button>
+            </div>
           )}
         </>
-      )}
-
-      {isFetching && !isLoading && !isFetchingNextPage && (
-        <div className="fixed bottom-4 right-4 bg-background border border-border rounded-full px-3 py-1.5 text-xs flex items-center gap-2 shadow-lg">
-          <Loader2 className="size-3 animate-spin" /> Updating
-        </div>
       )}
 
       {openJob && <JobDetailDrawer job={openJob} onClose={() => setOpenJob(null)} />}
@@ -302,7 +299,7 @@ function JobDetailDrawer({ job, onClose }: { job: TheirStackJob; onClose: () => 
 function SkeletonList() {
   return (
     <div className="grid gap-4">
-      {Array.from({ length: 5 }).map((_, i) => (
+      {Array.from({ length: 3 }).map((_, i) => (
         <div key={i} className="rounded-2xl border border-border p-5 animate-pulse" style={{ background: "var(--gradient-card)" }}>
           <div className="flex gap-4">
             <div className="size-12 rounded-lg bg-muted" />
@@ -359,6 +356,7 @@ function LocationAutocomplete({ value, onChange }: { value: string; onChange: (v
         placeholder="City, region, or country"
         onChange={(e) => { onChange(e.target.value); setOpen(true); setHighlight(0); }}
         onFocus={() => setOpen(true)}
+        required
         onKeyDown={(e) => {
           if (!open || suggestions.length === 0) return;
           if (e.key === "ArrowDown") { e.preventDefault(); setHighlight((h) => Math.min(h + 1, suggestions.length - 1)); }
