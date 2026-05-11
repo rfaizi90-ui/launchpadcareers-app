@@ -12,7 +12,7 @@ const items = [
   { to: "/dashboard/resume", label: "Resume", icon: FileText },
   { to: "/dashboard/milestones", label: "Milestones", icon: BookHeart },
   { to: "/dashboard/apply", label: "Response Generator", icon: MessageSquareQuote },
-  { to: "/dashboard/salary", label: "Salary Estimator", icon: DollarSign, beta: true },
+  { to: "/dashboard/salary", label: "Salary Estimator", icon: DollarSign },
   { to: "/dashboard/marketplace", label: "Marketplace", icon: Store, beta: true },
   { to: "/dashboard/settings", label: "Profile", icon: User },
 ] as const;
