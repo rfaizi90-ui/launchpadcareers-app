@@ -13,7 +13,7 @@ export const Route = createFileRoute("/signup")({
   beforeLoad: async () => {
     if (typeof window === "undefined") return;
     const { data } = await supabase.auth.getSession();
-    if (data.session) throw redirect({ to: "/dashboard/jobs" });
+    if (data.session) throw redirect({ to: "/dashboard/resume" });
   },
   head: () => ({ meta: [{ title: "Sign up — Launchpad" }] }),
 });
@@ -30,7 +30,7 @@ function Signup() {
     setLoading(true);
     const { error } = await supabase.auth.signUp({
       email, password,
-      options: { data: { full_name: name }, emailRedirectTo: `${window.location.origin}/dashboard/jobs` },
+      options: { data: { full_name: name }, emailRedirectTo: `${window.location.origin}/dashboard/resume` },
     });
     setLoading(false);
     if (error) return toast.error(error.message);

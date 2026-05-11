@@ -64,7 +64,7 @@ function Apply() {
         <h1 className="text-3xl font-semibold tracking-tight">Response generator</h1>
         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md border-2 border-ink bg-butter">Premium</span>
       </div>
-      <p className="text-muted-foreground mb-6">Drafts honest, milestone-grounded answers to application questions.</p>
+      <p className="text-muted-foreground mb-6">Draft honest grounded answers to application questions, powered by your Milestones</p>
 
       <div className="rounded-2xl border border-border p-6 space-y-4" style={{ background: "var(--gradient-card)" }}>
         <div className="grid sm:grid-cols-2 gap-3">

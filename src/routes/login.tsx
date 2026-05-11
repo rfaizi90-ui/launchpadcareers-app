@@ -12,7 +12,7 @@ export const Route = createFileRoute("/login")({
   beforeLoad: async () => {
     if (typeof window === "undefined") return;
     const { data } = await supabase.auth.getSession();
-    if (data.session) throw redirect({ to: "/dashboard/jobs" });
+    if (data.session) throw redirect({ to: "/dashboard/resume" });
   },
   head: () => ({ meta: [{ title: "Sign in — Launchpad" }] }),
 });
@@ -41,7 +41,7 @@ function Login() {
         .maybeSingle();
       isAdmin = !!roleRow;
     }
-    navigate({ to: isAdmin ? "/admin" : "/dashboard/jobs" });
+    navigate({ to: isAdmin ? "/admin" : "/dashboard/resume" });
   };
 
   return (

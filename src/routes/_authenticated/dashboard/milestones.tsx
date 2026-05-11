@@ -68,7 +68,7 @@ function Milestones() {
         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md border-2 border-ink bg-butter">Premium</span>
       </div>
       <h2 className="text-base text-muted-foreground mb-6 max-w-3xl">
-        Capture your proudest professional wins here — projects you led, problems you solved, results you delivered. The Response Generator pulls from this bank to draft honest, specific answers to application questions in your voice.
+        Build a private bank of your achievements that can organically be weaved into your response generator
       </h2>
       <div className="rounded-2xl border border-border p-6 mb-6 space-y-3" style={{ background: "var(--gradient-card)" }}>
         <div><Label>Title</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
