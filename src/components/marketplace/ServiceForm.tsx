@@ -8,14 +8,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { CATEGORIES, DELIVERY_FORMATS, SERVICE_STATUSES, PLATFORM_FEE_PERCENTAGE, formatPrice, type ServiceRow } from "@/lib/marketplace";
+import { CATEGORIES, SERVICE_STATUSES, PLATFORM_FEE_PERCENTAGE, formatPrice, type ServiceRow } from "@/lib/marketplace";
 
 type Form = {
   title: string; category: string; short_description: string; description: string;
-  price: string; duration_minutes: string; delivery_format: string; status: string; tags: string;
+  price: string; duration_minutes: string; status: string; tags: string;
 };
 
-const empty: Form = { title: "", category: CATEGORIES[0].value, short_description: "", description: "", price: "50", duration_minutes: "30", delivery_format: "zoom", status: "draft", tags: "" };
+const empty: Form = { title: "", category: CATEGORIES[0].value, short_description: "", description: "", price: "50", duration_minutes: "30", status: "draft", tags: "" };
 
 export function ServiceForm({ providerId, service }: { providerId: string; service?: ServiceRow }) {
   const nav = useNavigate();
@@ -24,7 +24,7 @@ export function ServiceForm({ providerId, service }: { providerId: string; servi
     short_description: service.short_description ?? "", description: service.description ?? "",
     price: String(Math.round(service.price_cents / 100)),
     duration_minutes: String(service.duration_minutes),
-    delivery_format: service.delivery_format, status: service.status,
+    status: service.status,
     tags: (service.tags ?? []).join(", "),
   } : empty);
   const [saving, setSaving] = useState(false);
@@ -47,7 +47,6 @@ export function ServiceForm({ providerId, service }: { providerId: string; servi
         description: form.description.trim() || null,
         price_cents: priceCents,
         duration_minutes: parseInt(form.duration_minutes, 10) || 30,
-        delivery_format: form.delivery_format,
         status: form.status,
         tags: form.tags.split(",").map((s) => s.trim()).filter(Boolean),
       };
@@ -71,24 +70,14 @@ export function ServiceForm({ providerId, service }: { providerId: string; servi
       <Field label="Title *">
         <Input value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="30-min mock interview for product roles" required />
       </Field>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Category *">
-          <Select value={form.category} onValueChange={(v) => set("category", v)}>
-            <SelectTrigger><SelectValue /></SelectTrigger>
-            <SelectContent>
-              {CATEGORIES.map((c) => <SelectItem key={c.value} value={c.value}>{c.emoji} {c.label}</SelectItem>)}
-            </SelectContent>
-          </Select>
-        </Field>
-        <Field label="Delivery format">
-          <Select value={form.delivery_format} onValueChange={(v) => set("delivery_format", v)}>
-            <SelectTrigger><SelectValue /></SelectTrigger>
-            <SelectContent>
-              {DELIVERY_FORMATS.map((d) => <SelectItem key={d.value} value={d.value}>{d.label}</SelectItem>)}
-            </SelectContent>
-          </Select>
-        </Field>
-      </div>
+      <Field label="Category *">
+        <Select value={form.category} onValueChange={(v) => set("category", v)}>
+          <SelectTrigger><SelectValue /></SelectTrigger>
+          <SelectContent>
+            {CATEGORIES.map((c) => <SelectItem key={c.value} value={c.value}>{c.emoji} {c.label}</SelectItem>)}
+          </SelectContent>
+        </Select>
+      </Field>
       <Field label="Short description">
         <Input value={form.short_description} onChange={(e) => set("short_description", e.target.value)} placeholder="One-liner shown in the marketplace card" maxLength={140} />
       </Field>
