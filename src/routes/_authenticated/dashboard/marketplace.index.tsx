@@ -10,7 +10,7 @@ import { Search, Sparkles, Calendar, Briefcase, LayoutDashboard } from "lucide-r
 import { CATEGORIES, initials, type ServiceWithProvider } from "@/lib/marketplace";
 import { ServiceCard, ServiceCardSkeleton } from "@/components/marketplace/ServiceCard";
 
-export const Route = createFileRoute("/_authenticated/dashboard/marketplace")({ component: Marketplace });
+export const Route = createFileRoute("/_authenticated/dashboard/marketplace/")({ component: Marketplace });
 
 function Marketplace() {
   const [query, setQuery] = useState("");
