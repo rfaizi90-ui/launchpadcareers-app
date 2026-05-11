@@ -292,7 +292,7 @@ function Confirmation({ bookingId, service }: { bookingId: string; service: Serv
           Pick a time that works for you on their Calendly.
         </p>
         <p className="text-xs text-muted-foreground mb-6">Booking ID: {bookingId.slice(0, 8)}</p>
-        <div className="flex flex-col sm:flex-row gap-2 justify-center">
+        <div className="flex flex-col sm:flex-row gap-2 justify-center flex-wrap">
           {calendlyUrl && (
             <Button asChild>
               <a href={calendlyUrl} target="_blank" rel="noreferrer">
