@@ -21,7 +21,7 @@ import {
   parseResumeContent, serializeResumeData, resumeToPlainText, makeTailoredLabel,
   type ResumeRow,
 } from "@/lib/resume-storage";
-import { downloadElementAsPdf } from "@/lib/resume-pdf";
+import { downloadResumePdf } from "@/components/ResumePDF";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/dashboard/resume")({ component: ResumePage });
@@ -179,11 +179,10 @@ function ResumeCard({ r, isBase, onEdit, onDeleted }: {
   const data = useMemo(() => parseResumeContent(r.content), [r.content]);
 
   const onDownload = async () => {
-    if (!hiddenRef.current) return;
     setDownloading(true);
     try {
       toast.info("Preparing PDF…");
-      await downloadElementAsPdf(hiddenRef.current, `${(r.label || data.name || "resume").replace(/\s+/g, "_")}.pdf`);
+      await downloadResumePdf(data, "classic-sidebar", `${(r.label || data.name || "resume").replace(/\s+/g, "_")}.pdf`);
       toast.success("Download started");
     } catch (e: any) { toast.error(e.message || "Download failed"); }
     finally { setDownloading(false); }
@@ -304,11 +303,10 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
   };
 
   const onDownload = async () => {
-    if (!previewRef.current) return;
     setDownloading(true);
     try {
       toast.info("Preparing PDF…");
-      await downloadElementAsPdf(previewRef.current, `${(data.name || "resume").replace(/\s+/g, "_")}.pdf`);
+      await downloadResumePdf(data, template, `${(data.name || "resume").replace(/\s+/g, "_")}.pdf`);
       toast.success("Download started");
     } catch (e: any) { toast.error(e.message || "Download failed"); }
     finally { setDownloading(false); }
@@ -504,10 +502,10 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
   };
 
   const downloadSaved = async () => {
-    if (!previewRef.current) return;
+    if (!tailoredData) return;
     try {
       toast.info("Preparing PDF…");
-      await downloadElementAsPdf(previewRef.current, `${makeTailoredLabel(company, jobTitle).replace(/\s+/g, "_")}.pdf`);
+      await downloadResumePdf(tailoredData, template, `${makeTailoredLabel(company, jobTitle).replace(/\s+/g, "_")}.pdf`);
       toast.success("Download started");
     } catch (e: any) { toast.error(e.message); }
   };
