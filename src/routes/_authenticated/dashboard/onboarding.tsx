@@ -44,6 +44,15 @@ function Onboarding() {
     nav({ to: "/dashboard/resume" });
   };
 
+  const skip = async () => {
+    setSaving(true);
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) { setSaving(false); return; }
+    await supabase.from("profiles").update({ onboarded: true }).eq("id", user.id);
+    setSaving(false);
+    nav({ to: "/dashboard/resume" });
+  };
+
   return (
     <div className="p-4 md:p-8 max-w-2xl mx-auto">
       <div className="mb-8">
@@ -59,7 +68,7 @@ function Onboarding() {
             <div><Label>Full name</Label><Input value={form.full_name} onChange={(e) => set("full_name", e.target.value)} /></div>
             <div><Label>Target job titles (comma separated)</Label><Input placeholder="Product Manager, Senior PM" value={form.target_titles} onChange={(e) => set("target_titles", e.target.value)} /></div>
             <div><Label>Seniority</Label>
-              <select className="w-full h-10 rounded-md border border-input bg-input px-3" value={form.seniority} onChange={(e) => set("seniority", e.target.value)}>
+              <select className="w-full h-10 rounded-md border border-border bg-card text-foreground px-3" value={form.seniority} onChange={(e) => set("seniority", e.target.value)}>
                 {["junior","mid","senior","lead","executive"].map((s) => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
@@ -70,7 +79,7 @@ function Onboarding() {
             <h1 className="text-2xl font-semibold">Location & comp</h1>
             <div><Label>Preferred location</Label><Input placeholder="San Francisco" value={form.location_preference} onChange={(e) => set("location_preference", e.target.value)} /></div>
             <div><Label>Remote preference</Label>
-              <select className="w-full h-10 rounded-md border border-input bg-input px-3" value={form.remote_preference} onChange={(e) => set("remote_preference", e.target.value)}>
+              <select className="w-full h-10 rounded-md border border-border bg-card text-foreground px-3" value={form.remote_preference} onChange={(e) => set("remote_preference", e.target.value)}>
                 {["remote","hybrid","onsite","any"].map((s) => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
@@ -89,7 +98,10 @@ function Onboarding() {
         )}
         <div className="flex justify-between mt-8">
           <Button variant="ghost" onClick={() => setStep((s) => Math.max(1, s - 1))} disabled={step === 1}>Back</Button>
-          {step < 3 ? <Button onClick={() => setStep((s) => s + 1)}>Continue</Button> : <Button onClick={finish} disabled={saving}>{saving ? "Saving…" : "Finish setup"}</Button>}
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={skip} disabled={saving}>Skip for now</Button>
+            {step < 3 ? <Button onClick={() => setStep((s) => s + 1)}>Continue</Button> : <Button onClick={finish} disabled={saving}>{saving ? "Saving…" : "Finish setup"}</Button>}
+          </div>
         </div>
       </div>
     </div>
