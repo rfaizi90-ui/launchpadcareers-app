@@ -119,9 +119,34 @@ function Hero() {
   );
 }
 
-function FeatureCard({ spot, eyebrow, title, body, tint }: { spot: string; eyebrow: string; title: string; body: string; tint: string }) {
+function FeatureCard({
+  spot,
+  eyebrow,
+  title,
+  body,
+  tint,
+  highlight,
+  badge,
+  className,
+}: {
+  spot: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  tint: string;
+  highlight?: boolean;
+  badge?: string;
+  className?: string;
+}) {
   return (
-    <article className="brand-card p-7 flex flex-col">
+    <article
+      className={`brand-card p-7 flex flex-col relative ${highlight ? "ring-2 ring-ink shadow-[var(--shadow-card-lg)] bg-[var(--mint)]/40" : ""} ${className || ""}`}
+    >
+      {badge && (
+        <span className="absolute -top-3 left-6 z-10 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--sun)] text-cream border-2 border-ink shadow-[var(--shadow-card-sm)]">
+          {badge}
+        </span>
+      )}
       <div className="rounded-xl border-2 border-ink p-4 mb-5 grid place-items-center" style={{ background: tint }}>
         <img src={spot} alt="" className="h-32" />
       </div>
@@ -141,18 +166,21 @@ function Features() {
       </div>
       <div className="grid md:grid-cols-3 gap-6">
         <FeatureCard
+          spot="/brand/spot/resume.svg"
+          eyebrow="Tailor — always free"
+          title="A fresh resume for every job"
+          body="Paste a listing, get a sharper resume in under a minute — reordered bullets, integrated keywords, a tighter summary. Others charge $20+/mo for this. We never will."
+          tint="var(--mint)"
+          highlight
+          badge="Free forever"
+          className="md:col-span-2 md:row-span-1"
+        />
+        <FeatureCard
           spot="/brand/spot/search.svg"
           eyebrow="Find"
           title="Jobs that actually fit"
           body="Tell us what you're after. We pull fresh listings, score every one for fit, and send a digest of the best matches."
           tint="var(--butter)"
-        />
-        <FeatureCard
-          spot="/brand/spot/resume.svg"
-          eyebrow="Tailor"
-          title="A resume per role"
-          body="Pick a job, get a sharper resume — reordered bullets, integrated keywords, a tighter summary. No fabrication."
-          tint="var(--mint)"
         />
         <FeatureCard
           spot="/brand/spot/chat-bubble.svg"
