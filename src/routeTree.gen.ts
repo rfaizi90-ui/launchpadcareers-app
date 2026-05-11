@@ -30,6 +30,7 @@ import { Route as AuthenticatedDashboardMarketplaceCoachRouteImport } from './ro
 import { Route as AuthenticatedDashboardMarketplaceBecomeCoachRouteImport } from './routes/_authenticated/dashboard/marketplace.become-coach'
 import { Route as AuthenticatedDashboardMarketplaceServiceIdRouteImport } from './routes/_authenticated/dashboard/marketplace.$serviceId'
 import { Route as AuthenticatedDashboardMarketplaceCoachNewRouteImport } from './routes/_authenticated/dashboard/marketplace.coach.new'
+import { Route as AuthenticatedDashboardMarketplaceCoachEditServiceIdRouteImport } from './routes/_authenticated/dashboard/marketplace.coach.edit.$serviceId'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -149,6 +150,12 @@ const AuthenticatedDashboardMarketplaceCoachNewRoute =
     path: '/new',
     getParentRoute: () => AuthenticatedDashboardMarketplaceCoachRoute,
   } as any)
+const AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute =
+  AuthenticatedDashboardMarketplaceCoachEditServiceIdRouteImport.update({
+    id: '/edit/$serviceId',
+    path: '/edit/$serviceId',
+    getParentRoute: () => AuthenticatedDashboardMarketplaceCoachRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -171,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
   '/dashboard/marketplace/coach/new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
+  '/dashboard/marketplace/coach/edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -192,6 +200,7 @@ export interface FileRoutesByTo {
   '/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
   '/dashboard/marketplace/coach/new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
+  '/dashboard/marketplace/coach/edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -216,6 +225,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
   '/_authenticated/dashboard/marketplace/coach/new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
+  '/_authenticated/dashboard/marketplace/coach/edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -240,6 +250,7 @@ export interface FileRouteTypes {
     | '/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
     | '/dashboard/marketplace/coach/new'
+    | '/dashboard/marketplace/coach/edit/$serviceId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -261,6 +272,7 @@ export interface FileRouteTypes {
     | '/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
     | '/dashboard/marketplace/coach/new'
+    | '/dashboard/marketplace/coach/edit/$serviceId'
   id:
     | '__root__'
     | '/'
@@ -284,6 +296,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
     | '/_authenticated/dashboard/marketplace/coach/new'
+    | '/_authenticated/dashboard/marketplace/coach/edit/$serviceId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -444,17 +457,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardMarketplaceCoachNewRouteImport
       parentRoute: typeof AuthenticatedDashboardMarketplaceCoachRoute
     }
+    '/_authenticated/dashboard/marketplace/coach/edit/$serviceId': {
+      id: '/_authenticated/dashboard/marketplace/coach/edit/$serviceId'
+      path: '/edit/$serviceId'
+      fullPath: '/dashboard/marketplace/coach/edit/$serviceId'
+      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRouteImport
+      parentRoute: typeof AuthenticatedDashboardMarketplaceCoachRoute
+    }
   }
 }
 
 interface AuthenticatedDashboardMarketplaceCoachRouteChildren {
   AuthenticatedDashboardMarketplaceCoachNewRoute: typeof AuthenticatedDashboardMarketplaceCoachNewRoute
+  AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute: typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
 }
 
 const AuthenticatedDashboardMarketplaceCoachRouteChildren: AuthenticatedDashboardMarketplaceCoachRouteChildren =
   {
     AuthenticatedDashboardMarketplaceCoachNewRoute:
       AuthenticatedDashboardMarketplaceCoachNewRoute,
+    AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute:
+      AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute,
   }
 
 const AuthenticatedDashboardMarketplaceCoachRouteWithChildren =
