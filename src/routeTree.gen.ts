@@ -29,6 +29,7 @@ import { Route as AuthenticatedDashboardMarketplaceSessionsRouteImport } from '.
 import { Route as AuthenticatedDashboardMarketplaceCoachRouteImport } from './routes/_authenticated/dashboard/marketplace.coach'
 import { Route as AuthenticatedDashboardMarketplaceBecomeCoachRouteImport } from './routes/_authenticated/dashboard/marketplace.become-coach'
 import { Route as AuthenticatedDashboardMarketplaceServiceIdRouteImport } from './routes/_authenticated/dashboard/marketplace.$serviceId'
+import { Route as AuthenticatedDashboardMarketplaceCoachNewRouteImport } from './routes/_authenticated/dashboard/marketplace.coach.new'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -142,6 +143,12 @@ const AuthenticatedDashboardMarketplaceServiceIdRoute =
     path: '/$serviceId',
     getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
   } as any)
+const AuthenticatedDashboardMarketplaceCoachNewRoute =
+  AuthenticatedDashboardMarketplaceCoachNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedDashboardMarketplaceCoachRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -160,9 +167,10 @@ export interface FileRoutesByFullPath {
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/marketplace/$serviceId': typeof AuthenticatedDashboardMarketplaceServiceIdRoute
   '/dashboard/marketplace/become-coach': typeof AuthenticatedDashboardMarketplaceBecomeCoachRoute
-  '/dashboard/marketplace/coach': typeof AuthenticatedDashboardMarketplaceCoachRoute
+  '/dashboard/marketplace/coach': typeof AuthenticatedDashboardMarketplaceCoachRouteWithChildren
   '/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
+  '/dashboard/marketplace/coach/new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -180,9 +188,10 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/marketplace/$serviceId': typeof AuthenticatedDashboardMarketplaceServiceIdRoute
   '/dashboard/marketplace/become-coach': typeof AuthenticatedDashboardMarketplaceBecomeCoachRoute
-  '/dashboard/marketplace/coach': typeof AuthenticatedDashboardMarketplaceCoachRoute
+  '/dashboard/marketplace/coach': typeof AuthenticatedDashboardMarketplaceCoachRouteWithChildren
   '/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
+  '/dashboard/marketplace/coach/new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -203,9 +212,10 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/_authenticated/dashboard/marketplace/$serviceId': typeof AuthenticatedDashboardMarketplaceServiceIdRoute
   '/_authenticated/dashboard/marketplace/become-coach': typeof AuthenticatedDashboardMarketplaceBecomeCoachRoute
-  '/_authenticated/dashboard/marketplace/coach': typeof AuthenticatedDashboardMarketplaceCoachRoute
+  '/_authenticated/dashboard/marketplace/coach': typeof AuthenticatedDashboardMarketplaceCoachRouteWithChildren
   '/_authenticated/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
+  '/_authenticated/dashboard/marketplace/coach/new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -229,6 +239,7 @@ export interface FileRouteTypes {
     | '/dashboard/marketplace/coach'
     | '/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
+    | '/dashboard/marketplace/coach/new'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -249,6 +260,7 @@ export interface FileRouteTypes {
     | '/dashboard/marketplace/coach'
     | '/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
+    | '/dashboard/marketplace/coach/new'
   id:
     | '__root__'
     | '/'
@@ -271,6 +283,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/marketplace/coach'
     | '/_authenticated/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
+    | '/_authenticated/dashboard/marketplace/coach/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -424,13 +437,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardMarketplaceServiceIdRouteImport
       parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
     }
+    '/_authenticated/dashboard/marketplace/coach/new': {
+      id: '/_authenticated/dashboard/marketplace/coach/new'
+      path: '/new'
+      fullPath: '/dashboard/marketplace/coach/new'
+      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceCoachNewRouteImport
+      parentRoute: typeof AuthenticatedDashboardMarketplaceCoachRoute
+    }
   }
 }
+
+interface AuthenticatedDashboardMarketplaceCoachRouteChildren {
+  AuthenticatedDashboardMarketplaceCoachNewRoute: typeof AuthenticatedDashboardMarketplaceCoachNewRoute
+}
+
+const AuthenticatedDashboardMarketplaceCoachRouteChildren: AuthenticatedDashboardMarketplaceCoachRouteChildren =
+  {
+    AuthenticatedDashboardMarketplaceCoachNewRoute:
+      AuthenticatedDashboardMarketplaceCoachNewRoute,
+  }
+
+const AuthenticatedDashboardMarketplaceCoachRouteWithChildren =
+  AuthenticatedDashboardMarketplaceCoachRoute._addFileChildren(
+    AuthenticatedDashboardMarketplaceCoachRouteChildren,
+  )
 
 interface AuthenticatedDashboardMarketplaceRouteChildren {
   AuthenticatedDashboardMarketplaceServiceIdRoute: typeof AuthenticatedDashboardMarketplaceServiceIdRoute
   AuthenticatedDashboardMarketplaceBecomeCoachRoute: typeof AuthenticatedDashboardMarketplaceBecomeCoachRoute
-  AuthenticatedDashboardMarketplaceCoachRoute: typeof AuthenticatedDashboardMarketplaceCoachRoute
+  AuthenticatedDashboardMarketplaceCoachRoute: typeof AuthenticatedDashboardMarketplaceCoachRouteWithChildren
   AuthenticatedDashboardMarketplaceSessionsRoute: typeof AuthenticatedDashboardMarketplaceSessionsRoute
 }
 
@@ -441,7 +476,7 @@ const AuthenticatedDashboardMarketplaceRouteChildren: AuthenticatedDashboardMark
     AuthenticatedDashboardMarketplaceBecomeCoachRoute:
       AuthenticatedDashboardMarketplaceBecomeCoachRoute,
     AuthenticatedDashboardMarketplaceCoachRoute:
-      AuthenticatedDashboardMarketplaceCoachRoute,
+      AuthenticatedDashboardMarketplaceCoachRouteWithChildren,
     AuthenticatedDashboardMarketplaceSessionsRoute:
       AuthenticatedDashboardMarketplaceSessionsRoute,
   }
@@ -507,3 +542,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
