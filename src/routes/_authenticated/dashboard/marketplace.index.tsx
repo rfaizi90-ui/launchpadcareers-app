@@ -15,7 +15,8 @@ function Marketplace() {
   const [queryInput, setQueryInput] = useState("");
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const hasSearched = query.trim().length > 0 || activeCategory !== null;
+  const [browsing, setBrowsing] = useState(false);
+  const hasSearched = browsing || query.trim().length > 0 || activeCategory !== null;
 
   const { data: isProvider } = useQuery({
     queryKey: ["marketplace", "is-provider"],
@@ -83,7 +84,7 @@ function Marketplace() {
     return out;
   }, [services]);
 
-  const submitSearch = (e: React.FormEvent) => { e.preventDefault(); setQuery(queryInput); };
+  const submitSearch = (e: React.FormEvent) => { e.preventDefault(); setQuery(queryInput); setBrowsing(true); };
 
   return (
     <div className="p-4 md:p-8 max-w-6xl mx-auto pb-24 md:pb-8">
@@ -127,7 +128,7 @@ function Marketplace() {
 
       <div className="flex gap-2 overflow-x-auto pb-3 mb-8 -mx-4 px-4 md:mx-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <button
-          onClick={() => setActiveCategory(null)}
+          onClick={() => { setActiveCategory(null); setBrowsing(true); }}
           className={`shrink-0 px-4 py-2 rounded-full text-sm border transition ${activeCategory === null ? "bg-primary text-primary-foreground border-primary" : "bg-background border-border hover:border-primary/40"}`}
         >
           All
@@ -135,7 +136,7 @@ function Marketplace() {
         {CATEGORIES.map((c) => (
           <button
             key={c.value}
-            onClick={() => setActiveCategory(activeCategory === c.value ? null : c.value)}
+            onClick={() => { setActiveCategory(activeCategory === c.value ? null : c.value); setBrowsing(true); }}
             className={`shrink-0 px-4 py-2 rounded-full text-sm border transition inline-flex items-center gap-1.5 ${activeCategory === c.value ? "bg-primary text-primary-foreground border-primary" : "bg-background border-border hover:border-primary/40"}`}
           >
             <span>{c.emoji}</span> {c.label}
