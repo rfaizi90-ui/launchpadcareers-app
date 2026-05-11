@@ -41,7 +41,7 @@ function Onboarding() {
     setSaving(false);
     if (error) return toast.error(error.message);
     toast.success("Profile saved!");
-    nav({ to: "/dashboard/jobs" });
+    nav({ to: "/dashboard/resume" });
   };
 
   return (
