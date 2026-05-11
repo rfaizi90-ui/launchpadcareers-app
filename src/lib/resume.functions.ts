@@ -58,6 +58,19 @@ export const parseResumeText = createServerFn({ method: "POST" })
     return out;
   });
 
+const ParseGuestInput = z.object({
+  text: z.string().min(20).max(40000),
+});
+
+// Public, unauthenticated parser used by the guest /resume-builder.
+// No DB writes, just an AI call to extract structured resume JSON.
+export const parseResumeTextGuest = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => ParseGuestInput.parse(d))
+  .handler(async ({ data }) => {
+    const out = await callAIJson<ResumeData>(PARSE_PROMPT(data.text));
+    return out;
+  });
+
 const MilestonesInput = z.object({
   accessToken: z.string().min(10),
   text: z.string().min(20).max(40000),
