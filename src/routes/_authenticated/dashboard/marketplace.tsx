@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Search, Sparkles, Calendar, Briefcase } from "lucide-react";
+import { Search, Sparkles, Calendar, Briefcase, LayoutDashboard } from "lucide-react";
 import { CATEGORIES, initials, type ServiceWithProvider } from "@/lib/marketplace";
 import { ServiceCard, ServiceCardSkeleton } from "@/components/marketplace/ServiceCard";
 
@@ -15,6 +15,16 @@ export const Route = createFileRoute("/_authenticated/dashboard/marketplace")({ 
 function Marketplace() {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+
+  const { data: isProvider } = useQuery({
+    queryKey: ["marketplace", "is-provider"],
+    queryFn: async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return false;
+      const { data } = await supabase.from("providers").select("id").eq("user_id", user.id).maybeSingle();
+      return !!data;
+    },
+  });
 
   const { data: services, isLoading } = useQuery({
     queryKey: ["marketplace", "services"],
@@ -84,9 +94,15 @@ function Marketplace() {
           <Button variant="outline" asChild>
             <Link to="/dashboard/marketplace/sessions"><Calendar className="size-4" /> My sessions</Link>
           </Button>
-          <Button asChild>
-            <Link to="/dashboard/marketplace/become-coach"><Sparkles className="size-4" /> Become a coach</Link>
-          </Button>
+          {isProvider ? (
+            <Button asChild>
+              <Link to="/dashboard/marketplace/coach"><LayoutDashboard className="size-4" /> Coach dashboard</Link>
+            </Button>
+          ) : (
+            <Button asChild>
+              <Link to="/dashboard/marketplace/become-coach"><Sparkles className="size-4" /> Become a coach</Link>
+            </Button>
+          )}
         </div>
       </div>
 
