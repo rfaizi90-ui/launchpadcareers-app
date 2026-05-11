@@ -29,6 +29,15 @@ function Apply() {
     } catch {}
   }, []);
 
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("apply:newJob")) {
+        localStorage.removeItem("apply:newJob");
+        window.dispatchEvent(new Event("apply:newJob"));
+      }
+    } catch {}
+  }, []);
+
   const pickJob = (j: { company: string; jobTitle: string; jd: string }) => {
     setForm((f) => ({ ...f, company: j.company, jobTitle: j.jobTitle, jobDescription: j.jd }));
     toast.success(`Loaded ${j.jobTitle} @ ${j.company}`);
