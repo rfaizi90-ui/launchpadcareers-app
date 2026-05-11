@@ -14,6 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
+      bookings: {
+        Row: {
+          amount_cents: number
+          booking_status: string
+          buyer_id: string
+          created_at: string | null
+          id: string
+          provider_id: string
+          scheduled_at: string | null
+          service_id: string
+          stripe_payment_intent: string | null
+        }
+        Insert: {
+          amount_cents?: number
+          booking_status?: string
+          buyer_id: string
+          created_at?: string | null
+          id?: string
+          provider_id: string
+          scheduled_at?: string | null
+          service_id: string
+          stripe_payment_intent?: string | null
+        }
+        Update: {
+          amount_cents?: number
+          booking_status?: string
+          buyer_id?: string
+          created_at?: string | null
+          id?: string
+          provider_id?: string
+          scheduled_at?: string | null
+          service_id?: string
+          stripe_payment_intent?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bookings_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "providers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bookings_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       digest_log: {
         Row: {
           id: string
@@ -200,14 +251,19 @@ export type Database = {
       }
       profiles: {
         Row: {
+          avatar_url: string | null
+          bio: string | null
+          company: string | null
           created_at: string | null
           currency: string | null
+          current_position: string | null
           digest_enabled: boolean | null
           digest_frequency: string
           experience_years: number | null
           full_name: string | null
           id: string
           industries: string[] | null
+          linkedin_url: string | null
           location_preference: string | null
           onboarded: boolean | null
           remote_preference: string | null
@@ -218,16 +274,22 @@ export type Database = {
           subscription_tier: string | null
           target_titles: string[] | null
           updated_at: string | null
+          username: string | null
         }
         Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          company?: string | null
           created_at?: string | null
           currency?: string | null
+          current_position?: string | null
           digest_enabled?: boolean | null
           digest_frequency?: string
           experience_years?: number | null
           full_name?: string | null
           id: string
           industries?: string[] | null
+          linkedin_url?: string | null
           location_preference?: string | null
           onboarded?: boolean | null
           remote_preference?: string | null
@@ -238,16 +300,22 @@ export type Database = {
           subscription_tier?: string | null
           target_titles?: string[] | null
           updated_at?: string | null
+          username?: string | null
         }
         Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          company?: string | null
           created_at?: string | null
           currency?: string | null
+          current_position?: string | null
           digest_enabled?: boolean | null
           digest_frequency?: string
           experience_years?: number | null
           full_name?: string | null
           id?: string
           industries?: string[] | null
+          linkedin_url?: string | null
           location_preference?: string | null
           onboarded?: boolean | null
           remote_preference?: string | null
@@ -258,6 +326,43 @@ export type Database = {
           subscription_tier?: string | null
           target_titles?: string[] | null
           updated_at?: string | null
+          username?: string | null
+        }
+        Relationships: []
+      }
+      providers: {
+        Row: {
+          created_at: string | null
+          expertise: string[] | null
+          headline: string | null
+          id: string
+          onboarding_complete: boolean | null
+          stripe_account_id: string | null
+          updated_at: string | null
+          user_id: string
+          years_experience: number | null
+        }
+        Insert: {
+          created_at?: string | null
+          expertise?: string[] | null
+          headline?: string | null
+          id?: string
+          onboarding_complete?: boolean | null
+          stripe_account_id?: string | null
+          updated_at?: string | null
+          user_id: string
+          years_experience?: number | null
+        }
+        Update: {
+          created_at?: string | null
+          expertise?: string[] | null
+          headline?: string | null
+          id?: string
+          onboarding_complete?: boolean | null
+          stripe_account_id?: string | null
+          updated_at?: string | null
+          user_id?: string
+          years_experience?: number | null
         }
         Relationships: []
       }
@@ -305,6 +410,51 @@ export type Database = {
           },
         ]
       }
+      reviews: {
+        Row: {
+          booking_id: string
+          created_at: string | null
+          id: string
+          provider_id: string
+          rating: number
+          review_text: string | null
+          reviewer_id: string
+        }
+        Insert: {
+          booking_id: string
+          created_at?: string | null
+          id?: string
+          provider_id: string
+          rating: number
+          review_text?: string | null
+          reviewer_id: string
+        }
+        Update: {
+          booking_id?: string
+          created_at?: string | null
+          id?: string
+          provider_id?: string
+          rating?: number
+          review_text?: string | null
+          reviewer_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: true
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       saved_jobs: {
         Row: {
           job_id: string
@@ -334,6 +484,62 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      services: {
+        Row: {
+          category: string
+          created_at: string | null
+          delivery_format: string
+          description: string | null
+          duration_minutes: number
+          id: string
+          price_cents: number
+          provider_id: string
+          short_description: string | null
+          status: string
+          tags: string[] | null
+          title: string
+          updated_at: string | null
+        }
+        Insert: {
+          category: string
+          created_at?: string | null
+          delivery_format?: string
+          description?: string | null
+          duration_minutes?: number
+          id?: string
+          price_cents?: number
+          provider_id: string
+          short_description?: string | null
+          status?: string
+          tags?: string[] | null
+          title: string
+          updated_at?: string | null
+        }
+        Update: {
+          category?: string
+          created_at?: string | null
+          delivery_format?: string
+          description?: string | null
+          duration_minutes?: number
+          id?: string
+          price_cents?: number
+          provider_id?: string
+          short_description?: string | null
+          status?: string
+          tags?: string[] | null
+          title?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "services_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "providers"
             referencedColumns: ["id"]
           },
         ]

@@ -1,5 +1,5 @@
 import { Link, useNavigate, useLocation } from "@tanstack/react-router";
-import { Briefcase, FileText, MessageSquareQuote, BookHeart, LogOut, User, DollarSign, Menu } from "lucide-react";
+import { Briefcase, FileText, MessageSquareQuote, BookHeart, LogOut, User, DollarSign, Menu, Store } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
@@ -13,6 +13,7 @@ const items = [
   { to: "/dashboard/milestones", label: "Milestones", icon: BookHeart },
   { to: "/dashboard/apply", label: "Response Generator", icon: MessageSquareQuote },
   { to: "/dashboard/salary", label: "Salary Estimator", icon: DollarSign, beta: true },
+  { to: "/dashboard/marketplace", label: "Marketplace", icon: Store, beta: true },
   { to: "/dashboard/settings", label: "Profile", icon: User },
 ] as const;
 
