@@ -120,6 +120,31 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  // Recover from stale chunk hashes after the dev/edge server redeploys.
+  // Symptom: URL changes but the route never mounts because the dynamic
+  // import for the new chunk 404s. A single hard reload fetches fresh hashes.
+  if (typeof window !== "undefined" && !(window as any).__chunkReloadInstalled) {
+    (window as any).__chunkReloadInstalled = true;
+    const isChunkLoadError = (msg: string) =>
+      /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module/i.test(
+        msg,
+      );
+    const reloadOnce = () => {
+      const KEY = "__chunkReloadAt";
+      const last = Number(sessionStorage.getItem(KEY) || 0);
+      if (Date.now() - last < 10_000) return; // avoid reload loops
+      sessionStorage.setItem(KEY, String(Date.now()));
+      window.location.reload();
+    };
+    window.addEventListener("error", (e) => {
+      if (e?.message && isChunkLoadError(e.message)) reloadOnce();
+    });
+    window.addEventListener("unhandledrejection", (e) => {
+      const msg = (e?.reason && (e.reason.message || String(e.reason))) || "";
+      if (isChunkLoadError(msg)) reloadOnce();
+    });
+  }
+
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
