@@ -1,8 +1,9 @@
 import type { ResumeData } from "./resume-types";
 import { emptyResume } from "./resume-types";
+import type { TemplateId } from "./resume-types";
 
-export function serializeResumeData(d: ResumeData): string {
-  return JSON.stringify(d);
+export function serializeResumeData(d: ResumeData, template?: TemplateId): string {
+  return JSON.stringify(template ? { ...d, __template: template } : d);
 }
 
 export function parseResumeContent(content: string | null | undefined): ResumeData {
@@ -10,12 +11,24 @@ export function parseResumeContent(content: string | null | undefined): ResumeDa
   try {
     const parsed = JSON.parse(content);
     if (parsed && typeof parsed === "object" && "name" in parsed) {
-      return { ...emptyResume, ...parsed };
+      const { __template, ...rest } = parsed as Record<string, unknown>;
+      return { ...emptyResume, ...(rest as Partial<ResumeData>) };
     }
   } catch {
     // legacy plain-text resume — return empty so user can rebuild
   }
   return { ...emptyResume, profile: content.slice(0, 800) };
+}
+
+export function parseResumeTemplate(content: string | null | undefined): TemplateId | null {
+  if (!content) return null;
+  try {
+    const parsed = JSON.parse(content);
+    if (parsed && typeof parsed === "object" && typeof parsed.__template === "string") {
+      return parsed.__template as TemplateId;
+    }
+  } catch {}
+  return null;
 }
 
 export function resumeToPlainText(d: ResumeData): string {

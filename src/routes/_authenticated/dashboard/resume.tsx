@@ -18,7 +18,7 @@ import { ResumeTemplate, TEMPLATES } from "@/components/resume-templates";
 import { ResumeForm } from "@/components/resume/ResumeForm";
 import { extractTextFromFile } from "@/lib/extract-resume-file";
 import {
-  parseResumeContent, serializeResumeData, resumeToPlainText, makeTailoredLabel,
+  parseResumeContent, parseResumeTemplate, serializeResumeData, resumeToPlainText, makeTailoredLabel,
   type ResumeRow,
 } from "@/lib/resume-storage";
 import { downloadResumePdf } from "@/components/ResumePDF";
@@ -177,12 +177,13 @@ function ResumeCard({ r, isBase, onEdit, onDeleted }: {
   const [downloading, setDownloading] = useState(false);
   const hiddenRef = useRef<HTMLDivElement>(null);
   const data = useMemo(() => parseResumeContent(r.content), [r.content]);
+  const cardTemplate = useMemo<TemplateId>(() => parseResumeTemplate(r.content) || "classic-sidebar", [r.content]);
 
   const onDownload = async () => {
     setDownloading(true);
     try {
       toast.info("Preparing PDF…");
-      await downloadResumePdf(data, "classic-sidebar", `${(r.label || data.name || "resume").replace(/\s+/g, "_")}.pdf`);
+      await downloadResumePdf(data, cardTemplate, `${(r.label || data.name || "resume").replace(/\s+/g, "_")}.pdf`);
       toast.success("Download started");
     } catch (e: any) { toast.error(e.message || "Download failed"); }
     finally { setDownloading(false); }
@@ -208,7 +209,7 @@ function ResumeCard({ r, isBase, onEdit, onDeleted }: {
           className="absolute top-0 left-0 origin-top-left pointer-events-none"
           style={{ transform: "scale(0.32)", width: 816 }}
         >
-          <ResumeTemplate template="classic-sidebar" data={data} />
+          <ResumeTemplate template={cardTemplate} data={data} />
         </div>
       </div>
       <div>
@@ -231,7 +232,7 @@ function ResumeCard({ r, isBase, onEdit, onDeleted }: {
       </div>
       {/* Hidden render for PDF export */}
       <div className="fixed -left-[9999px] top-0 pointer-events-none">
-        <div ref={hiddenRef}><ResumeTemplate template="classic-sidebar" data={data} /></div>
+        <div ref={hiddenRef}><ResumeTemplate template={cardTemplate} data={data} /></div>
       </div>
     </div>
   );
@@ -263,6 +264,8 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
       if (error || !row) return;
       setLoadedRow(row as ResumeRow);
       setData(parseResumeContent(row.content));
+      const t = parseResumeTemplate(row.content);
+      if (t) setTemplate(t);
     })();
   }, [resumeId]);
 
@@ -317,7 +320,7 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("Sign in required");
-      const content = serializeResumeData(data);
+      const content = serializeResumeData(data, template);
       const isEditingTailored = loadedRow && loadedRow.resume_type === "tailored";
       const label = isEditingTailored
         ? loadedRow!.label
@@ -489,7 +492,7 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
       if (!user) throw new Error("Sign in required");
       const label = makeTailoredLabel(company, jobTitle);
       const { data: row, error } = await supabase.from("resumes").insert({
-        user_id: user.id, label, content: serializeResumeData(tailoredData),
+        user_id: user.id, label, content: serializeResumeData(tailoredData, template),
         is_base: false, resume_type: "tailored",
         company_name: company, job_title: jobTitle,
       }).select().single();
