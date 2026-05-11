@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog";
-import { Download, Save, Sparkles, ArrowRight } from "lucide-react";
+import { Download, Save, Sparkles, ArrowRight, Upload, Loader2 } from "lucide-react";
 import type { ResumeData, TemplateId } from "@/lib/resume-types";
 import { emptyResume } from "@/lib/resume-types";
 import { ResumeTemplate, TEMPLATES } from "@/components/resume-templates";
@@ -12,6 +12,9 @@ import { ResumeForm } from "@/components/resume/ResumeForm";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
+import { parseResumeTextGuest } from "@/lib/resume.functions";
+import { extractTextFromFile } from "@/lib/extract-resume-file";
 
 const STORAGE_KEY = "guest:resume:v1";
 
@@ -33,6 +36,28 @@ function GuestResumeBuilder() {
   const [tab, setTab] = useState<"edit" | "preview">("edit");
   const [showGate, setShowGate] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const [parsing, setParsing] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const parseFn = useServerFn(parseResumeTextGuest);
+
+  const onUploadResume = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    setParsing(true);
+    try {
+      toast.info("Parsing your resume…");
+      const text = await extractTextFromFile(f);
+      if (!text || text.length < 20) throw new Error("Couldn't read text from this file");
+      const parsed = await parseFn({ data: { text } });
+      setData({ ...emptyResume, ...parsed, photo: data.photo });
+      toast.success("Resume imported — review and tweak");
+    } catch (err: any) {
+      toast.error(err.message || "Failed to import");
+    } finally {
+      setParsing(false);
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  };
 
   // Load guest draft from localStorage; skip if already signed in (they should use dashboard).
   useEffect(() => {
@@ -92,6 +117,11 @@ function GuestResumeBuilder() {
         </div>
 
         <div className="rounded-2xl border-2 border-ink p-4 flex flex-wrap items-center gap-3 mb-4 bg-white">
+          <input ref={fileRef} type="file" accept=".pdf,.docx,.txt" className="hidden" onChange={onUploadResume} />
+          <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()} disabled={parsing}>
+            {parsing ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
+            {parsing ? "Parsing…" : "Import resume"}
+          </Button>
           <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <span className="text-xs text-muted-foreground">Template:</span>
             {TEMPLATES.map((t) => (
