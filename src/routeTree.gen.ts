@@ -21,9 +21,9 @@ import { Route as AuthenticatedDashboardSalaryRouteImport } from './routes/_auth
 import { Route as AuthenticatedDashboardResumeRouteImport } from './routes/_authenticated/dashboard/resume'
 import { Route as AuthenticatedDashboardOnboardingRouteImport } from './routes/_authenticated/dashboard/onboarding'
 import { Route as AuthenticatedDashboardMilestonesRouteImport } from './routes/_authenticated/dashboard/milestones'
-import { Route as AuthenticatedDashboardMarketplaceRouteImport } from './routes/_authenticated/dashboard/marketplace'
 import { Route as AuthenticatedDashboardJobsRouteImport } from './routes/_authenticated/dashboard/jobs'
 import { Route as AuthenticatedDashboardApplyRouteImport } from './routes/_authenticated/dashboard/apply'
+import { Route as AuthenticatedDashboardMarketplaceIndexRouteImport } from './routes/_authenticated/dashboard/marketplace.index'
 import { Route as ApiPublicHooksDigestRouteImport } from './routes/api/public/hooks/digest'
 import { Route as AuthenticatedDashboardMarketplaceSessionsRouteImport } from './routes/_authenticated/dashboard/marketplace.sessions'
 import { Route as AuthenticatedDashboardMarketplaceCoachNewRouteImport } from './routes/_authenticated/dashboard/marketplace.coach-new'
@@ -97,12 +97,6 @@ const AuthenticatedDashboardMilestonesRoute =
     path: '/milestones',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
-const AuthenticatedDashboardMarketplaceRoute =
-  AuthenticatedDashboardMarketplaceRouteImport.update({
-    id: '/marketplace',
-    path: '/marketplace',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
 const AuthenticatedDashboardJobsRoute =
   AuthenticatedDashboardJobsRouteImport.update({
     id: '/jobs',
@@ -115,6 +109,12 @@ const AuthenticatedDashboardApplyRoute =
     path: '/apply',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardMarketplaceIndexRoute =
+  AuthenticatedDashboardMarketplaceIndexRouteImport.update({
+    id: '/marketplace/',
+    path: '/marketplace/',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const ApiPublicHooksDigestRoute = ApiPublicHooksDigestRouteImport.update({
   id: '/api/public/hooks/digest',
   path: '/api/public/hooks/digest',
@@ -122,39 +122,39 @@ const ApiPublicHooksDigestRoute = ApiPublicHooksDigestRouteImport.update({
 } as any)
 const AuthenticatedDashboardMarketplaceSessionsRoute =
   AuthenticatedDashboardMarketplaceSessionsRouteImport.update({
-    id: '/sessions',
-    path: '/sessions',
-    getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
+    id: '/marketplace/sessions',
+    path: '/marketplace/sessions',
+    getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardMarketplaceCoachNewRoute =
   AuthenticatedDashboardMarketplaceCoachNewRouteImport.update({
-    id: '/coach-new',
-    path: '/coach-new',
-    getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
+    id: '/marketplace/coach-new',
+    path: '/marketplace/coach-new',
+    getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardMarketplaceCoachRoute =
   AuthenticatedDashboardMarketplaceCoachRouteImport.update({
-    id: '/coach',
-    path: '/coach',
-    getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
+    id: '/marketplace/coach',
+    path: '/marketplace/coach',
+    getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardMarketplaceBecomeCoachRoute =
   AuthenticatedDashboardMarketplaceBecomeCoachRouteImport.update({
-    id: '/become-coach',
-    path: '/become-coach',
-    getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
+    id: '/marketplace/become-coach',
+    path: '/marketplace/become-coach',
+    getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardMarketplaceServiceIdRoute =
   AuthenticatedDashboardMarketplaceServiceIdRouteImport.update({
-    id: '/$serviceId',
-    path: '/$serviceId',
-    getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
+    id: '/marketplace/$serviceId',
+    path: '/marketplace/$serviceId',
+    getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute =
   AuthenticatedDashboardMarketplaceCoachEditServiceIdRouteImport.update({
-    id: '/coach-edit/$serviceId',
-    path: '/coach-edit/$serviceId',
-    getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
+    id: '/marketplace/coach-edit/$serviceId',
+    path: '/marketplace/coach-edit/$serviceId',
+    getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -165,7 +165,6 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/dashboard/apply': typeof AuthenticatedDashboardApplyRoute
   '/dashboard/jobs': typeof AuthenticatedDashboardJobsRoute
-  '/dashboard/marketplace': typeof AuthenticatedDashboardMarketplaceRouteWithChildren
   '/dashboard/milestones': typeof AuthenticatedDashboardMilestonesRoute
   '/dashboard/onboarding': typeof AuthenticatedDashboardOnboardingRoute
   '/dashboard/resume': typeof AuthenticatedDashboardResumeRoute
@@ -178,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/marketplace/coach-new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
   '/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
+  '/dashboard/marketplace/': typeof AuthenticatedDashboardMarketplaceIndexRoute
   '/dashboard/marketplace/coach-edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
 }
 export interface FileRoutesByTo {
@@ -187,7 +187,6 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/dashboard/apply': typeof AuthenticatedDashboardApplyRoute
   '/dashboard/jobs': typeof AuthenticatedDashboardJobsRoute
-  '/dashboard/marketplace': typeof AuthenticatedDashboardMarketplaceRouteWithChildren
   '/dashboard/milestones': typeof AuthenticatedDashboardMilestonesRoute
   '/dashboard/onboarding': typeof AuthenticatedDashboardOnboardingRoute
   '/dashboard/resume': typeof AuthenticatedDashboardResumeRoute
@@ -200,6 +199,7 @@ export interface FileRoutesByTo {
   '/dashboard/marketplace/coach-new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
   '/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
+  '/dashboard/marketplace': typeof AuthenticatedDashboardMarketplaceIndexRoute
   '/dashboard/marketplace/coach-edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
 }
 export interface FileRoutesById {
@@ -212,7 +212,6 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/_authenticated/dashboard/apply': typeof AuthenticatedDashboardApplyRoute
   '/_authenticated/dashboard/jobs': typeof AuthenticatedDashboardJobsRoute
-  '/_authenticated/dashboard/marketplace': typeof AuthenticatedDashboardMarketplaceRouteWithChildren
   '/_authenticated/dashboard/milestones': typeof AuthenticatedDashboardMilestonesRoute
   '/_authenticated/dashboard/onboarding': typeof AuthenticatedDashboardOnboardingRoute
   '/_authenticated/dashboard/resume': typeof AuthenticatedDashboardResumeRoute
@@ -225,6 +224,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/marketplace/coach-new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
   '/_authenticated/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
+  '/_authenticated/dashboard/marketplace/': typeof AuthenticatedDashboardMarketplaceIndexRoute
   '/_authenticated/dashboard/marketplace/coach-edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
 }
 export interface FileRouteTypes {
@@ -237,7 +237,6 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/dashboard/apply'
     | '/dashboard/jobs'
-    | '/dashboard/marketplace'
     | '/dashboard/milestones'
     | '/dashboard/onboarding'
     | '/dashboard/resume'
@@ -250,6 +249,7 @@ export interface FileRouteTypes {
     | '/dashboard/marketplace/coach-new'
     | '/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
+    | '/dashboard/marketplace/'
     | '/dashboard/marketplace/coach-edit/$serviceId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -259,7 +259,6 @@ export interface FileRouteTypes {
     | '/signup'
     | '/dashboard/apply'
     | '/dashboard/jobs'
-    | '/dashboard/marketplace'
     | '/dashboard/milestones'
     | '/dashboard/onboarding'
     | '/dashboard/resume'
@@ -272,6 +271,7 @@ export interface FileRouteTypes {
     | '/dashboard/marketplace/coach-new'
     | '/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
+    | '/dashboard/marketplace'
     | '/dashboard/marketplace/coach-edit/$serviceId'
   id:
     | '__root__'
@@ -283,7 +283,6 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/dashboard/apply'
     | '/_authenticated/dashboard/jobs'
-    | '/_authenticated/dashboard/marketplace'
     | '/_authenticated/dashboard/milestones'
     | '/_authenticated/dashboard/onboarding'
     | '/_authenticated/dashboard/resume'
@@ -296,6 +295,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/marketplace/coach-new'
     | '/_authenticated/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
+    | '/_authenticated/dashboard/marketplace/'
     | '/_authenticated/dashboard/marketplace/coach-edit/$serviceId'
   fileRoutesById: FileRoutesById
 }
@@ -394,13 +394,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardMilestonesRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
-    '/_authenticated/dashboard/marketplace': {
-      id: '/_authenticated/dashboard/marketplace'
-      path: '/marketplace'
-      fullPath: '/dashboard/marketplace'
-      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
     '/_authenticated/dashboard/jobs': {
       id: '/_authenticated/dashboard/jobs'
       path: '/jobs'
@@ -415,6 +408,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardApplyRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/marketplace/': {
+      id: '/_authenticated/dashboard/marketplace/'
+      path: '/marketplace'
+      fullPath: '/dashboard/marketplace/'
+      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceIndexRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/api/public/hooks/digest': {
       id: '/api/public/hooks/digest'
       path: '/api/public/hooks/digest'
@@ -424,60 +424,79 @@ declare module '@tanstack/react-router' {
     }
     '/_authenticated/dashboard/marketplace/sessions': {
       id: '/_authenticated/dashboard/marketplace/sessions'
-      path: '/sessions'
+      path: '/marketplace/sessions'
       fullPath: '/dashboard/marketplace/sessions'
       preLoaderRoute: typeof AuthenticatedDashboardMarketplaceSessionsRouteImport
-      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/marketplace/coach-new': {
       id: '/_authenticated/dashboard/marketplace/coach-new'
-      path: '/coach-new'
+      path: '/marketplace/coach-new'
       fullPath: '/dashboard/marketplace/coach-new'
       preLoaderRoute: typeof AuthenticatedDashboardMarketplaceCoachNewRouteImport
-      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/marketplace/coach': {
       id: '/_authenticated/dashboard/marketplace/coach'
-      path: '/coach'
+      path: '/marketplace/coach'
       fullPath: '/dashboard/marketplace/coach'
       preLoaderRoute: typeof AuthenticatedDashboardMarketplaceCoachRouteImport
-      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/marketplace/become-coach': {
       id: '/_authenticated/dashboard/marketplace/become-coach'
-      path: '/become-coach'
+      path: '/marketplace/become-coach'
       fullPath: '/dashboard/marketplace/become-coach'
       preLoaderRoute: typeof AuthenticatedDashboardMarketplaceBecomeCoachRouteImport
-      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/marketplace/$serviceId': {
       id: '/_authenticated/dashboard/marketplace/$serviceId'
-      path: '/$serviceId'
+      path: '/marketplace/$serviceId'
       fullPath: '/dashboard/marketplace/$serviceId'
       preLoaderRoute: typeof AuthenticatedDashboardMarketplaceServiceIdRouteImport
-      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/marketplace/coach-edit/$serviceId': {
       id: '/_authenticated/dashboard/marketplace/coach-edit/$serviceId'
-      path: '/coach-edit/$serviceId'
+      path: '/marketplace/coach-edit/$serviceId'
       fullPath: '/dashboard/marketplace/coach-edit/$serviceId'
       preLoaderRoute: typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRouteImport
-      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
   }
 }
 
-interface AuthenticatedDashboardMarketplaceRouteChildren {
+interface AuthenticatedDashboardRouteChildren {
+  AuthenticatedDashboardApplyRoute: typeof AuthenticatedDashboardApplyRoute
+  AuthenticatedDashboardJobsRoute: typeof AuthenticatedDashboardJobsRoute
+  AuthenticatedDashboardMilestonesRoute: typeof AuthenticatedDashboardMilestonesRoute
+  AuthenticatedDashboardOnboardingRoute: typeof AuthenticatedDashboardOnboardingRoute
+  AuthenticatedDashboardResumeRoute: typeof AuthenticatedDashboardResumeRoute
+  AuthenticatedDashboardSalaryRoute: typeof AuthenticatedDashboardSalaryRoute
+  AuthenticatedDashboardSettingsRoute: typeof AuthenticatedDashboardSettingsRoute
+  AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
   AuthenticatedDashboardMarketplaceServiceIdRoute: typeof AuthenticatedDashboardMarketplaceServiceIdRoute
   AuthenticatedDashboardMarketplaceBecomeCoachRoute: typeof AuthenticatedDashboardMarketplaceBecomeCoachRoute
   AuthenticatedDashboardMarketplaceCoachRoute: typeof AuthenticatedDashboardMarketplaceCoachRoute
   AuthenticatedDashboardMarketplaceCoachNewRoute: typeof AuthenticatedDashboardMarketplaceCoachNewRoute
   AuthenticatedDashboardMarketplaceSessionsRoute: typeof AuthenticatedDashboardMarketplaceSessionsRoute
+  AuthenticatedDashboardMarketplaceIndexRoute: typeof AuthenticatedDashboardMarketplaceIndexRoute
   AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute: typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
 }
 
-const AuthenticatedDashboardMarketplaceRouteChildren: AuthenticatedDashboardMarketplaceRouteChildren =
+const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
   {
+    AuthenticatedDashboardApplyRoute: AuthenticatedDashboardApplyRoute,
+    AuthenticatedDashboardJobsRoute: AuthenticatedDashboardJobsRoute,
+    AuthenticatedDashboardMilestonesRoute:
+      AuthenticatedDashboardMilestonesRoute,
+    AuthenticatedDashboardOnboardingRoute:
+      AuthenticatedDashboardOnboardingRoute,
+    AuthenticatedDashboardResumeRoute: AuthenticatedDashboardResumeRoute,
+    AuthenticatedDashboardSalaryRoute: AuthenticatedDashboardSalaryRoute,
+    AuthenticatedDashboardSettingsRoute: AuthenticatedDashboardSettingsRoute,
+    AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
     AuthenticatedDashboardMarketplaceServiceIdRoute:
       AuthenticatedDashboardMarketplaceServiceIdRoute,
     AuthenticatedDashboardMarketplaceBecomeCoachRoute:
@@ -488,41 +507,10 @@ const AuthenticatedDashboardMarketplaceRouteChildren: AuthenticatedDashboardMark
       AuthenticatedDashboardMarketplaceCoachNewRoute,
     AuthenticatedDashboardMarketplaceSessionsRoute:
       AuthenticatedDashboardMarketplaceSessionsRoute,
+    AuthenticatedDashboardMarketplaceIndexRoute:
+      AuthenticatedDashboardMarketplaceIndexRoute,
     AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute:
       AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute,
-  }
-
-const AuthenticatedDashboardMarketplaceRouteWithChildren =
-  AuthenticatedDashboardMarketplaceRoute._addFileChildren(
-    AuthenticatedDashboardMarketplaceRouteChildren,
-  )
-
-interface AuthenticatedDashboardRouteChildren {
-  AuthenticatedDashboardApplyRoute: typeof AuthenticatedDashboardApplyRoute
-  AuthenticatedDashboardJobsRoute: typeof AuthenticatedDashboardJobsRoute
-  AuthenticatedDashboardMarketplaceRoute: typeof AuthenticatedDashboardMarketplaceRouteWithChildren
-  AuthenticatedDashboardMilestonesRoute: typeof AuthenticatedDashboardMilestonesRoute
-  AuthenticatedDashboardOnboardingRoute: typeof AuthenticatedDashboardOnboardingRoute
-  AuthenticatedDashboardResumeRoute: typeof AuthenticatedDashboardResumeRoute
-  AuthenticatedDashboardSalaryRoute: typeof AuthenticatedDashboardSalaryRoute
-  AuthenticatedDashboardSettingsRoute: typeof AuthenticatedDashboardSettingsRoute
-  AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
-}
-
-const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
-  {
-    AuthenticatedDashboardApplyRoute: AuthenticatedDashboardApplyRoute,
-    AuthenticatedDashboardJobsRoute: AuthenticatedDashboardJobsRoute,
-    AuthenticatedDashboardMarketplaceRoute:
-      AuthenticatedDashboardMarketplaceRouteWithChildren,
-    AuthenticatedDashboardMilestonesRoute:
-      AuthenticatedDashboardMilestonesRoute,
-    AuthenticatedDashboardOnboardingRoute:
-      AuthenticatedDashboardOnboardingRoute,
-    AuthenticatedDashboardResumeRoute: AuthenticatedDashboardResumeRoute,
-    AuthenticatedDashboardSalaryRoute: AuthenticatedDashboardSalaryRoute,
-    AuthenticatedDashboardSettingsRoute: AuthenticatedDashboardSettingsRoute,
-    AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
   }
 
 const AuthenticatedDashboardRouteWithChildren =
@@ -553,3 +541,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
