@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { ServiceForm, useProviderId } from "@/components/marketplace/ServiceForm";
 
-export const Route = createFileRoute("/_authenticated/dashboard/marketplace/coach/new")({ component: NewService });
+export const Route = createFileRoute("/_authenticated/dashboard/marketplace/coach-new")({ component: NewService });
 
 function NewService() {
   const { providerId, loading } = useProviderId();

@@ -6,7 +6,7 @@ import { ArrowLeft, Loader2 } from "lucide-react";
 import { ServiceForm, useProviderId } from "@/components/marketplace/ServiceForm";
 import type { ServiceRow } from "@/lib/marketplace";
 
-export const Route = createFileRoute("/_authenticated/dashboard/marketplace/coach/edit/$serviceId")({ component: EditService });
+export const Route = createFileRoute("/_authenticated/dashboard/marketplace/coach-edit/$serviceId")({ component: EditService });
 
 function EditService() {
   const { serviceId } = Route.useParams();
