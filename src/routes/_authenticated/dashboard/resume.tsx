@@ -264,6 +264,8 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
       if (error || !row) return;
       setLoadedRow(row as ResumeRow);
       setData(parseResumeContent(row.content));
+      const t = parseResumeTemplate(row.content);
+      if (t) setTemplate(t);
     })();
   }, [resumeId]);
 
@@ -318,7 +320,7 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("Sign in required");
-      const content = serializeResumeData(data);
+      const content = serializeResumeData(data, template);
       const isEditingTailored = loadedRow && loadedRow.resume_type === "tailored";
       const label = isEditingTailored
         ? loadedRow!.label
