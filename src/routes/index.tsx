@@ -228,7 +228,7 @@ function PricingTeaser() {
           <p className="text-sm font-semibold">Free</p>
           <p className="font-serif text-4xl font-semibold mt-1">$0<span className="text-base font-sans text-ink/60 font-normal">/forever</span></p>
           <ul className="mt-6 space-y-2 text-sm">
-            {["Job search with AI scoring", "Daily, weekly or monthly digest", "3 resume tailors per month"].map((f) => (
+            {["Job search with AI scoring", "Daily, weekly or monthly digest", "3 resume tailors per month", "Browse the coach marketplace"].map((f) => (
               <li key={f} className="flex gap-2"><Check className="size-4 text-[var(--sun)] mt-0.5" />{f}</li>
             ))}
           </ul>
@@ -238,7 +238,7 @@ function PricingTeaser() {
           <p className="text-sm font-semibold">Premium</p>
           <p className="font-serif text-4xl font-semibold mt-1">$19<span className="text-base font-sans text-ink/70 font-normal">/month</span></p>
           <ul className="mt-6 space-y-2 text-sm">
-            {["Everything in Free", "Unlimited resume tailoring", "AI application replies", "Career memory bank", "Priority job refresh"].map((f) => (
+            {["Everything in Free", "Unlimited resume tailoring", "AI application replies", "Career memory bank", "Salary estimator", "Priority job refresh"].map((f) => (
               <li key={f} className="flex gap-2"><Check className="size-4 text-ink mt-0.5" />{f}</li>
             ))}
           </ul>
