@@ -26,6 +26,7 @@ import { Route as AuthenticatedDashboardMarketplaceRouteImport } from './routes/
 import { Route as AuthenticatedDashboardJobsRouteImport } from './routes/_authenticated/dashboard/jobs'
 import { Route as AuthenticatedDashboardApplyRouteImport } from './routes/_authenticated/dashboard/apply'
 import { Route as AuthenticatedDashboardMarketplaceIndexRouteImport } from './routes/_authenticated/dashboard/marketplace.index'
+import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 import { Route as ApiPublicHooksDigestRouteImport } from './routes/api/public/hooks/digest'
 import { Route as AuthenticatedDashboardMarketplaceSessionsRouteImport } from './routes/_authenticated/dashboard/marketplace.sessions'
 import { Route as AuthenticatedDashboardMarketplaceCoachNewRouteImport } from './routes/_authenticated/dashboard/marketplace.coach-new'
@@ -128,6 +129,12 @@ const AuthenticatedDashboardMarketplaceIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
   } as any)
+const LovableEmailQueueProcessRoute =
+  LovableEmailQueueProcessRouteImport.update({
+    id: '/lovable/email/queue/process',
+    path: '/lovable/email/queue/process',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHooksDigestRoute = ApiPublicHooksDigestRouteImport.update({
   id: '/api/public/hooks/digest',
   path: '/api/public/hooks/digest',
@@ -192,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/marketplace/coach-new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
   '/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/dashboard/marketplace/': typeof AuthenticatedDashboardMarketplaceIndexRoute
   '/dashboard/marketplace/coach-edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
 }
@@ -215,6 +223,7 @@ export interface FileRoutesByTo {
   '/dashboard/marketplace/coach-new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
   '/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/dashboard/marketplace': typeof AuthenticatedDashboardMarketplaceIndexRoute
   '/dashboard/marketplace/coach-edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
 }
@@ -242,6 +251,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/marketplace/coach-new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
   '/_authenticated/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/_authenticated/dashboard/marketplace/': typeof AuthenticatedDashboardMarketplaceIndexRoute
   '/_authenticated/dashboard/marketplace/coach-edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
 }
@@ -269,6 +279,7 @@ export interface FileRouteTypes {
     | '/dashboard/marketplace/coach-new'
     | '/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
+    | '/lovable/email/queue/process'
     | '/dashboard/marketplace/'
     | '/dashboard/marketplace/coach-edit/$serviceId'
   fileRoutesByTo: FileRoutesByTo
@@ -292,6 +303,7 @@ export interface FileRouteTypes {
     | '/dashboard/marketplace/coach-new'
     | '/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
+    | '/lovable/email/queue/process'
     | '/dashboard/marketplace'
     | '/dashboard/marketplace/coach-edit/$serviceId'
   id:
@@ -318,6 +330,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/marketplace/coach-new'
     | '/_authenticated/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
+    | '/lovable/email/queue/process'
     | '/_authenticated/dashboard/marketplace/'
     | '/_authenticated/dashboard/marketplace/coach-edit/$serviceId'
   fileRoutesById: FileRoutesById
@@ -330,6 +343,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   SignupRoute: typeof SignupRoute
   ApiPublicHooksDigestRoute: typeof ApiPublicHooksDigestRoute
+  LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -452,6 +466,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/marketplace/'
       preLoaderRoute: typeof AuthenticatedDashboardMarketplaceIndexRouteImport
       parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
+    }
+    '/lovable/email/queue/process': {
+      id: '/lovable/email/queue/process'
+      path: '/lovable/email/queue/process'
+      fullPath: '/lovable/email/queue/process'
+      preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/hooks/digest': {
       id: '/api/public/hooks/digest'
@@ -591,6 +612,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   SignupRoute: SignupRoute,
   ApiPublicHooksDigestRoute: ApiPublicHooksDigestRoute,
+  LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
