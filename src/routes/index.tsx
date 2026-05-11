@@ -66,7 +66,7 @@ function Hero() {
             <span className="ml-3">want.</span>
           </h1>
           <p className="mt-6 text-lg text-ink/75 max-w-lg leading-relaxed">
-            Launchpad rewrites your resume for every role you apply to — free, unlimited, forever. Then it finds jobs that fit and helps you draft replies that sound human.
+            Your mission control for resumes, interviews, and everything in between.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="shadow-[var(--shadow-card)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[var(--shadow-card-lg)] transition-all">
