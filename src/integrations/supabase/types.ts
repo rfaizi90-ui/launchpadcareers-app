@@ -19,33 +19,42 @@ export type Database = {
           amount_cents: number
           booking_status: string
           buyer_id: string
+          calendly_booking_completed: boolean
           created_at: string | null
           id: string
+          payment_status: string
           provider_id: string
           scheduled_at: string | null
           service_id: string
+          stripe_checkout_session_id: string | null
           stripe_payment_intent: string | null
         }
         Insert: {
           amount_cents?: number
           booking_status?: string
           buyer_id: string
+          calendly_booking_completed?: boolean
           created_at?: string | null
           id?: string
+          payment_status?: string
           provider_id: string
           scheduled_at?: string | null
           service_id: string
+          stripe_checkout_session_id?: string | null
           stripe_payment_intent?: string | null
         }
         Update: {
           amount_cents?: number
           booking_status?: string
           buyer_id?: string
+          calendly_booking_completed?: boolean
           created_at?: string | null
           id?: string
+          payment_status?: string
           provider_id?: string
           scheduled_at?: string | null
           service_id?: string
+          stripe_checkout_session_id?: string | null
           stripe_payment_intent?: string | null
         }
         Relationships: [
@@ -332,6 +341,7 @@ export type Database = {
       }
       providers: {
         Row: {
+          calendly_url: string | null
           created_at: string | null
           expertise: string[] | null
           headline: string | null
@@ -343,6 +353,7 @@ export type Database = {
           years_experience: number | null
         }
         Insert: {
+          calendly_url?: string | null
           created_at?: string | null
           expertise?: string[] | null
           headline?: string | null
@@ -354,6 +365,7 @@ export type Database = {
           years_experience?: number | null
         }
         Update: {
+          calendly_url?: string | null
           created_at?: string | null
           expertise?: string[] | null
           headline?: string | null
@@ -579,7 +591,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "user"
+      app_role: "admin" | "user" | "qa"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -707,7 +719,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "user"],
+      app_role: ["admin", "user", "qa"],
     },
   },
 } as const
