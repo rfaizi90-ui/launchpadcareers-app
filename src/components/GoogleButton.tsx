@@ -8,7 +8,7 @@ export function GoogleButton({ label = "Continue with Google" }: { label?: strin
   const onClick = async () => {
     setLoading(true);
     const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin + "/dashboard/jobs",
+      redirect_uri: window.location.origin + "/dashboard/resume",
     });
     if (result.error) {
       setLoading(false);
@@ -16,7 +16,7 @@ export function GoogleButton({ label = "Continue with Google" }: { label?: strin
       return;
     }
     if (result.redirected) return;
-    window.location.href = "/dashboard/jobs";
+    window.location.href = "/dashboard/resume";
   };
   return (
     <Button type="button" variant="outline" className="w-full" onClick={onClick} disabled={loading}>
