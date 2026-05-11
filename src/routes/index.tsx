@@ -85,7 +85,7 @@ function Hero() {
             className="hidden md:flex absolute -left-32 lg:-left-44 top-6 z-20 items-center gap-2 brand-card bg-[var(--mint)] px-3 py-2 rotate-[-6deg] shadow-[var(--shadow-card-sm)] animate-bob"
             style={{ animationDelay: "0.4s" }}
           >
-            <span className="text-xl">🎁</span>
+            <span className="text-xl">🌟</span>
             <div className="leading-tight">
               <div className="font-serif text-base font-semibold">$0 forever</div>
               <div className="text-[11px] text-ink/60 uppercase tracking-wider">resume tailoring</div>
