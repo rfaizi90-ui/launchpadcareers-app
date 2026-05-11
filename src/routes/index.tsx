@@ -203,13 +203,6 @@ function Features() {
           body="Browse vetted coaches for interview prep, resume reviews, and career guidance. Book a session in minutes."
           tint="var(--bloom)"
         />
-        <FeatureCard
-          spot="/brand/spot/blobs.svg"
-          eyebrow="All-in-one"
-          title="Everything in one place"
-          body="No more juggling tabs and tools. Your search, resume, replies, salary data, and coaching live under one roof."
-          tint="var(--butter)"
-        />
       </div>
     </section>
   );
