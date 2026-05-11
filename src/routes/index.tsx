@@ -137,7 +137,7 @@ function Features() {
     <section className="container mx-auto px-6 py-20">
       <div className="max-w-2xl mb-12">
         <p className="text-xs font-bold uppercase tracking-wider text-[var(--sun)]">How it works</p>
-        <h2 className="mt-2 font-serif text-4xl md:text-5xl font-semibold tracking-tight">Three tools. One smoother search.</h2>
+        <h2 className="mt-2 font-serif text-4xl md:text-5xl font-semibold tracking-tight">Five tools. One smoother search.</h2>
       </div>
       <div className="grid md:grid-cols-3 gap-6">
         <FeatureCard
@@ -160,6 +160,27 @@ function Features() {
           title="Replies that sound like you"
           body="Build a memory bank of real wins. Launchpad uses it to draft 150–250 word answers that read like a thoughtful human."
           tint="var(--bloom)"
+        />
+        <FeatureCard
+          spot="/brand/spot/stars.svg"
+          eyebrow="Benchmark"
+          title="Know your number"
+          body="Estimate realistic salary ranges by role, location, and experience — so you walk into negotiations with data, not guesses."
+          tint="var(--sky)"
+        />
+        <FeatureCard
+          spot="/brand/spot/rocket.svg"
+          eyebrow="Coach"
+          title="1:1 help when you need it"
+          body="Browse vetted coaches for interview prep, resume reviews, and career guidance. Book a session in minutes."
+          tint="var(--bloom)"
+        />
+        <FeatureCard
+          spot="/brand/spot/blobs.svg"
+          eyebrow="All-in-one"
+          title="Everything in one place"
+          body="No more juggling tabs and tools. Your search, resume, replies, salary data, and coaching live under one roof."
+          tint="var(--butter)"
         />
       </div>
     </section>
