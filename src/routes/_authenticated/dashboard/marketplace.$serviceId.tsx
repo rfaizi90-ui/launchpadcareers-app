@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ArrowLeft, Star, Clock, Video, Linkedin, Loader2, Calendar, Check, Sparkles } from "lucide-react";
+import { ArrowLeft, Star, Clock, Video, Linkedin, Loader2, Calendar, Check, Sparkles, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import {
   categoryEmoji, categoryLabel, formatPrice, initials, DELIVERY_FORMATS,
@@ -19,9 +19,8 @@ export const Route = createFileRoute("/_authenticated/dashboard/marketplace/$ser
 
 function ServiceDetail() {
   const { serviceId } = Route.useParams();
-  const navigate = useNavigate();
   const [booking, setBooking] = useState(false);
-  const [confirmed, setConfirmed] = useState<{ id: string } | null>(null);
+  const [confirmed, setConfirmed] = useState<{ id: string; calendlyUrl: string | null } | null>(null);
 
   const { data: service, isLoading } = useQuery({
     queryKey: ["marketplace", "service", serviceId],
@@ -77,13 +76,18 @@ function ServiceDetail() {
 
   const handleBook = async () => {
     if (!service) return;
+    const calendlyUrl = service.providers?.calendly_url ?? null;
+    if (!calendlyUrl) {
+      toast.error("This coach hasn't set up scheduling yet. Please check back later.");
+      return;
+    }
     setBooking(true);
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("Sign in required");
-      // STUBBED: Stripe Connect checkout would go here.
-      // Real flow: create Checkout Session with application_fee = price * PLATFORM_FEE_PERCENTAGE / 100,
-      // redirect to Stripe, then create booking on webhook.
+      // Stripe payment is intentionally disabled for the MVP. We record a
+      // pending/comped booking and send the buyer straight to the provider's
+      // Calendly link to pick a time.
       const { data, error } = await supabase
         .from("bookings")
         .insert({
@@ -92,12 +96,12 @@ function ServiceDetail() {
           provider_id: service.providers!.id,
           amount_cents: service.price_cents,
           booking_status: "confirmed",
-          stripe_payment_intent: `stub_${Date.now()}`,
+          payment_status: "comped",
         })
         .select("id")
         .single();
       if (error) throw error;
-      setConfirmed({ id: data.id });
+      setConfirmed({ id: data.id, calendlyUrl });
     } catch (e: any) {
       toast.error(e.message);
     } finally {
@@ -244,12 +248,18 @@ function ServiceDetail() {
               <li className="flex items-center gap-2"><Video className="size-4 text-muted-foreground" />Delivered via {deliveryLabel}</li>
               <li className="flex items-center gap-2"><Calendar className="size-4 text-muted-foreground" />Schedule after booking</li>
             </ul>
-            <Button className="w-full" size="lg" onClick={handleBook} disabled={booking}>
+          <Button className="w-full" size="lg" onClick={handleBook} disabled={booking || !service.providers?.calendly_url}>
               {booking ? <><Loader2 className="size-4 animate-spin" /> Processing…</> : <><Sparkles className="size-4" /> Book session</>}
             </Button>
-            <p className="text-[11px] text-muted-foreground text-center">
-              Secure checkout · {PLATFORM_FEE_PERCENTAGE}% platform fee included
-            </p>
+            {!service.providers?.calendly_url ? (
+              <p className="text-[11px] text-amber-600 dark:text-amber-400 text-center">
+                This coach hasn't connected scheduling yet.
+              </p>
+            ) : (
+              <p className="text-[11px] text-muted-foreground text-center">
+                You'll pick a time on the coach's Calendly after booking.
+              </p>
+            )}
           </div>
         </aside>
       </div>
@@ -260,7 +270,7 @@ function ServiceDetail() {
           <p className="font-semibold">{formatPrice(service.price_cents)}</p>
           <p className="text-xs text-muted-foreground">{service.duration_minutes} min</p>
         </div>
-        <Button className="flex-1" size="lg" onClick={handleBook} disabled={booking}>
+        <Button className="flex-1" size="lg" onClick={handleBook} disabled={booking || !service.providers?.calendly_url}>
           {booking ? <Loader2 className="size-4 animate-spin" /> : "Book session"}
         </Button>
       </div>
@@ -270,6 +280,7 @@ function ServiceDetail() {
 
 function Confirmation({ bookingId, service }: { bookingId: string; service: ServiceWithProvider }) {
   const profile = service.providers?.profiles;
+  const calendlyUrl = service.providers?.calendly_url;
   return (
     <div className="p-4 md:p-8 max-w-xl mx-auto">
       <div className="rounded-2xl border border-border p-8 text-center" style={{ background: "var(--gradient-card)" }}>
@@ -279,10 +290,17 @@ function Confirmation({ bookingId, service }: { bookingId: string; service: Serv
         <h1 className="text-2xl font-semibold mb-2">Booking confirmed!</h1>
         <p className="text-muted-foreground mb-6">
           You've booked <strong className="text-foreground">{service.title}</strong> with {profile?.full_name || "your coach"}.
-          They'll reach out shortly to schedule.
+          Pick a time that works for you on their Calendly.
         </p>
         <p className="text-xs text-muted-foreground mb-6">Booking ID: {bookingId.slice(0, 8)}</p>
         <div className="flex flex-col sm:flex-row gap-2 justify-center">
+          {calendlyUrl && (
+            <Button asChild>
+              <a href={calendlyUrl} target="_blank" rel="noreferrer">
+                <Calendar className="size-4" /> Pick a time on Calendly <ExternalLink className="size-3.5" />
+              </a>
+            </Button>
+          )}
           <Button asChild><Link to="/dashboard/marketplace/sessions">View my sessions</Link></Button>
           <Button variant="outline" asChild><Link to="/dashboard/marketplace">Back to marketplace</Link></Button>
         </div>
