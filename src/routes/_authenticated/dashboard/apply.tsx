@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { generateResponse, type ResponseOutput } from "@/lib/application.functions";
 import { supabase } from "@/integrations/supabase/client";
@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { MessageSquareQuote, Copy, RefreshCw, Sparkles } from "lucide-react";
+import { MessageSquareQuote, Copy, RefreshCw, Sparkles, Briefcase } from "lucide-react";
 import { usePremium } from "@/hooks/use-premium";
 import { Link } from "@tanstack/react-router";
 
@@ -20,6 +20,19 @@ function Apply() {
   const [form, setForm] = useState({ question: "", jobTitle: "", company: "", jobDescription: "" });
   const [out, setOut] = useState<ResponseOutput | null>(null);
   const [loading, setLoading] = useState(false);
+  const [recentJobs, setRecentJobs] = useState<Array<{ company: string; jobTitle: string; jd: string; addedAt: number }>>([]);
+
+  useEffect(() => {
+    try {
+      const list = JSON.parse(localStorage.getItem("recentJobs") || "[]");
+      if (Array.isArray(list)) setRecentJobs(list.slice(0, 3));
+    } catch {}
+  }, []);
+
+  const pickJob = (j: { company: string; jobTitle: string; jd: string }) => {
+    setForm((f) => ({ ...f, company: j.company, jobTitle: j.jobTitle, jobDescription: j.jd }));
+    toast.success(`Loaded ${j.jobTitle} @ ${j.company}`);
+  };
 
   const run = async (regenerate = false) => {
     if (!form.question || !form.jobTitle || !form.company) {
@@ -65,6 +78,31 @@ function Apply() {
         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md border-2 border-ink bg-butter">Premium</span>
       </div>
       <p className="text-muted-foreground mb-6">Draft honest grounded answers to application questions, powered by your Milestones</p>
+
+      {recentJobs.length > 0 && (
+        <div className="rounded-2xl border border-border p-5 mb-4" style={{ background: "var(--gradient-card)" }}>
+          <div className="flex items-center gap-2 mb-3">
+            <Briefcase className="size-4 text-primary" />
+            <h2 className="text-sm font-semibold">Recently added jobs</h2>
+            <span className="text-xs text-muted-foreground">— pick one to skip pasting the JD</span>
+          </div>
+          <div className="grid sm:grid-cols-3 gap-2">
+            {recentJobs.map((j, i) => {
+              const active = form.company === j.company && form.jobTitle === j.jobTitle;
+              return (
+                <button
+                  key={i}
+                  onClick={() => pickJob(j)}
+                  className={`text-left rounded-lg border p-3 transition hover:border-primary/60 ${active ? "border-primary bg-primary/5" : "border-border bg-card"}`}
+                >
+                  <div className="text-sm font-semibold truncate">{j.jobTitle}</div>
+                  <div className="text-xs text-muted-foreground truncate">{j.company}</div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       <div className="rounded-2xl border border-border p-6 space-y-4" style={{ background: "var(--gradient-card)" }}>
         <div className="grid sm:grid-cols-2 gap-3">

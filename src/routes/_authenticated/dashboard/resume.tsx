@@ -177,7 +177,7 @@ function ResumeCard({ r, isBase, onEdit, onDeleted }: {
   const [downloading, setDownloading] = useState(false);
   const hiddenRef = useRef<HTMLDivElement>(null);
   const data = useMemo(() => parseResumeContent(r.content), [r.content]);
-  const cardTemplate = useMemo<TemplateId>(() => parseResumeTemplate(r.content) || "classic-sidebar", [r.content]);
+  const cardTemplate = useMemo<TemplateId>(() => parseResumeTemplate(r.content) || "banner-sections", [r.content]);
 
   const onDownload = async () => {
     setDownloading(true);
@@ -244,7 +244,7 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
   const parseFn = useServerFn(parseResumeText);
   const milestonesFn = useServerFn(extractMilestones);
   const [data, setData] = useState<ResumeData>(emptyResume);
-  const [template, setTemplate] = useState<TemplateId>("classic-sidebar");
+  const [template, setTemplate] = useState<TemplateId>("banner-sections");
   const [tab, setTab] = useState<"edit" | "preview">("edit");
   const [parsing, setParsing] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -446,7 +446,7 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
   const [out, setOut] = useState<TailorOut | null>(null);
   const [tailoredData, setTailoredData] = useState<ResumeData | null>(null);
   const [savedRow, setSavedRow] = useState<ResumeRow | null>(null);
-  const [template, setTemplate] = useState<TemplateId>("classic-sidebar");
+  const [template, setTemplate] = useState<TemplateId>("banner-sections");
   const previewRef = useRef<HTMLDivElement>(null);
 
   const baseData = useMemo(() => baseResume ? parseResumeContent(baseResume.content) : null, [baseResume]);
@@ -474,6 +474,14 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
         data: { accessToken: session.access_token, resumeContent: baseText, jobDescription: jd },
       });
       setOut(r);
+      // Save this job to "recent jobs" memory (max 3) so the response generator
+      // can offer it without re-pasting the JD.
+      try {
+        const key = "recentJobs";
+        const prev = JSON.parse(localStorage.getItem(key) || "[]") as Array<{ company: string; jobTitle: string; jd: string; addedAt: number }>;
+        const next = [{ company, jobTitle, jd, addedAt: Date.now() }, ...prev.filter((p) => !(p.company === company && p.jobTitle === jobTitle))].slice(0, 3);
+        localStorage.setItem(key, JSON.stringify(next));
+      } catch {}
       // Parse the AI plain-text resume back into structured data so we can render in the template
       try {
         const parsed = await parseFn({ data: { accessToken: session.access_token, text: r.tailored_resume } });

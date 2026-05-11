@@ -155,6 +155,15 @@
     font-optical-sizing: auto;
     letter-spacing: -0.01em;
   }
+  /* Light grey placeholders so they read as placeholder text */
+  input::placeholder,
+  textarea::placeholder {
+    color: #B5B5B5 !important;
+    opacity: 1;
+  }
+  [contenteditable][data-placeholder]:empty::before {
+    color: #B5B5B5 !important;
+  }
 }
 
 @keyframes bob {
