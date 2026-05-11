@@ -25,6 +25,7 @@ import { Route as AuthenticatedDashboardMarketplaceRouteImport } from './routes/
 import { Route as AuthenticatedDashboardJobsRouteImport } from './routes/_authenticated/dashboard/jobs'
 import { Route as AuthenticatedDashboardApplyRouteImport } from './routes/_authenticated/dashboard/apply'
 import { Route as ApiPublicHooksDigestRouteImport } from './routes/api/public/hooks/digest'
+import { Route as AuthenticatedDashboardMarketplaceSessionsRouteImport } from './routes/_authenticated/dashboard/marketplace.sessions'
 import { Route as AuthenticatedDashboardMarketplaceServiceIdRouteImport } from './routes/_authenticated/dashboard/marketplace.$serviceId'
 
 const SignupRoute = SignupRouteImport.update({
@@ -115,6 +116,12 @@ const ApiPublicHooksDigestRoute = ApiPublicHooksDigestRouteImport.update({
   path: '/api/public/hooks/digest',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedDashboardMarketplaceSessionsRoute =
+  AuthenticatedDashboardMarketplaceSessionsRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
+  } as any)
 const AuthenticatedDashboardMarketplaceServiceIdRoute =
   AuthenticatedDashboardMarketplaceServiceIdRouteImport.update({
     id: '/$serviceId',
@@ -138,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/marketplace/$serviceId': typeof AuthenticatedDashboardMarketplaceServiceIdRoute
+  '/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
 }
 export interface FileRoutesByTo {
@@ -155,6 +163,7 @@ export interface FileRoutesByTo {
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/marketplace/$serviceId': typeof AuthenticatedDashboardMarketplaceServiceIdRoute
+  '/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
 }
 export interface FileRoutesById {
@@ -175,6 +184,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/_authenticated/dashboard/marketplace/$serviceId': typeof AuthenticatedDashboardMarketplaceServiceIdRoute
+  '/_authenticated/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
 }
 export interface FileRouteTypes {
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
     | '/dashboard/settings'
     | '/dashboard/'
     | '/dashboard/marketplace/$serviceId'
+    | '/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -212,6 +223,7 @@ export interface FileRouteTypes {
     | '/dashboard/settings'
     | '/dashboard'
     | '/dashboard/marketplace/$serviceId'
+    | '/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
   id:
     | '__root__'
@@ -231,6 +243,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/settings'
     | '/_authenticated/dashboard/'
     | '/_authenticated/dashboard/marketplace/$serviceId'
+    | '/_authenticated/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
   fileRoutesById: FileRoutesById
 }
@@ -357,6 +370,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHooksDigestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/dashboard/marketplace/sessions': {
+      id: '/_authenticated/dashboard/marketplace/sessions'
+      path: '/sessions'
+      fullPath: '/dashboard/marketplace/sessions'
+      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceSessionsRouteImport
+      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
+    }
     '/_authenticated/dashboard/marketplace/$serviceId': {
       id: '/_authenticated/dashboard/marketplace/$serviceId'
       path: '/$serviceId'
@@ -369,12 +389,15 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedDashboardMarketplaceRouteChildren {
   AuthenticatedDashboardMarketplaceServiceIdRoute: typeof AuthenticatedDashboardMarketplaceServiceIdRoute
+  AuthenticatedDashboardMarketplaceSessionsRoute: typeof AuthenticatedDashboardMarketplaceSessionsRoute
 }
 
 const AuthenticatedDashboardMarketplaceRouteChildren: AuthenticatedDashboardMarketplaceRouteChildren =
   {
     AuthenticatedDashboardMarketplaceServiceIdRoute:
       AuthenticatedDashboardMarketplaceServiceIdRoute,
+    AuthenticatedDashboardMarketplaceSessionsRoute:
+      AuthenticatedDashboardMarketplaceSessionsRoute,
   }
 
 const AuthenticatedDashboardMarketplaceRouteWithChildren =
