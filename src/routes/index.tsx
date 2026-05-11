@@ -53,7 +53,7 @@ function Hero() {
       <div className="container mx-auto px-6 pt-8 md:pt-10 pb-20 grid md:grid-cols-2 gap-10 items-center relative">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-butter px-3 py-1 text-xs font-semibold uppercase tracking-wider">
-            ✦ Your career launchpad
+            ✦ Free, unlimited resume tailoring
           </span>
           <h1 className="mt-6 font-serif text-5xl md:text-6xl font-semibold tracking-tight leading-[1.02]">
             Land the role
@@ -65,7 +65,7 @@ function Hero() {
             </span>
           </h1>
           <p className="mt-6 text-lg text-ink/75 max-w-lg leading-relaxed">
-            Launchpad finds jobs that fit, rewrites your resume for each one, and helps you draft applications that sound like a real human — not an algorithm.
+            Launchpad rewrites your resume for every role you apply to — free, unlimited, forever. Then it finds jobs that fit and helps you draft replies that sound human.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="shadow-[var(--shadow-card)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[var(--shadow-card-lg)] transition-all">
@@ -75,19 +75,19 @@ function Hero() {
               <Link to="/pricing">See pricing</Link>
             </Button>
           </div>
-          <p className="mt-4 text-sm text-ink/60">Free forever plan. No credit card.</p>
+          <p className="mt-4 text-sm text-ink/60">Unlimited resume tailoring on the free plan. No credit card.</p>
         </div>
 
         <div className="relative grid place-items-center">
           {/* Floating proof chips in the gap */}
           <div
-            className="hidden md:flex absolute -left-32 lg:-left-44 top-6 z-20 items-center gap-2 brand-card bg-cream px-3 py-2 rotate-[-6deg] shadow-[var(--shadow-card-sm)] animate-bob"
+            className="hidden md:flex absolute -left-32 lg:-left-44 top-6 z-20 items-center gap-2 brand-card bg-[var(--mint)] px-3 py-2 rotate-[-6deg] shadow-[var(--shadow-card-sm)] animate-bob"
             style={{ animationDelay: "0.4s" }}
           >
-            <span className="text-xl">✨</span>
+            <span className="text-xl">🎁</span>
             <div className="leading-tight">
-              <div className="font-serif text-base font-semibold">3.2× more</div>
-              <div className="text-[11px] text-ink/60 uppercase tracking-wider">interview rate</div>
+              <div className="font-serif text-base font-semibold">$0 forever</div>
+              <div className="text-[11px] text-ink/60 uppercase tracking-wider">resume tailoring</div>
             </div>
           </div>
           <div
@@ -97,7 +97,7 @@ function Hero() {
             <span className="text-xl">⚡</span>
             <div className="leading-tight">
               <div className="font-serif text-base font-semibold">60 sec</div>
-              <div className="text-[11px] text-ink/60 uppercase tracking-wider">tailored resume</div>
+              <div className="text-[11px] text-ink/60 uppercase tracking-wider">per tailored resume</div>
             </div>
           </div>
           <img
@@ -119,9 +119,34 @@ function Hero() {
   );
 }
 
-function FeatureCard({ spot, eyebrow, title, body, tint }: { spot: string; eyebrow: string; title: string; body: string; tint: string }) {
+function FeatureCard({
+  spot,
+  eyebrow,
+  title,
+  body,
+  tint,
+  highlight,
+  badge,
+  className,
+}: {
+  spot: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  tint: string;
+  highlight?: boolean;
+  badge?: string;
+  className?: string;
+}) {
   return (
-    <article className="brand-card p-7 flex flex-col">
+    <article
+      className={`brand-card p-7 flex flex-col relative ${highlight ? "ring-2 ring-ink shadow-[var(--shadow-card-lg)] bg-[var(--mint)]/40" : ""} ${className || ""}`}
+    >
+      {badge && (
+        <span className="absolute -top-3 left-6 z-10 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--sun)] text-cream border-2 border-ink shadow-[var(--shadow-card-sm)]">
+          {badge}
+        </span>
+      )}
       <div className="rounded-xl border-2 border-ink p-4 mb-5 grid place-items-center" style={{ background: tint }}>
         <img src={spot} alt="" className="h-32" />
       </div>
@@ -141,18 +166,21 @@ function Features() {
       </div>
       <div className="grid md:grid-cols-3 gap-6">
         <FeatureCard
+          spot="/brand/spot/resume.svg"
+          eyebrow="Tailor — always free"
+          title="A fresh resume for every job"
+          body="Paste a listing, get a sharper resume in under a minute — reordered bullets, integrated keywords, a tighter summary. Others charge $20+/mo for this. We never will."
+          tint="var(--mint)"
+          highlight
+          badge="Free forever"
+          className="md:col-span-2 md:row-span-1"
+        />
+        <FeatureCard
           spot="/brand/spot/search.svg"
           eyebrow="Find"
           title="Jobs that actually fit"
           body="Tell us what you're after. We pull fresh listings, score every one for fit, and send a digest of the best matches."
           tint="var(--butter)"
-        />
-        <FeatureCard
-          spot="/brand/spot/resume.svg"
-          eyebrow="Tailor"
-          title="A resume per role"
-          body="Pick a job, get a sharper resume — reordered bullets, integrated keywords, a tighter summary. No fabrication."
-          tint="var(--mint)"
         />
         <FeatureCard
           spot="/brand/spot/chat-bubble.svg"
