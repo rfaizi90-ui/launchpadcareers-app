@@ -80,7 +80,7 @@ function CoachDashboard() {
         </div>
         <div className="flex gap-2">
           <Button variant="outline" asChild><Link to="/dashboard/marketplace/become-coach">Edit profile</Link></Button>
-          <Button asChild><Link to="/dashboard/marketplace/coach/new"><Plus className="size-4" /> New service</Link></Button>
+          <Button asChild><Link to="/dashboard/marketplace/coach-new"><Plus className="size-4" /> New service</Link></Button>
         </div>
       </div>
 
@@ -96,7 +96,7 @@ function CoachDashboard() {
           <EmptyState
             title="No services yet"
             description="Create your first service to start getting booked."
-            action={<Button asChild><Link to="/dashboard/marketplace/coach/new"><Plus className="size-4" /> Create service</Link></Button>}
+            action={<Button asChild><Link to="/dashboard/marketplace/coach-new"><Plus className="size-4" /> Create service</Link></Button>}
           />
         ) : (
           <div className="space-y-3">
@@ -119,7 +119,7 @@ function CoachDashboard() {
                   {s.status === "published" && (
                     <Button size="sm" variant="ghost" asChild><Link to="/dashboard/marketplace/$serviceId" params={{ serviceId: s.id }}><ExternalLink className="size-4" /></Link></Button>
                   )}
-                  <Button size="sm" variant="outline" asChild><Link to="/dashboard/marketplace/coach/edit/$serviceId" params={{ serviceId: s.id }}><Pencil className="size-4" /></Link></Button>
+                  <Button size="sm" variant="outline" asChild><Link to="/dashboard/marketplace/coach-edit/$serviceId" params={{ serviceId: s.id }}><Pencil className="size-4" /></Link></Button>
                   <Button size="sm" variant="outline" onClick={() => togglePause(s)}>
                     {s.status === "published" ? <Pause className="size-4" /> : <Play className="size-4" />}
                   </Button>
