@@ -177,7 +177,7 @@ function ResumeCard({ r, isBase, onEdit, onDeleted }: {
   const [downloading, setDownloading] = useState(false);
   const hiddenRef = useRef<HTMLDivElement>(null);
   const data = useMemo(() => parseResumeContent(r.content), [r.content]);
-  const cardTemplate = useMemo<TemplateId>(() => parseResumeTemplate(r.content) || "classic-sidebar", [r.content]);
+  const cardTemplate = useMemo<TemplateId>(() => parseResumeTemplate(r.content) || "banner-sections", [r.content]);
 
   const onDownload = async () => {
     setDownloading(true);
