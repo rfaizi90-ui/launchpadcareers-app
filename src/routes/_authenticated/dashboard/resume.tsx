@@ -492,7 +492,7 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
       if (!user) throw new Error("Sign in required");
       const label = makeTailoredLabel(company, jobTitle);
       const { data: row, error } = await supabase.from("resumes").insert({
-        user_id: user.id, label, content: serializeResumeData(tailoredData),
+        user_id: user.id, label, content: serializeResumeData(tailoredData, template),
         is_base: false, resume_type: "tailored",
         company_name: company, job_title: jobTitle,
       }).select().single();
