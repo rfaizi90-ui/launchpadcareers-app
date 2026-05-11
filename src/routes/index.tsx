@@ -160,21 +160,6 @@ function FeatureCard({
 function Features() {
   return (
     <section className="relative bg-[var(--butter)] border-y-2 border-ink">
-      {/* Marquee strip — bridges the hero to the features visually */}
-      <div className="bg-[var(--deep-space)] text-cream border-b-2 border-ink overflow-hidden">
-        <div className="flex gap-10 whitespace-nowrap py-3 animate-marquee text-sm font-semibold uppercase tracking-wider">
-          {Array.from({ length: 2 }).map((_, i) => (
-            <div key={i} className="flex gap-10 shrink-0">
-              <span className="flex items-center gap-2">✦ Free unlimited resume tailoring</span>
-              <span className="flex items-center gap-2 text-[var(--butter)]">✦ AI job matching</span>
-              <span className="flex items-center gap-2">✦ Human-sounding replies</span>
-              <span className="flex items-center gap-2 text-[var(--bloom)]">✦ Salary estimator</span>
-              <span className="flex items-center gap-2">✦ 1:1 coaching marketplace</span>
-              <span className="flex items-center gap-2 text-[var(--mint)]">✦ No credit card</span>
-            </div>
-          ))}
-        </div>
-      </div>
       <div className="container mx-auto px-6 py-20 relative">
         <img
           src="/brand/spot/stars.svg"
