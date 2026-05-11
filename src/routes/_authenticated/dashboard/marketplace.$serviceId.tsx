@@ -28,11 +28,23 @@ function ServiceDetail() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("services")
-        .select("*, providers!inner(*, profiles!inner(*))")
+        .select("*, providers!inner(*)")
         .eq("id", serviceId)
         .maybeSingle();
       if (error) throw error;
-      return data as unknown as ServiceWithProvider | null;
+      if (!data) return null;
+      const row = data as unknown as ServiceWithProvider;
+      const { data: profile } = row.providers?.user_id
+        ? await supabase
+            .from("profiles")
+            .select("id, full_name, username, avatar_url, bio, current_position, company, linkedin_url")
+            .eq("id", row.providers.user_id)
+            .maybeSingle()
+        : { data: null };
+      return {
+        ...row,
+        providers: row.providers ? { ...row.providers, profiles: profile } : null,
+      } as ServiceWithProvider;
     },
   });
 
