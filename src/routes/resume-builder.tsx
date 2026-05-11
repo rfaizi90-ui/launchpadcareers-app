@@ -118,10 +118,6 @@ function GuestResumeBuilder() {
 
         <div className="rounded-2xl border-2 border-ink p-4 flex flex-wrap items-center gap-3 mb-4 bg-white">
           <input ref={fileRef} type="file" accept=".pdf,.docx,.txt" className="hidden" onChange={onUploadResume} />
-          <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()} disabled={parsing}>
-            {parsing ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
-            {parsing ? "Parsing…" : "Import resume"}
-          </Button>
           <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <span className="text-xs text-muted-foreground">Template:</span>
             {TEMPLATES.map((t) => (
@@ -135,6 +131,10 @@ function GuestResumeBuilder() {
             ))}
           </div>
           <div className="flex gap-2 sm:ml-auto">
+            <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()} disabled={parsing}>
+              {parsing ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
+              {parsing ? "Parsing…" : "Import resume"}
+            </Button>
             <Button variant="outline" size="sm" onClick={onDownload}>
               <Download className="size-4" /> Download PDF
             </Button>
