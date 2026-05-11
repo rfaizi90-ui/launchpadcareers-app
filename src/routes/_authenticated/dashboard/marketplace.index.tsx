@@ -34,12 +34,24 @@ function Marketplace() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("services")
-        .select("*, providers!inner(*, profiles!inner(*))")
+        .select("*, providers!inner(*)")
         .eq("status", "published")
         .order("created_at", { ascending: false })
         .limit(60);
       if (error) throw error;
-      return (data ?? []) as unknown as ServiceWithProvider[];
+      const rows = (data ?? []) as unknown as ServiceWithProvider[];
+      const profileIds = Array.from(new Set(rows.map((s) => s.providers?.user_id).filter(Boolean) as string[]));
+      const { data: profiles } = profileIds.length
+        ? await supabase
+            .from("profiles")
+            .select("id, full_name, username, avatar_url, current_position, company")
+            .in("id", profileIds)
+        : { data: [] };
+      const profilesById = new Map((profiles ?? []).map((p) => [p.id, p]));
+      return rows.map((s) => ({
+        ...s,
+        providers: s.providers ? { ...s.providers, profiles: profilesById.get(s.providers.user_id) ?? null } : null,
+      })) as ServiceWithProvider[];
     },
   });
 

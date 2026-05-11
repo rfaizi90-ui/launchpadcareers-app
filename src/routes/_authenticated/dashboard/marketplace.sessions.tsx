@@ -19,11 +19,30 @@ function Sessions() {
       if (!user) return [];
       const { data, error } = await supabase
         .from("bookings")
-        .select("*, services(*, providers!inner(*, profiles!inner(*)))")
+        .select("*, services(*, providers!inner(*))")
         .eq("buyer_id", user.id)
         .order("created_at", { ascending: false });
       if (error) throw error;
-      return (data ?? []) as unknown as BookingWithService[];
+      const rows = (data ?? []) as unknown as BookingWithService[];
+      const profileIds = Array.from(new Set(rows.map((b) => b.services?.providers?.user_id).filter(Boolean) as string[]));
+      const { data: profiles } = profileIds.length
+        ? await supabase
+            .from("profiles")
+            .select("id, full_name, username, avatar_url")
+            .in("id", profileIds)
+        : { data: [] };
+      const profilesById = new Map((profiles ?? []).map((p) => [p.id, p]));
+      return rows.map((b) => ({
+        ...b,
+        services: b.services
+          ? {
+              ...b.services,
+              providers: b.services.providers
+                ? { ...b.services.providers, profiles: profilesById.get(b.services.providers.user_id) ?? null }
+                : null,
+            }
+          : null,
+      })) as BookingWithService[];
     },
   });
 
