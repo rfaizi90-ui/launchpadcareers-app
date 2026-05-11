@@ -159,12 +159,34 @@ function FeatureCard({
 
 function Features() {
   return (
-    <section className="container mx-auto px-6 py-20">
-      <div className="max-w-2xl mb-12">
-        <p className="text-xs font-bold uppercase tracking-wider text-[var(--sun)]">How it works</p>
-        <h2 className="mt-2 font-serif text-4xl md:text-5xl font-semibold tracking-tight">Five tools. One smoother search.</h2>
+    <section className="relative bg-[var(--butter)] border-y-2 border-ink">
+      {/* Marquee strip — bridges the hero to the features visually */}
+      <div className="bg-[var(--deep-space)] text-cream border-b-2 border-ink overflow-hidden">
+        <div className="flex gap-10 whitespace-nowrap py-3 animate-marquee text-sm font-semibold uppercase tracking-wider">
+          {Array.from({ length: 2 }).map((_, i) => (
+            <div key={i} className="flex gap-10 shrink-0">
+              <span className="flex items-center gap-2">✦ Free unlimited resume tailoring</span>
+              <span className="flex items-center gap-2 text-[var(--butter)]">✦ AI job matching</span>
+              <span className="flex items-center gap-2">✦ Human-sounding replies</span>
+              <span className="flex items-center gap-2 text-[var(--bloom)]">✦ Salary estimator</span>
+              <span className="flex items-center gap-2">✦ 1:1 coaching marketplace</span>
+              <span className="flex items-center gap-2 text-[var(--mint)]">✦ No credit card</span>
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="container mx-auto px-6 py-20 relative">
+        <img
+          src="/brand/spot/stars.svg"
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute -top-6 right-6 w-24 opacity-70 animate-drift"
+        />
+        <div className="max-w-2xl mb-12">
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--sun)]">How it works</p>
+          <h2 className="mt-2 font-serif text-4xl md:text-5xl font-semibold tracking-tight">Five tools. One smoother search.</h2>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6">
         <FeatureCard
           spot="/brand/spot/resume.svg"
           eyebrow="Tailor — always free"
@@ -203,6 +225,7 @@ function Features() {
           body="Browse vetted coaches for interview prep, resume reviews, and career guidance. Book a session in minutes."
           tint="var(--bloom)"
         />
+        </div>
       </div>
     </section>
   );
