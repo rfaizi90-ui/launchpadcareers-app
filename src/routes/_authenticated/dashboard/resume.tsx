@@ -481,6 +481,8 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
         const prev = JSON.parse(localStorage.getItem(key) || "[]") as Array<{ company: string; jobTitle: string; jd: string; addedAt: number }>;
         const next = [{ company, jobTitle, jd, addedAt: Date.now() }, ...prev.filter((p) => !(p.company === company && p.jobTitle === jobTitle))].slice(0, 3);
         localStorage.setItem(key, JSON.stringify(next));
+        localStorage.setItem("apply:newJob", "1");
+        window.dispatchEvent(new Event("apply:newJob"));
       } catch {}
       // Parse the AI plain-text resume back into structured data so we can render in the template
       try {

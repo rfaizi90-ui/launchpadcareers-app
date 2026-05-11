@@ -21,6 +21,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const loc = useLocation();
   const nav = useNavigate();
   const [milestonesNew, setMilestonesNew] = useState(false);
+  const [applyNew, setApplyNew] = useState(false);
   useEffect(() => {
     const sync = () => {
       try { setMilestonesNew(!!localStorage.getItem("milestones:new")); } catch {}
@@ -30,6 +31,18 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     window.addEventListener("storage", sync);
     return () => {
       window.removeEventListener("milestones:new", sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+  useEffect(() => {
+    const sync = () => {
+      try { setApplyNew(!!localStorage.getItem("apply:newJob")); } catch {}
+    };
+    sync();
+    window.addEventListener("apply:newJob", sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener("apply:newJob", sync);
       window.removeEventListener("storage", sync);
     };
   }, []);
@@ -53,13 +66,15 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         />
         {items.map((it) => {
           const active = loc.pathname.startsWith(it.to);
-          const showDot = it.to === "/dashboard/milestones" && milestonesNew;
+          const showDot =
+            (it.to === "/dashboard/milestones" && milestonesNew) ||
+            (it.to === "/dashboard/apply" && applyNew);
           return (
             <Link key={it.to} to={it.to} onClick={onNavigate} className={`relative flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition ${active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-cream/70 hover:text-cream hover:bg-sidebar-accent/50"}`}>
               <span className="relative inline-flex">
                 <it.icon className="size-4" />
                 {showDot && (
-                  <span className="absolute -top-1 -right-1 size-2 rounded-full bg-red-500 ring-2 ring-sidebar" aria-label="New milestones" />
+                  <span className="absolute -top-1 -right-1 size-2 rounded-full bg-red-500 ring-2 ring-sidebar" aria-label="New" />
                 )}
               </span>
               <span className="flex-1">{it.label}</span>
