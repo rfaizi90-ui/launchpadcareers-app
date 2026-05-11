@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as ResumeBuilderRouteImport } from './routes/resume-builder'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AdminRouteImport } from './routes/admin'
@@ -48,6 +49,11 @@ const UnsubscribeRoute = UnsubscribeRouteImport.update({
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResumeBuilderRoute = ResumeBuilderRouteImport.update({
+  id: '/resume-builder',
+  path: '/resume-builder',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -214,6 +220,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/resume-builder': typeof ResumeBuilderRoute
   '/signup': typeof SignupRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
@@ -245,6 +252,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/resume-builder': typeof ResumeBuilderRoute
   '/signup': typeof SignupRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
@@ -276,6 +284,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/resume-builder': typeof ResumeBuilderRoute
   '/signup': typeof SignupRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
@@ -309,6 +318,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/login'
     | '/pricing'
+    | '/resume-builder'
     | '/signup'
     | '/unsubscribe'
     | '/dashboard'
@@ -340,6 +350,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/login'
     | '/pricing'
+    | '/resume-builder'
     | '/signup'
     | '/unsubscribe'
     | '/email/unsubscribe'
@@ -370,6 +381,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/login'
     | '/pricing'
+    | '/resume-builder'
     | '/signup'
     | '/unsubscribe'
     | '/_authenticated/dashboard'
@@ -403,6 +415,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
+  ResumeBuilderRoute: typeof ResumeBuilderRoute
   SignupRoute: typeof SignupRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
@@ -427,6 +440,13 @@ declare module '@tanstack/react-router' {
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resume-builder': {
+      id: '/resume-builder'
+      path: '/resume-builder'
+      fullPath: '/resume-builder'
+      preLoaderRoute: typeof ResumeBuilderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -712,6 +732,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
+  ResumeBuilderRoute: ResumeBuilderRoute,
   SignupRoute: SignupRoute,
   UnsubscribeRoute: UnsubscribeRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
