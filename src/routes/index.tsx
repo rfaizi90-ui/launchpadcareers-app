@@ -56,13 +56,14 @@ function Hero() {
             ✦ Free, unlimited resume tailoring
           </span>
           <h1 className="mt-6 font-serif text-5xl md:text-6xl font-semibold tracking-tight leading-[1.02]">
-            Land the role
-            <br />
-            you actually
-            <span className="relative inline-block ml-3">
-              <span className="relative z-10">want.</span>
+            <span className="relative inline-block">
+              <span className="relative z-10">Land</span>
               <span className="absolute inset-x-0 bottom-1 h-3 bg-[var(--bloom)] -z-0" aria-hidden />
             </span>
+            {" "}the role
+            <br />
+            you actually
+            <span className="ml-3">want.</span>
           </h1>
           <p className="mt-6 text-lg text-ink/75 max-w-lg leading-relaxed">
             Launchpad rewrites your resume for every role you apply to — free, unlimited, forever. Then it finds jobs that fit and helps you draft replies that sound human.
