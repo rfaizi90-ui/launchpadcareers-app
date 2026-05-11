@@ -49,6 +49,7 @@ function BecomeCoach() {
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.full_name.trim() || !form.headline.trim()) { toast.error("Name and headline are required"); return; }
+    if (!form.calendly_url.trim()) { toast.error("Calendly URL is required"); return; }
     setSaving(true);
     try {
       const { data: { user } } = await supabase.auth.getUser();
@@ -121,13 +122,14 @@ function BecomeCoach() {
         </div>
 
         <div className="rounded-xl border border-border p-4 bg-background/40 space-y-2">
-          <p className="font-medium text-sm flex items-center gap-2"><Calendar className="size-4" /> Scheduling via Calendly</p>
+          <p className="font-medium text-sm flex items-center gap-2"><Calendar className="size-4" /> Scheduling via Calendly *</p>
           <p className="text-xs text-muted-foreground">Paste your public Calendly event link. After someone books a session, they'll be sent here to pick a time.</p>
           <Input
             value={form.calendly_url}
             onChange={(e) => set("calendly_url", e.target.value)}
             placeholder="https://calendly.com/yourname/30min"
             type="url"
+            required
           />
         </div>
 
