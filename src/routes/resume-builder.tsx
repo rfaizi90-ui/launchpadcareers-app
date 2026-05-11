@@ -130,7 +130,7 @@ function GuestResumeBuilder() {
               </button>
             ))}
           </div>
-          <div className="flex gap-2 sm:ml-auto">
+          <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()} disabled={parsing}>
               {parsing ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
               {parsing ? "Parsing…" : "Import resume"}
