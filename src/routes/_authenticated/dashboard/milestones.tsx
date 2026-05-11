@@ -55,7 +55,7 @@ function Milestones() {
       <div className="p-4 md:p-8 max-w-2xl mx-auto text-center">
         <img src="/brand/spot/stars.svg" alt="" className="size-28 mx-auto mb-5 select-none" draggable={false} />
         <h1 className="text-3xl font-semibold">Career memory bank</h1>
-        <p className="text-muted-foreground mt-2 mb-6">Build a private bank of your achievements. Premium feature.</p>
+        <p className="text-muted-foreground mt-2 mb-6">Build a private bank of your achievements that can organically be weaved into your response generator</p>
         <a href="/dashboard/settings"><Button>Upgrade to premium</Button></a>
       </div>
     );
