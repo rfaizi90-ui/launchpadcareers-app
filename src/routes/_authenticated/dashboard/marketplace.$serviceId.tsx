@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ArrowLeft, Star, Clock, Video, Linkedin, Loader2, Calendar, Check, Sparkles, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
+import { sendTransactionalEmail } from "@/lib/email/send";
 import {
   categoryEmoji, categoryLabel, formatPrice, initials, DELIVERY_FORMATS,
   type ServiceWithProvider, type ReviewRow, type ServiceRow,
@@ -101,6 +102,47 @@ function ServiceDetail() {
         .single();
       if (error) throw error;
       setConfirmed({ id: data.id, calendlyUrl });
+      // Fire-and-forget confirmation emails to buyer and coach.
+      const coachUserId = service.providers?.user_id;
+      const coachProfile = service.providers?.profiles;
+      const coachName = coachProfile?.full_name || coachProfile?.username || "your coach";
+      const buyerName = user.user_metadata?.full_name as string | undefined;
+      if (user.email) {
+        void sendTransactionalEmail({
+          templateName: "booking-confirmation-buyer",
+          recipientEmail: user.email,
+          idempotencyKey: `booking-buyer-${data.id}`,
+          templateData: {
+            buyerName,
+            serviceTitle: service.title,
+            coachName,
+            durationMinutes: service.duration_minutes,
+            calendlyUrl,
+          },
+        });
+      }
+      if (coachUserId) {
+        try {
+          const { data: coachAuthEmail } = await supabase.rpc("get_user_email" as any, { _user_id: coachUserId });
+          // Fallback: read from profiles is not possible (no email column). Skip if RPC missing.
+          if (typeof coachAuthEmail === "string" && coachAuthEmail) {
+            void sendTransactionalEmail({
+              templateName: "booking-confirmation-coach",
+              recipientEmail: coachAuthEmail,
+              idempotencyKey: `booking-coach-${data.id}`,
+              templateData: {
+                coachName: coachProfile?.full_name ?? undefined,
+                buyerName: buyerName ?? "A new client",
+                serviceTitle: service.title,
+                durationMinutes: service.duration_minutes,
+                amount: `$${Math.round(service.price_cents / 100)}`,
+              },
+            });
+          }
+        } catch {
+          // RPC not present yet — coach email skipped silently.
+        }
+      }
     } catch (e: any) {
       toast.error(e.message);
     } finally {

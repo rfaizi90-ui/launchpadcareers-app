@@ -9,14 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard/index'
+import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
 import { Route as AuthenticatedDashboardSettingsRouteImport } from './routes/_authenticated/dashboard/settings'
 import { Route as AuthenticatedDashboardSalaryRouteImport } from './routes/_authenticated/dashboard/salary'
 import { Route as AuthenticatedDashboardResumeRouteImport } from './routes/_authenticated/dashboard/resume'
@@ -26,6 +29,9 @@ import { Route as AuthenticatedDashboardMarketplaceRouteImport } from './routes/
 import { Route as AuthenticatedDashboardJobsRouteImport } from './routes/_authenticated/dashboard/jobs'
 import { Route as AuthenticatedDashboardApplyRouteImport } from './routes/_authenticated/dashboard/apply'
 import { Route as AuthenticatedDashboardMarketplaceIndexRouteImport } from './routes/_authenticated/dashboard/marketplace.index'
+import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
+import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 import { Route as ApiPublicHooksDigestRouteImport } from './routes/api/public/hooks/digest'
 import { Route as AuthenticatedDashboardMarketplaceSessionsRouteImport } from './routes/_authenticated/dashboard/marketplace.sessions'
 import { Route as AuthenticatedDashboardMarketplaceCoachNewRouteImport } from './routes/_authenticated/dashboard/marketplace.coach-new'
@@ -34,6 +40,11 @@ import { Route as AuthenticatedDashboardMarketplaceBecomeCoachRouteImport } from
 import { Route as AuthenticatedDashboardMarketplaceServiceIdRouteImport } from './routes/_authenticated/dashboard/marketplace.$serviceId'
 import { Route as AuthenticatedDashboardMarketplaceCoachEditServiceIdRouteImport } from './routes/_authenticated/dashboard/marketplace.coach-edit.$serviceId'
 
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -63,6 +74,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
+  id: '/email/unsubscribe',
+  path: '/email/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -74,6 +90,11 @@ const AuthenticatedDashboardIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
+  id: '/lovable/email/suppression',
+  path: '/lovable/email/suppression',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedDashboardSettingsRoute =
   AuthenticatedDashboardSettingsRouteImport.update({
     id: '/settings',
@@ -128,6 +149,24 @@ const AuthenticatedDashboardMarketplaceIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
   } as any)
+const LovableEmailTransactionalSendRoute =
+  LovableEmailTransactionalSendRouteImport.update({
+    id: '/lovable/email/transactional/send',
+    path: '/lovable/email/transactional/send',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LovableEmailQueueProcessRoute =
+  LovableEmailQueueProcessRouteImport.update({
+    id: '/lovable/email/queue/process',
+    path: '/lovable/email/queue/process',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHooksDigestRoute = ApiPublicHooksDigestRouteImport.update({
   id: '/api/public/hooks/digest',
   path: '/api/public/hooks/digest',
@@ -176,7 +215,9 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
+  '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/dashboard/apply': typeof AuthenticatedDashboardApplyRoute
   '/dashboard/jobs': typeof AuthenticatedDashboardJobsRoute
   '/dashboard/marketplace': typeof AuthenticatedDashboardMarketplaceRouteWithChildren
@@ -185,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/resume': typeof AuthenticatedDashboardResumeRoute
   '/dashboard/salary': typeof AuthenticatedDashboardSalaryRoute
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
+  '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/marketplace/$serviceId': typeof AuthenticatedDashboardMarketplaceServiceIdRoute
   '/dashboard/marketplace/become-coach': typeof AuthenticatedDashboardMarketplaceBecomeCoachRoute
@@ -192,6 +234,9 @@ export interface FileRoutesByFullPath {
   '/dashboard/marketplace/coach-new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
   '/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
   '/dashboard/marketplace/': typeof AuthenticatedDashboardMarketplaceIndexRoute
   '/dashboard/marketplace/coach-edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
 }
@@ -201,6 +246,8 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
+  '/unsubscribe': typeof UnsubscribeRoute
+  '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/dashboard/apply': typeof AuthenticatedDashboardApplyRoute
   '/dashboard/jobs': typeof AuthenticatedDashboardJobsRoute
   '/dashboard/milestones': typeof AuthenticatedDashboardMilestonesRoute
@@ -208,6 +255,7 @@ export interface FileRoutesByTo {
   '/dashboard/resume': typeof AuthenticatedDashboardResumeRoute
   '/dashboard/salary': typeof AuthenticatedDashboardSalaryRoute
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
+  '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/marketplace/$serviceId': typeof AuthenticatedDashboardMarketplaceServiceIdRoute
   '/dashboard/marketplace/become-coach': typeof AuthenticatedDashboardMarketplaceBecomeCoachRoute
@@ -215,6 +263,9 @@ export interface FileRoutesByTo {
   '/dashboard/marketplace/coach-new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
   '/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
   '/dashboard/marketplace': typeof AuthenticatedDashboardMarketplaceIndexRoute
   '/dashboard/marketplace/coach-edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
 }
@@ -226,7 +277,9 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
+  '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/_authenticated/dashboard/apply': typeof AuthenticatedDashboardApplyRoute
   '/_authenticated/dashboard/jobs': typeof AuthenticatedDashboardJobsRoute
   '/_authenticated/dashboard/marketplace': typeof AuthenticatedDashboardMarketplaceRouteWithChildren
@@ -235,6 +288,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/resume': typeof AuthenticatedDashboardResumeRoute
   '/_authenticated/dashboard/salary': typeof AuthenticatedDashboardSalaryRoute
   '/_authenticated/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
+  '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/_authenticated/dashboard/marketplace/$serviceId': typeof AuthenticatedDashboardMarketplaceServiceIdRoute
   '/_authenticated/dashboard/marketplace/become-coach': typeof AuthenticatedDashboardMarketplaceBecomeCoachRoute
@@ -242,6 +296,9 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/marketplace/coach-new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
   '/_authenticated/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
   '/_authenticated/dashboard/marketplace/': typeof AuthenticatedDashboardMarketplaceIndexRoute
   '/_authenticated/dashboard/marketplace/coach-edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
 }
@@ -253,7 +310,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/pricing'
     | '/signup'
+    | '/unsubscribe'
     | '/dashboard'
+    | '/email/unsubscribe'
     | '/dashboard/apply'
     | '/dashboard/jobs'
     | '/dashboard/marketplace'
@@ -262,6 +321,7 @@ export interface FileRouteTypes {
     | '/dashboard/resume'
     | '/dashboard/salary'
     | '/dashboard/settings'
+    | '/lovable/email/suppression'
     | '/dashboard/'
     | '/dashboard/marketplace/$serviceId'
     | '/dashboard/marketplace/become-coach'
@@ -269,6 +329,9 @@ export interface FileRouteTypes {
     | '/dashboard/marketplace/coach-new'
     | '/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
+    | '/lovable/email/queue/process'
+    | '/lovable/email/transactional/preview'
+    | '/lovable/email/transactional/send'
     | '/dashboard/marketplace/'
     | '/dashboard/marketplace/coach-edit/$serviceId'
   fileRoutesByTo: FileRoutesByTo
@@ -278,6 +341,8 @@ export interface FileRouteTypes {
     | '/login'
     | '/pricing'
     | '/signup'
+    | '/unsubscribe'
+    | '/email/unsubscribe'
     | '/dashboard/apply'
     | '/dashboard/jobs'
     | '/dashboard/milestones'
@@ -285,6 +350,7 @@ export interface FileRouteTypes {
     | '/dashboard/resume'
     | '/dashboard/salary'
     | '/dashboard/settings'
+    | '/lovable/email/suppression'
     | '/dashboard'
     | '/dashboard/marketplace/$serviceId'
     | '/dashboard/marketplace/become-coach'
@@ -292,6 +358,9 @@ export interface FileRouteTypes {
     | '/dashboard/marketplace/coach-new'
     | '/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
+    | '/lovable/email/queue/process'
+    | '/lovable/email/transactional/preview'
+    | '/lovable/email/transactional/send'
     | '/dashboard/marketplace'
     | '/dashboard/marketplace/coach-edit/$serviceId'
   id:
@@ -302,7 +371,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/pricing'
     | '/signup'
+    | '/unsubscribe'
     | '/_authenticated/dashboard'
+    | '/email/unsubscribe'
     | '/_authenticated/dashboard/apply'
     | '/_authenticated/dashboard/jobs'
     | '/_authenticated/dashboard/marketplace'
@@ -311,6 +382,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/resume'
     | '/_authenticated/dashboard/salary'
     | '/_authenticated/dashboard/settings'
+    | '/lovable/email/suppression'
     | '/_authenticated/dashboard/'
     | '/_authenticated/dashboard/marketplace/$serviceId'
     | '/_authenticated/dashboard/marketplace/become-coach'
@@ -318,6 +390,9 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/marketplace/coach-new'
     | '/_authenticated/dashboard/marketplace/sessions'
     | '/api/public/hooks/digest'
+    | '/lovable/email/queue/process'
+    | '/lovable/email/transactional/preview'
+    | '/lovable/email/transactional/send'
     | '/_authenticated/dashboard/marketplace/'
     | '/_authenticated/dashboard/marketplace/coach-edit/$serviceId'
   fileRoutesById: FileRoutesById
@@ -329,11 +404,24 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
   SignupRoute: typeof SignupRoute
+  UnsubscribeRoute: typeof UnsubscribeRoute
+  EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
+  LovableEmailSuppressionRoute: typeof LovableEmailSuppressionRoute
   ApiPublicHooksDigestRoute: typeof ApiPublicHooksDigestRoute
+  LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
+  LovableEmailTransactionalSendRoute: typeof LovableEmailTransactionalSendRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -376,6 +464,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/email/unsubscribe': {
+      id: '/email/unsubscribe'
+      path: '/email/unsubscribe'
+      fullPath: '/email/unsubscribe'
+      preLoaderRoute: typeof EmailUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -389,6 +484,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/'
       preLoaderRoute: typeof AuthenticatedDashboardIndexRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/lovable/email/suppression': {
+      id: '/lovable/email/suppression'
+      path: '/lovable/email/suppression'
+      fullPath: '/lovable/email/suppression'
+      preLoaderRoute: typeof LovableEmailSuppressionRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/dashboard/settings': {
       id: '/_authenticated/dashboard/settings'
@@ -452,6 +554,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/marketplace/'
       preLoaderRoute: typeof AuthenticatedDashboardMarketplaceIndexRouteImport
       parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
+    }
+    '/lovable/email/transactional/send': {
+      id: '/lovable/email/transactional/send'
+      path: '/lovable/email/transactional/send'
+      fullPath: '/lovable/email/transactional/send'
+      preLoaderRoute: typeof LovableEmailTransactionalSendRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/queue/process': {
+      id: '/lovable/email/queue/process'
+      path: '/lovable/email/queue/process'
+      fullPath: '/lovable/email/queue/process'
+      preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/hooks/digest': {
       id: '/api/public/hooks/digest'
@@ -590,7 +713,13 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
   SignupRoute: SignupRoute,
+  UnsubscribeRoute: UnsubscribeRoute,
+  EmailUnsubscribeRoute: EmailUnsubscribeRoute,
+  LovableEmailSuppressionRoute: LovableEmailSuppressionRoute,
   ApiPublicHooksDigestRoute: ApiPublicHooksDigestRoute,
+  LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
+  LovableEmailTransactionalSendRoute: LovableEmailTransactionalSendRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

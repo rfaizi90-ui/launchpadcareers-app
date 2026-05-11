@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { AuthShell } from "./login";
 import { GoogleButton, OrDivider } from "@/components/GoogleButton";
+import { sendTransactionalEmail } from "@/lib/email/send";
 
 export const Route = createFileRoute("/signup")({
   component: Signup,
@@ -35,6 +36,12 @@ function Signup() {
     setLoading(false);
     if (error) return toast.error(error.message);
     toast.success("Account created!");
+    void sendTransactionalEmail({
+      templateName: "welcome",
+      recipientEmail: email,
+      idempotencyKey: `welcome-${email.toLowerCase()}`,
+      templateData: { name },
+    });
     navigate({ to: "/dashboard/onboarding" });
   };
 

@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { User, Sparkles, LogOut, Check, AlertTriangle } from "lucide-react";
+import { sendTransactionalEmail } from "@/lib/email/send";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -60,6 +61,14 @@ function ProfilePage() {
     if (error) { toast.error(error.message); return; }
     setProfile((p: any) => ({ ...p, subscription_tier: tier }));
     toast.success(tier === "premium" ? "Welcome to Premium!" : "Downgraded to Free");
+    if (user.email) {
+      void sendTransactionalEmail({
+        templateName: tier === "premium" ? "plan-upgrade" : "plan-downgrade",
+        recipientEmail: user.email,
+        idempotencyKey: `plan-${tier}-${user.id}-${Date.now()}`,
+        templateData: { name: profile?.full_name ?? undefined },
+      });
+    }
   };
 
   const signOut = async () => { await supabase.auth.signOut(); nav({ to: "/" }); };
