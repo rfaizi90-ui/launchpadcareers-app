@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ArrowLeft, Calendar, Video, Loader2 } from "lucide-react";
+import { ArrowLeft, Calendar, Loader2, ExternalLink } from "lucide-react";
 import { categoryLabel, formatPrice, initials, type ServiceWithProvider, type BookingRow } from "@/lib/marketplace";
 
 export const Route = createFileRoute("/_authenticated/dashboard/marketplace/sessions")({ component: Sessions });
@@ -88,7 +88,15 @@ function Sessions() {
                     <span>Booked {new Date(b.created_at!).toLocaleDateString()}</span>
                   </div>
                   <div className="flex gap-2 mt-3">
-                    <Button size="sm" disabled className="opacity-60"><Video className="size-3" /> Join meeting</Button>
+                    {b.services?.providers?.calendly_url ? (
+                      <Button size="sm" asChild>
+                        <a href={b.services.providers.calendly_url} target="_blank" rel="noreferrer">
+                          <Calendar className="size-3" /> Schedule on Calendly <ExternalLink className="size-3" />
+                        </a>
+                      </Button>
+                    ) : (
+                      <Button size="sm" disabled className="opacity-60">Awaiting scheduling link</Button>
+                    )}
                     {b.services && (
                       <Button size="sm" variant="ghost" asChild>
                         <Link to="/dashboard/marketplace/$serviceId" params={{ serviceId: b.services.id }}>View service</Link>

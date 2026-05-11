@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Loader2, Sparkles, CreditCard, Check } from "lucide-react";
+import { ArrowLeft, Loader2, Sparkles, Calendar } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/marketplace/become-coach")({ component: BecomeCoach });
@@ -13,16 +13,15 @@ export const Route = createFileRoute("/_authenticated/dashboard/marketplace/beco
 type Form = {
   full_name: string; username: string; avatar_url: string; bio: string;
   current_position: string; company: string; linkedin_url: string;
-  headline: string; years_experience: string; expertise: string;
+  headline: string; years_experience: string; expertise: string; calendly_url: string;
 };
 
-const empty: Form = { full_name: "", username: "", avatar_url: "", bio: "", current_position: "", company: "", linkedin_url: "", headline: "", years_experience: "", expertise: "" };
+const empty: Form = { full_name: "", username: "", avatar_url: "", bio: "", current_position: "", company: "", linkedin_url: "", headline: "", years_experience: "", expertise: "", calendly_url: "" };
 
 function BecomeCoach() {
   const nav = useNavigate();
   const [form, setForm] = useState<Form>(empty);
   const [saving, setSaving] = useState(false);
-  const [stripeConnected, setStripeConnected] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -39,8 +38,8 @@ function BecomeCoach() {
         linkedin_url: p?.linkedin_url ?? "", headline: pr?.headline ?? "",
         years_experience: pr?.years_experience != null ? String(pr.years_experience) : "",
         expertise: (pr?.expertise ?? []).join(", "),
+        calendly_url: pr?.calendly_url ?? "",
       });
-      setStripeConnected(Boolean(pr?.stripe_account_id));
       setLoaded(true);
     })();
   }, []);
@@ -67,12 +66,17 @@ function BecomeCoach() {
 
       const expertise = form.expertise.split(",").map((s) => s.trim()).filter(Boolean);
       const yrs = form.years_experience ? parseInt(form.years_experience, 10) : null;
+      const calendly = form.calendly_url.trim();
+      if (calendly && !/^https?:\/\/(www\.)?calendly\.com\//i.test(calendly)) {
+        throw new Error("Calendly URL must start with https://calendly.com/");
+      }
       const { error: prErr } = await supabase.from("providers").upsert({
         user_id: user.id,
         headline: form.headline.trim(),
         years_experience: yrs,
         expertise,
-        onboarding_complete: stripeConnected,
+        calendly_url: calendly || null,
+        onboarding_complete: Boolean(calendly),
       }, { onConflict: "user_id" });
       if (prErr) throw prErr;
 
@@ -81,19 +85,6 @@ function BecomeCoach() {
     } catch (e: any) {
       toast.error(e.message);
     } finally { setSaving(false); }
-  };
-
-  const connectStripe = async () => {
-    // STUBBED: would call a server function that creates a Stripe Connect Express
-    // account and returns an onboarding URL. Here we simulate success.
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
-    await supabase.from("providers").upsert(
-      { user_id: user.id, stripe_account_id: `acct_stub_${Date.now()}`, onboarding_complete: true },
-      { onConflict: "user_id" }
-    );
-    setStripeConnected(true);
-    toast.success("Stripe account connected (stub)");
   };
 
   if (!loaded) return <div className="p-8 text-center text-muted-foreground"><Loader2 className="size-5 animate-spin inline" /></div>;
@@ -129,18 +120,15 @@ function BecomeCoach() {
           <Field label="Areas of expertise (comma separated)"><Input value={form.expertise} onChange={(e) => set("expertise", e.target.value)} placeholder="product, b2b saas, interviewing" /></Field>
         </div>
 
-        <div className="rounded-xl border border-border p-4 bg-background/40">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <p className="font-medium text-sm flex items-center gap-2"><CreditCard className="size-4" /> Payouts via Stripe</p>
-              <p className="text-xs text-muted-foreground mt-1">Connect a Stripe account to receive payouts. You can do this later — your profile will save as a draft.</p>
-            </div>
-            {stripeConnected ? (
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-primary"><Check className="size-3.5" /> Connected</span>
-            ) : (
-              <Button type="button" size="sm" variant="outline" onClick={connectStripe}>Connect</Button>
-            )}
-          </div>
+        <div className="rounded-xl border border-border p-4 bg-background/40 space-y-2">
+          <p className="font-medium text-sm flex items-center gap-2"><Calendar className="size-4" /> Scheduling via Calendly</p>
+          <p className="text-xs text-muted-foreground">Paste your public Calendly event link. After someone books a session, they'll be sent here to pick a time.</p>
+          <Input
+            value={form.calendly_url}
+            onChange={(e) => set("calendly_url", e.target.value)}
+            placeholder="https://calendly.com/yourname/30min"
+            type="url"
+          />
         </div>
 
         <div className="flex flex-wrap gap-2 pt-2">
