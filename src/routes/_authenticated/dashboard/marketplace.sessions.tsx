@@ -1,17 +1,24 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ArrowLeft, Calendar, Loader2, ExternalLink } from "lucide-react";
+import { ArrowLeft, Calendar, Loader2, ExternalLink, Star, CheckCircle2 } from "lucide-react";
 import { categoryLabel, formatPrice, initials, type ServiceWithProvider, type BookingRow } from "@/lib/marketplace";
+import { ReviewModal } from "@/components/marketplace/ReviewModal";
+import { sendTransactionalEmail } from "@/lib/email/send";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/marketplace/sessions")({ component: Sessions });
 
-type BookingWithService = BookingRow & { services: ServiceWithProvider | null };
+type BookingWithService = BookingRow & { services: ServiceWithProvider | null; reviewRating?: number | null };
 
 function Sessions() {
+  const qc = useQueryClient();
+  const [reviewFor, setReviewFor] = useState<BookingWithService | null>(null);
+  const [marking, setMarking] = useState<string | null>(null);
   const { data, isLoading } = useQuery({
     queryKey: ["marketplace", "my-bookings"],
     queryFn: async () => {
@@ -32,8 +39,14 @@ function Sessions() {
             .in("id", profileIds)
         : { data: [] };
       const profilesById = new Map((profiles ?? []).map((p) => [p.id, p]));
+      const bookingIds = rows.map((b) => b.id);
+      const { data: reviews } = bookingIds.length
+        ? await supabase.from("reviews").select("booking_id, rating").in("booking_id", bookingIds)
+        : { data: [] };
+      const ratingByBooking = new Map((reviews ?? []).map((r) => [r.booking_id, r.rating]));
       return rows.map((b) => ({
         ...b,
+        reviewRating: ratingByBooking.get(b.id) ?? null,
         services: b.services
           ? {
               ...b.services,
@@ -45,6 +58,37 @@ function Sessions() {
       })) as BookingWithService[];
     },
   });
+
+  const markComplete = async (b: BookingWithService) => {
+    setMarking(b.id);
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      const { error } = await supabase.from("bookings").update({ booking_status: "completed" }).eq("id", b.id);
+      if (error) throw error;
+      toast.success("Session marked complete");
+      const profile = b.services?.providers?.profiles;
+      const coachName = profile?.full_name || profile?.username || "your coach";
+      if (user?.email && !b.review_email_sent_at) {
+        sendTransactionalEmail({
+          templateName: "review-request",
+          recipientEmail: user.email,
+          idempotencyKey: `review-request-${b.id}`,
+          templateData: {
+            buyerName: user.user_metadata?.full_name,
+            coachName,
+            serviceTitle: b.services?.title,
+          },
+        });
+        await supabase.from("bookings").update({ review_email_sent_at: new Date().toISOString() }).eq("id", b.id);
+      }
+      qc.invalidateQueries({ queryKey: ["marketplace", "my-bookings"] });
+      setReviewFor(b);
+    } catch (e: any) {
+      toast.error(e.message || "Couldn't mark complete");
+    } finally {
+      setMarking(null);
+    }
+  };
 
   return (
     <div className="p-4 md:p-8 max-w-4xl mx-auto">
@@ -97,6 +141,22 @@ function Sessions() {
                     ) : (
                       <Button size="sm" disabled className="opacity-60">Awaiting scheduling link</Button>
                     )}
+                    {b.booking_status !== "completed" && b.reviewRating == null && (
+                      <Button size="sm" variant="outline" onClick={() => markComplete(b)} disabled={marking === b.id}>
+                        {marking === b.id ? <Loader2 className="size-3 animate-spin" /> : <CheckCircle2 className="size-3" />} Mark complete
+                      </Button>
+                    )}
+                    {b.reviewRating != null ? (
+                      <span className="inline-flex items-center gap-1 text-xs text-muted-foreground px-2">
+                        Your review: {Array.from({ length: b.reviewRating }).map((_, i) => (
+                          <Star key={i} className="size-3 fill-primary text-primary" />
+                        ))}
+                      </span>
+                    ) : (b.booking_status === "completed") && (
+                      <Button size="sm" variant="outline" onClick={() => setReviewFor(b)}>
+                        <Star className="size-3" /> Leave a review
+                      </Button>
+                    )}
                     {b.services && (
                       <Button size="sm" variant="ghost" asChild>
                         <Link to="/dashboard/marketplace/$serviceId" params={{ serviceId: b.services.id }}>View service</Link>
@@ -108,6 +168,16 @@ function Sessions() {
             );
           })}
         </div>
+      )}
+      {reviewFor && reviewFor.services?.providers && (
+        <ReviewModal
+          open={!!reviewFor}
+          onOpenChange={(o) => !o && setReviewFor(null)}
+          bookingId={reviewFor.id}
+          providerId={reviewFor.services.providers.id}
+          coachName={reviewFor.services.providers.profiles?.full_name || reviewFor.services.providers.profiles?.username || undefined}
+          onSubmitted={() => qc.invalidateQueries({ queryKey: ["marketplace", "my-bookings"] })}
+        />
       )}
     </div>
   );
