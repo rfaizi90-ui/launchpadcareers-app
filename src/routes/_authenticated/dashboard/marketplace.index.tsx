@@ -199,7 +199,8 @@ function Marketplace() {
       ) : (
         <section className="rounded-2xl border border-dashed border-border p-12 text-center text-muted-foreground">
           <Search className="size-10 mx-auto mb-3 opacity-50" />
-          <p>Search above or pick a category to discover coaches.</p>
+          <p className="mb-4">Search above or pick a category to discover coaches.</p>
+          <Button variant="outline" size="sm" onClick={() => setBrowsing(true)}>Browse all services</Button>
         </section>
       )}
 
