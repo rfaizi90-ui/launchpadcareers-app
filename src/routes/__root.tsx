@@ -81,8 +81,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "Launchpad - Your Career, Accelerated" },
       { name: "twitter:description", content: "Discover jobs, upgrade your resume and answer application questions with easy" },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/efc7aa9b-b904-4816-8305-a7251cd9f898" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/efc7aa9b-b904-4816-8305-a7251cd9f898" },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/9ab182f3-a920-4dc1-a7fa-f86d496bfd1c" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/9ab182f3-a920-4dc1-a7fa-f86d496bfd1c" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
