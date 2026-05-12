@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, redirect, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -12,15 +12,19 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 function Guard() {
-  const navigate = useNavigate();
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((_e, session) => {
-      if (!session) navigate({ to: "/login" });
+      if (!session) {
+        // Hard navigate to home on sign-out. Avoids client-side router races
+        // (chunk reload, sidebar navigation, Guard listener) that can leave
+        // the user stuck on a dashboard URL with no rendered route.
+        window.location.assign("/");
+      }
     });
     setReady(true);
     return () => data.subscription.unsubscribe();
-  }, [navigate]);
+  }, []);
   if (!ready) return null;
   return <Outlet />;
 }
