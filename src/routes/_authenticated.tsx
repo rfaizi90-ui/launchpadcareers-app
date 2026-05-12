@@ -16,13 +16,13 @@ function Guard() {
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((_e, session) => {
       if (!session) {
-        // Hard navigate to home on sign-out. Avoids client-side router races
-        // (chunk reload, sidebar navigation, Guard listener) that can leave
-        // the user stuck on a dashboard URL with no rendered route.
         window.location.assign("/");
+        return;
       }
+      // Only mark ready once we've confirmed there IS a session, so we
+      // never render protected children before the auth state is known.
+      setReady(true);
     });
-    setReady(true);
     return () => data.subscription.unsubscribe();
   }, []);
   if (!ready) return null;

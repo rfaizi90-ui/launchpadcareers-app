@@ -1,4 +1,4 @@
-import { Link, useNavigate, useLocation } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Briefcase, FileText, MessageSquareQuote, BookHeart, LogOut, User, DollarSign, Menu, Store } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,6 @@ const items = [
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const loc = useLocation();
-  const nav = useNavigate();
   const [milestonesNew, setMilestonesNew] = useState(false);
   const [applyNew, setApplyNew] = useState(false);
   useEffect(() => {
@@ -50,7 +49,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     await supabase.auth.signOut();
     toast.success("Signed out");
     onNavigate?.();
-    nav({ to: "/" });
+    // Redirect is handled by the _authenticated Guard's auth listener.
   };
   return (
     <div className="flex flex-col h-full bg-sidebar text-sidebar-foreground">
