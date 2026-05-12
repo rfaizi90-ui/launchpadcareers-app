@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,6 @@ export const Route = createFileRoute("/_authenticated/dashboard/settings")({ com
 type Tier = "free" | "premium";
 
 function ProfilePage() {
-  const nav = useNavigate();
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState<any>(null);
   const [form, setForm] = useState({ full_name: "", digest_frequency: "weekly" as "daily" | "weekly" | "monthly" });
@@ -71,7 +70,7 @@ function ProfilePage() {
     }
   };
 
-  const signOut = async () => { await supabase.auth.signOut(); nav({ to: "/" }); };
+  const signOut = async () => { await supabase.auth.signOut(); };
 
   if (loading) return <div className="p-8 text-muted-foreground">Loading...</div>;
 
