@@ -21,7 +21,6 @@ import {
   parseResumeContent, parseResumeTemplate, serializeResumeData, resumeToPlainText, makeTailoredLabel,
   type ResumeRow,
 } from "@/lib/resume-storage";
-import { downloadResumePdf } from "@/components/ResumePDF";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/dashboard/resume")({ component: ResumePage });
@@ -35,7 +34,8 @@ function ResumePage() {
   const [editingId, setEditingId] = useState<string | null>(null); // null = base resume
 
   const refresh = async () => {
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { session } } = await supabase.auth.getSession();
+    const user = session?.user;
     if (!user) return;
     const { data, error } = await supabase
       .from("resumes")
@@ -162,9 +162,9 @@ function LibraryView({ loading, resumes, baseResume, onSetupBase, onTailor, onEd
         <Button onClick={onTailor}><Plus className="size-4" /> Tailor for a new job</Button>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <ResumeCard key={`${baseResume.id}:${(baseResume.content || "").length}`} r={baseResume} isBase onEdit={onEdit} onDeleted={onChanged} />
+        <ResumeCard key={baseResume.id} r={baseResume} isBase onEdit={onEdit} onDeleted={onChanged} />
         {tailored.map((r) => (
-          <ResumeCard key={`${r.id}:${(r.content || "").length}`} r={r} onEdit={onEdit} onDeleted={onChanged} />
+          <ResumeCard key={r.id} r={r} onEdit={onEdit} onDeleted={onChanged} />
         ))}
       </div>
     </div>
@@ -175,7 +175,6 @@ function ResumeCard({ r, isBase, onEdit, onDeleted }: {
   r: ResumeRow; isBase?: boolean; onEdit: (r: ResumeRow) => void; onDeleted: () => void | Promise<void>;
 }) {
   const [downloading, setDownloading] = useState(false);
-  const hiddenRef = useRef<HTMLDivElement>(null);
   const data = useMemo(() => parseResumeContent(r.content), [r.content]);
   const cardTemplate = useMemo<TemplateId>(() => parseResumeTemplate(r.content) || "banner-sections", [r.content]);
 
@@ -183,6 +182,7 @@ function ResumeCard({ r, isBase, onEdit, onDeleted }: {
     setDownloading(true);
     try {
       toast.info("Preparing PDF…");
+      const { downloadResumePdf } = await import("@/components/ResumePDF");
       await downloadResumePdf(data, cardTemplate, `${(r.label || data.name || "resume").replace(/\s+/g, "_")}.pdf`);
       toast.success("Download started");
     } catch (e: any) { toast.error(e.message || "Download failed"); }
@@ -229,10 +229,6 @@ function ResumeCard({ r, isBase, onEdit, onDeleted }: {
         {!isBase && (
           <Button size="sm" variant="ghost" onClick={onDelete}><Trash2 className="size-3" /></Button>
         )}
-      </div>
-      {/* Hidden render for PDF export */}
-      <div className="fixed -left-[9999px] top-0 pointer-events-none">
-        <div ref={hiddenRef}><ResumeTemplate template={cardTemplate} data={data} /></div>
       </div>
     </div>
   );
@@ -287,7 +283,8 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
         try {
           const ms = await milestonesFn({ data: { accessToken: session.access_token, text } });
           if (!ms.length) return;
-          const { data: { user } } = await supabase.auth.getUser();
+          const { data: { session: s2 } } = await supabase.auth.getSession();
+          const user = s2?.user;
           if (!user) return;
           const rows = ms.map((m) => ({
             user_id: user.id, title: m.title, situation: m.situation,
@@ -309,6 +306,7 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
     setDownloading(true);
     try {
       toast.info("Preparing PDF…");
+      const { downloadResumePdf } = await import("@/components/ResumePDF");
       await downloadResumePdf(data, template, `${(data.name || "resume").replace(/\s+/g, "_")}.pdf`);
       toast.success("Download started");
     } catch (e: any) { toast.error(e.message || "Download failed"); }
@@ -318,7 +316,8 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
   const onSave = async () => {
     setSaving(true);
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
       if (!user) throw new Error("Sign in required");
       const content = serializeResumeData(data, template);
       const isEditingTailored = loadedRow && loadedRow.resume_type === "tailored";
@@ -409,12 +408,6 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
         </div>
       )}
 
-      {/* Hidden full-size element used by Edit tab's Download (preview tab uses live one) */}
-      {tab === "edit" && (
-        <div className="fixed -left-[9999px] top-0 pointer-events-none">
-          <div ref={previewRef}><ResumeTemplate template={template} data={data} /></div>
-        </div>
-      )}
     </div>
   );
 }
@@ -498,7 +491,8 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
   const saveVersion = async () => {
     if (!tailoredData) return;
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
       if (!user) throw new Error("Sign in required");
       const label = makeTailoredLabel(company, jobTitle);
       const { data: row, error } = await supabase.from("resumes").insert({
@@ -518,6 +512,7 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
     if (!tailoredData) return;
     try {
       toast.info("Preparing PDF…");
+      const { downloadResumePdf } = await import("@/components/ResumePDF");
       await downloadResumePdf(tailoredData, template, `${makeTailoredLabel(company, jobTitle).replace(/\s+/g, "_")}.pdf`);
       toast.success("Download started");
     } catch (e: any) { toast.error(e.message); }
@@ -724,10 +719,6 @@ function EditableResume({ data, onChange, template, setTemplate, previewRef }: {
         <Editable multiline value={data.skills.join(", ")} onChange={(v) => update("skills", v.split(",").map((s) => s.trim()).filter(Boolean))} placeholder="Skills" />
       </section>
 
-      {/* Hidden full-template render for PDF */}
-      <div className="fixed -left-[9999px] top-0 pointer-events-none">
-        <div ref={previewRef}><ResumeTemplate template={template} data={data} /></div>
-      </div>
     </div>
   );
 }
