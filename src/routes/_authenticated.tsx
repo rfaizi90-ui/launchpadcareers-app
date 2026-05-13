@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -12,19 +12,11 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 function Guard() {
-  const [ready, setReady] = useState(false);
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((_e, session) => {
-      if (!session) {
-        window.location.assign("/");
-        return;
-      }
-      // Only mark ready once we've confirmed there IS a session, so we
-      // never render protected children before the auth state is known.
-      setReady(true);
+      if (!session) window.location.assign("/");
     });
     return () => data.subscription.unsubscribe();
   }, []);
-  if (!ready) return null;
   return <Outlet />;
 }
