@@ -1,7 +1,8 @@
+import { memo } from "react";
 import type { ResumeData } from "@/lib/resume-types";
 import { Mail, Phone, MapPin, Globe } from "lucide-react";
 
-export function ModernTimeline({ data }: { data: ResumeData }) {
+function ModernTimelineImpl({ data }: { data: ResumeData }) {
   return (
     <div data-resume-template className="bg-white text-[#1a1a1a] w-[816px] min-h-[1056px] px-14 py-12 font-sans text-[12px] leading-relaxed">
       <header className="flex items-center gap-6 mb-8">
@@ -76,3 +77,5 @@ function TimelineRow({ left, children }: { left: React.ReactNode; children: Reac
     </div>
   );
 }
+
+export const ModernTimeline = memo(ModernTimelineImpl);

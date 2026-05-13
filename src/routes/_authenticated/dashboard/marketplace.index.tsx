@@ -21,7 +21,8 @@ function Marketplace() {
   const { data: isProvider } = useQuery({
     queryKey: ["marketplace", "is-provider"],
     queryFn: async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
       if (!user) return false;
       const { data } = await supabase.from("providers").select("id").eq("user_id", user.id).maybeSingle();
       return !!data;

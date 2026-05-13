@@ -21,5 +21,19 @@ export default defineConfig({
         "entities": path.resolve(__dirname, "node_modules/entities"),
       },
     },
+    optimizeDeps: {
+      include: [
+        "@tanstack/react-query",
+        "@tanstack/react-router",
+        "@supabase/supabase-js",
+      ],
+      exclude: [
+        "@react-pdf/renderer",
+        "pdfjs-dist",
+        "mammoth",
+        "@react-email/components",
+        "react-email",
+      ],
+    },
   },
 });

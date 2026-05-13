@@ -1,3 +1,4 @@
+import { memo } from "react";
 import type { ResumeData, TemplateId } from "@/lib/resume-types";
 import { ClassicSidebar } from "./ClassicSidebar";
 import { MinimalCentered } from "./MinimalCentered";
@@ -15,7 +16,9 @@ export const TEMPLATES: { id: TemplateId; name: string; description: string }[] 
   { id: "elegant-header", name: "Elegant Header", description: "Bold dark header with profile band" },
 ];
 
-export function ResumeTemplate({ template, data }: { template: TemplateId; data: ResumeData }) {
+export const ResumeTemplate = memo(function ResumeTemplate(
+  { template, data }: { template: TemplateId; data: ResumeData }
+) {
   switch (template) {
     case "minimal-centered": return <MinimalCentered data={data} />;
     case "modern-timeline": return <ModernTimeline data={data} />;
@@ -24,4 +27,4 @@ export function ResumeTemplate({ template, data }: { template: TemplateId; data:
     case "elegant-header": return <ElegantHeader data={data} />;
     default: return <ClassicSidebar data={data} />;
   }
-}
+});

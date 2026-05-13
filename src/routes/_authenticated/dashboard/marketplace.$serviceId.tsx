@@ -83,7 +83,8 @@ function ServiceDetail() {
     }
     setBooking(true);
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
       if (!user) throw new Error("Sign in required");
       // Stripe payment is intentionally disabled for the MVP. We record a
       // pending/comped booking and send the buyer straight to the provider's

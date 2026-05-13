@@ -22,7 +22,8 @@ function Sessions() {
   const { data, isLoading } = useQuery({
     queryKey: ["marketplace", "my-bookings"],
     queryFn: async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
       if (!user) return [];
       const { data, error } = await supabase
         .from("bookings")
@@ -62,7 +63,8 @@ function Sessions() {
   const markComplete = async (b: BookingWithService) => {
     setMarking(b.id);
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
       const { error } = await supabase.from("bookings").update({ booking_status: "completed" }).eq("id", b.id);
       if (error) throw error;
       toast.success("Session marked complete");

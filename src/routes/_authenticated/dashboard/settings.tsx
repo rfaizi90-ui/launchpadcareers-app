@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,29 +20,34 @@ export const Route = createFileRoute("/_authenticated/dashboard/settings")({ com
 type Tier = "free" | "premium";
 
 function ProfilePage() {
-  const [loading, setLoading] = useState(true);
-  const [profile, setProfile] = useState<any>(null);
+  const qc = useQueryClient();
   const [form, setForm] = useState({ full_name: "", digest_frequency: "weekly" as "daily" | "weekly" | "monthly" });
   const [saving, setSaving] = useState(false);
 
-  const load = async () => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
-    const { data } = await supabase.from("profiles").select("*").eq("id", user.id).single();
-    if (data) {
-      setProfile(data);
+  const { data: profile, isLoading: loading } = useQuery({
+    queryKey: ["profile", "me"],
+    queryFn: async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
+      if (!user) return null;
+      const { data } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+      return data;
+    },
+  });
+
+  useEffect(() => {
+    if (profile) {
       setForm({
-        full_name: data.full_name || "",
-        digest_frequency: ((data as any).digest_frequency as any) || "weekly",
+        full_name: profile.full_name || "",
+        digest_frequency: ((profile as any).digest_frequency as any) || "weekly",
       });
     }
-    setLoading(false);
-  };
-  useEffect(() => { void load(); }, []);
+  }, [profile]);
 
   const save = async () => {
     setSaving(true);
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { session } } = await supabase.auth.getSession();
+    const user = session?.user;
     if (!user) return setSaving(false);
     const { error } = await supabase.from("profiles").update({
       full_name: form.full_name,
@@ -50,15 +56,18 @@ function ProfilePage() {
     } as any).eq("id", user.id);
     setSaving(false);
     if (error) { toast.error(error.message); return; }
+    qc.invalidateQueries({ queryKey: ["profile", "me"] });
     toast.success("Profile saved");
   };
 
   const changeTier = async (tier: Tier): Promise<void> => {
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { session } } = await supabase.auth.getSession();
+    const user = session?.user;
     if (!user) return;
     const { error } = await supabase.from("profiles").update({ subscription_tier: tier } as any).eq("id", user.id);
     if (error) { toast.error(error.message); return; }
-    setProfile((p: any) => ({ ...p, subscription_tier: tier }));
+    qc.invalidateQueries({ queryKey: ["profile", "me"] });
+    qc.invalidateQueries({ queryKey: ["auth", "premium"] });
     toast.success(tier === "premium" ? "Welcome to Premium!" : "Downgraded to Free");
     if (user.email) {
       void sendTransactionalEmail({
