@@ -1,29 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { BookHeart, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/milestones")({ component: Milestones });
 
 function Milestones() {
-  const [items, setItems] = useState<any[]>([]);
-  const [premium, setPremium] = useState(false);
+  const qc = useQueryClient();
   const [form, setForm] = useState({ title: "", situation: "", action: "", result: "", skills_demonstrated: "" });
 
-  const load = async () => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
-    const { data: p } = await supabase.from("profiles").select("subscription_tier").eq("id", user.id).single();
-    setPremium(p?.subscription_tier === "premium");
-    const { data } = await supabase.from("milestones").select("*").eq("user_id", user.id).order("created_at", { ascending: false });
-    setItems(data || []);
-  };
-  useEffect(() => { load(); }, []);
+  const { data, isLoading } = useQuery({
+    queryKey: ["milestones", "page"],
+    queryFn: async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
+      if (!user) return { premium: false, items: [] as any[] };
+      const { data: p } = await supabase.from("profiles").select("subscription_tier").eq("id", user.id).single();
+      const { data: items } = await supabase.from("milestones").select("*").eq("user_id", user.id).order("created_at", { ascending: false });
+      return { premium: p?.subscription_tier === "premium", items: items || [] };
+    },
+  });
+
+  const premium = data?.premium ?? false;
+  const items = data?.items ?? [];
 
   useEffect(() => {
     try {
@@ -36,7 +41,8 @@ function Milestones() {
 
   const add = async () => {
     if (!form.title) return toast.error("Title required");
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { session } } = await supabase.auth.getSession();
+    const user = session?.user;
     if (!user) return;
     const { error } = await supabase.from("milestones").insert({
       user_id: user.id, ...form,
@@ -45,10 +51,15 @@ function Milestones() {
     if (error) return toast.error(error.message);
     toast.success("Milestone added");
     setForm({ title: "", situation: "", action: "", result: "", skills_demonstrated: "" });
-    load();
+    qc.invalidateQueries({ queryKey: ["milestones", "page"] });
   };
 
-  const del = async (id: string) => { await supabase.from("milestones").delete().eq("id", id); load(); };
+  const del = async (id: string) => {
+    await supabase.from("milestones").delete().eq("id", id);
+    qc.invalidateQueries({ queryKey: ["milestones", "page"] });
+  };
+
+  if (isLoading) return <div className="p-8 text-muted-foreground">Loading...</div>;
 
   if (!premium) {
     return (
@@ -85,7 +96,7 @@ function Milestones() {
             <p>No milestones yet — add your first win above.</p>
           </div>
         )}
-        {items.map((m) => (
+        {items.map((m: any) => (
           <div key={m.id} className="rounded-xl border border-border p-4 flex justify-between gap-4">
             <div className="min-w-0">
               <h3 className="font-semibold">{m.title}</h3>
