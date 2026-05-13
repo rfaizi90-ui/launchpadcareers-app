@@ -1,6 +1,7 @@
+import { memo } from "react";
 import type { ResumeData } from "@/lib/resume-types";
 
-export function BannerSections({ data }: { data: ResumeData }) {
+function BannerSectionsImpl({ data }: { data: ResumeData }) {
   return (
     <div data-resume-template className="bg-white text-[#1a1a1a] w-[816px] min-h-[1056px] px-14 py-12 font-sans text-[12px] leading-relaxed">
       <header className="text-center pb-4 border-b border-gray-300">
@@ -64,3 +65,5 @@ function Banner({ title, children }: { title: string; children: React.ReactNode 
     </section>
   );
 }
+
+export const BannerSections = memo(BannerSectionsImpl);

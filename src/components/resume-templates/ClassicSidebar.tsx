@@ -1,7 +1,8 @@
+import { memo } from "react";
 import type { ResumeData } from "@/lib/resume-types";
 import { Mail, Phone, MapPin, Globe, User, Briefcase, GraduationCap } from "lucide-react";
 
-export function ClassicSidebar({ data }: { data: ResumeData }) {
+function ClassicSidebarImpl({ data }: { data: ResumeData }) {
   return (
     <div data-resume-template className="w-[816px] min-h-[1056px] flex font-sans text-[12px] leading-snug" style={{ background: "#ffffff", color: "#1f2937" }}>
       <aside className="w-[260px] shrink-0 p-6 flex flex-col gap-6" style={{ background: "#e9edf2" }}>
@@ -91,3 +92,5 @@ function Section({ icon, title, children }: { icon: React.ReactNode; title: stri
     </section>
   );
 }
+
+export const ClassicSidebar = memo(ClassicSidebarImpl);

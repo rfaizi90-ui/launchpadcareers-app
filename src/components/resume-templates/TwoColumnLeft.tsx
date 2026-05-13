@@ -1,6 +1,7 @@
+import { memo } from "react";
 import type { ResumeData } from "@/lib/resume-types";
 
-export function TwoColumnLeft({ data }: { data: ResumeData }) {
+function TwoColumnLeftImpl({ data }: { data: ResumeData }) {
   return (
     <div data-resume-template className="bg-white text-[#1a1a1a] w-[816px] min-h-[1056px] font-sans text-[12px] leading-relaxed">
       <header className="px-12 pt-10 pb-6 border-b border-gray-300">
@@ -69,3 +70,5 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
     </section>
   );
 }
+
+export const TwoColumnLeft = memo(TwoColumnLeftImpl);
