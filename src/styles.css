@@ -66,8 +66,8 @@
   --color-deep-space: var(--deep-space);
   --color-ink: var(--ink);
 
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-serif: 'Fraunces', Georgia, serif;
+ --font-sans: 'Inter', system-ui, sans-serif;
+ --font-serif: 'Fraunces Variable', 'Fraunces', Georgia, serif;
 }
 
 :root {
