@@ -11,6 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Switch } from "@/components/ui/switch";
 import { MapPin, Loader2, ExternalLink, Search, Building2, X, Lock, ChevronLeft, ChevronRight } from "lucide-react";
 import { suggestLocations } from "@/lib/locations";
+import { LocationAutocomplete } from "@/components/LocationAutocomplete";
 import { usePremium } from "@/hooks/use-premium";
 import { toast } from "sonner";
 

@@ -17,7 +17,8 @@ function CoachDashboard() {
 
   useEffect(() => {
     (async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
       if (!user) { nav({ to: "/login" }); return; }
       const { data: p } = await supabase.from("providers").select("id").eq("user_id", user.id).maybeSingle();
       if (!p) { nav({ to: "/dashboard/marketplace/become-coach" }); return; }
