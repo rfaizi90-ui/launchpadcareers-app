@@ -8,6 +8,37 @@ export const Route = createFileRoute("/pricing")({
     meta: [
       { title: "Pricing — Launchpad" },
       { name: "description", content: "Free for the basics. $19/month for the full Launchpad toolkit." },
+      { property: "og:title", content: "Pricing — Launchpad" },
+      { property: "og:description", content: "Free to start. $19/month unlocks unlimited resume tailoring, AI replies, and more." },
+    ],
+    links: [{ rel: "canonical", href: "/pricing" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: "Launchpad",
+          description: "Career platform for job search, resume tailoring, and AI-assisted applications.",
+          brand: { "@type": "Brand", name: "Launchpad" },
+          offers: [
+            {
+              "@type": "Offer",
+              name: "Free",
+              price: "0",
+              priceCurrency: "USD",
+              url: "https://launchpadcareers.app/pricing",
+            },
+            {
+              "@type": "Offer",
+              name: "Premium",
+              price: "19",
+              priceCurrency: "USD",
+              url: "https://launchpadcareers.app/pricing",
+            },
+          ],
+        }),
+      },
     ],
   }),
 });

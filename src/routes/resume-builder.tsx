@@ -27,6 +27,7 @@ export const Route = createFileRoute("/resume-builder")({
       { property: "og:title", content: "Free Resume Builder — Launchpad" },
       { property: "og:description", content: "Build a beautiful resume in minutes. No account needed to start." },
     ],
+    links: [{ rel: "canonical", href: "/resume-builder" }],
   }),
 });
 
