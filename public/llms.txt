@@ -1,0 +1,13 @@
+# Launchpad
+
+> Career platform for job seekers — discover matching jobs, tailor your resume in a click, and answer application questions with AI assistance that sounds like you.
+
+Launchpad combines AI-powered job matching, unlimited resume tailoring, application response drafting, salary benchmarks, and a coach marketplace into a single workspace for the job hunt.
+
+## Pages
+
+- [Home](/): Overview of Launchpad's tools for job search, resume tailoring, and applications.
+- [Resume Builder](/resume-builder): Free resume builder — pick a template, fill in details, download as PDF.
+- [Pricing](/pricing): Free plan and $19/month Premium plan with unlimited tailoring.
+- [Sign in](/login): Sign in to your Launchpad account.
+- [Sign up](/signup): Create a free Launchpad account.
