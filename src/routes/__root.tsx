@@ -7,6 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import { useEffect } from "react";
 
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
@@ -36,6 +37,28 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
+
+  const isChunkError =
+    /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk [\d]+ failed/i
+      .test(error?.message || "");
+
+  // Auto-recover from stale chunk hashes after a redeploy
+  useEffect(() => {
+    if (!isChunkError) return;
+    const url = new URL(window.location.href);
+    const reloadCount = Number(url.searchParams.get("_r") || 0);
+    if (reloadCount >= 2) return;
+    url.searchParams.set("_r", String(reloadCount + 1));
+    window.location.replace(url.toString());
+  }, [isChunkError]);
+
+  if (isChunkError) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+        <p className="text-sm text-muted-foreground">Updating to the latest version…</p>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -118,28 +141,49 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   // Recover from stale chunk hashes after the dev/edge server redeploys.
-  // Symptom: URL changes but the route never mounts because the dynamic
-  // import for the new chunk 404s. A single hard reload fetches fresh hashes.
   if (typeof window !== "undefined" && !(window as any).__chunkReloadInstalled) {
     (window as any).__chunkReloadInstalled = true;
-    const isChunkLoadError = (msg: string) =>
-      /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module/i.test(
-        msg,
-      );
-    const reloadOnce = () => {
-      const KEY = "__chunkReloadAt";
-      const last = Number(sessionStorage.getItem(KEY) || 0);
-      if (Date.now() - last < 10_000) return; // avoid reload loops
-      sessionStorage.setItem(KEY, String(Date.now()));
-      window.location.reload();
+
+    const CHUNK_ERR = /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk [\d]+ failed/i;
+    const isChunkError = (msg: unknown) =>
+      typeof msg === "string" && CHUNK_ERR.test(msg);
+
+    const reloadForStaleChunk = () => {
+      const url = new URL(window.location.href);
+      const reloadCount = Number(url.searchParams.get("_r") || 0);
+      // Hard guard against infinite reload loops if the deploy itself is broken
+      if (reloadCount >= 2) {
+        console.error("[chunk-reload] Giving up after 2 reload attempts");
+        return;
+      }
+      url.searchParams.set("_r", String(reloadCount + 1));
+      window.location.replace(url.toString());
     };
+
     window.addEventListener("error", (e) => {
-      if (e?.message && isChunkLoadError(e.message)) reloadOnce();
+      if (isChunkError(e?.message) || (e?.error && isChunkError(String(e.error.message)))) {
+        e.preventDefault();
+        reloadForStaleChunk();
+      }
     });
+
     window.addEventListener("unhandledrejection", (e) => {
-      const msg = (e?.reason && (e.reason.message || String(e.reason))) || "";
-      if (isChunkLoadError(msg)) reloadOnce();
+      const reason = e?.reason;
+      const msg = (reason && (reason.message || String(reason))) || "";
+      if (isChunkError(msg)) {
+        e.preventDefault();
+        reloadForStaleChunk();
+      }
     });
+
+    // Clear the reload counter once we successfully render
+    if (new URL(window.location.href).searchParams.has("_r")) {
+      setTimeout(() => {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("_r");
+        window.history.replaceState({}, "", url.toString());
+      }, 5000);
+    }
   }
 
   return (
