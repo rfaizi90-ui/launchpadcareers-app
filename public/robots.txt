@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /dashboard/
+Disallow: /admin
+Disallow: /lovable/
+Disallow: /api/
+
+Sitemap: https://launchpadcareers.app/sitemap.xml

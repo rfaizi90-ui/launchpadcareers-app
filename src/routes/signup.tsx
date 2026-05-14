@@ -16,7 +16,15 @@ export const Route = createFileRoute("/signup")({
     const { data } = await supabase.auth.getSession();
     if (data.session) throw redirect({ to: "/dashboard/resume" });
   },
-  head: () => ({ meta: [{ title: "Sign up — Launchpad" }] }),
+  head: () => ({
+    meta: [
+      { title: "Sign up — Launchpad" },
+      { name: "description", content: "Create a free Launchpad account to tailor resumes, find matching jobs, and send better applications in minutes." },
+      { property: "og:title", content: "Sign up — Launchpad" },
+      { property: "og:description", content: "Create a free Launchpad account and start applying smarter today." },
+    ],
+    links: [{ rel: "canonical", href: "/signup" }],
+  }),
 });
 
 function Signup() {

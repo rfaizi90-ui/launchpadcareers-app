@@ -11,6 +11,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Launchpad — Your career launchpad" },
       { property: "og:description", content: "Find roles that fit. Tailor your resume in a click. Send applications that sound like you." },
     ],
+    links: [{ rel: "canonical", href: "/" }],
   }),
 });
 

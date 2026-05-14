@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ResumeBuilderRouteImport } from './routes/resume-builder'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -44,6 +45,11 @@ import { Route as AuthenticatedDashboardMarketplaceCoachEditServiceIdRouteImport
 const UnsubscribeRoute = UnsubscribeRouteImport.update({
   id: '/unsubscribe',
   path: '/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignupRoute = SignupRouteImport.update({
@@ -222,6 +228,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/resume-builder': typeof ResumeBuilderRoute
   '/signup': typeof SignupRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
@@ -254,6 +261,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/resume-builder': typeof ResumeBuilderRoute
   '/signup': typeof SignupRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/dashboard/apply': typeof AuthenticatedDashboardApplyRoute
@@ -286,6 +294,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/resume-builder': typeof ResumeBuilderRoute
   '/signup': typeof SignupRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
@@ -320,6 +329,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/resume-builder'
     | '/signup'
+    | '/sitemap.xml'
     | '/unsubscribe'
     | '/dashboard'
     | '/email/unsubscribe'
@@ -352,6 +362,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/resume-builder'
     | '/signup'
+    | '/sitemap.xml'
     | '/unsubscribe'
     | '/email/unsubscribe'
     | '/dashboard/apply'
@@ -383,6 +394,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/resume-builder'
     | '/signup'
+    | '/sitemap.xml'
     | '/unsubscribe'
     | '/_authenticated/dashboard'
     | '/email/unsubscribe'
@@ -417,6 +429,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   ResumeBuilderRoute: typeof ResumeBuilderRoute
   SignupRoute: typeof SignupRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
   LovableEmailSuppressionRoute: typeof LovableEmailSuppressionRoute
@@ -433,6 +446,13 @@ declare module '@tanstack/react-router' {
       path: '/unsubscribe'
       fullPath: '/unsubscribe'
       preLoaderRoute: typeof UnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signup': {
@@ -734,6 +754,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   ResumeBuilderRoute: ResumeBuilderRoute,
   SignupRoute: SignupRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   UnsubscribeRoute: UnsubscribeRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
   LovableEmailSuppressionRoute: LovableEmailSuppressionRoute,
