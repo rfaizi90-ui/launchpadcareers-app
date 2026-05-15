@@ -5,6 +5,12 @@ import { callAIJson } from "./ai.server";
 import { TAILOR_PROMPT } from "./prompts";
 import type { ResumeData } from "./resume-types";
 
+function toPlainError(e: unknown, fallback: string): Error {
+  if (e instanceof Error) return new Error(e.message || fallback);
+  if (typeof e === "string") return new Error(e);
+  try { return new Error(JSON.stringify(e)); } catch { return new Error(fallback); }
+}
+
 const Input = z.object({
   accessToken: z.string().min(10),
   resumeContent: z.string().min(20).max(20000),
@@ -18,11 +24,27 @@ export type TailorOutput = {
 };
 
 export const tailorResume = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => Input.parse(d))
+  .inputValidator((d: unknown) => {
+    const r = Input.safeParse(d);
+    if (!r.success) throw new Error("Invalid input: " + r.error.issues.map((i) => i.message).join(", "));
+    return r.data;
+  })
   .handler(async ({ data }) => {
-    await getUserFromToken(data.accessToken);
-    const out = await callAIJson<TailorOutput>(TAILOR_PROMPT(data.resumeContent, data.jobDescription));
-    return out;
+    try {
+      await getUserFromToken(data.accessToken);
+      const out = await callAIJson<TailorOutput>(TAILOR_PROMPT(data.resumeContent, data.jobDescription));
+      if (!out || typeof (out as any).tailored_resume !== "string") {
+        throw new Error("AI returned an unexpected shape");
+      }
+      return {
+        tailored_resume: String((out as any).tailored_resume),
+        changes: Array.isArray((out as any).changes) ? (out as any).changes.map(String) : [],
+        gaps: Array.isArray((out as any).gaps) ? (out as any).gaps.map(String) : [],
+      };
+    } catch (e) {
+      console.error("[tailorResume] error:", e);
+      throw toPlainError(e, "Tailor failed");
+    }
   });
 
 const ParseInput = z.object({
@@ -51,11 +73,20 @@ Resume text:
 ${text}`;
 
 export const parseResumeText = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => ParseInput.parse(d))
+  .inputValidator((d: unknown) => {
+    const r = ParseInput.safeParse(d);
+    if (!r.success) throw new Error("Invalid input: " + r.error.issues.map((i) => i.message).join(", "));
+    return r.data;
+  })
   .handler(async ({ data }) => {
-    await getUserFromToken(data.accessToken);
-    const out = await callAIJson<ResumeData>(PARSE_PROMPT(data.text));
-    return out;
+    try {
+      await getUserFromToken(data.accessToken);
+      const out = await callAIJson<ResumeData>(PARSE_PROMPT(data.text));
+      return out;
+    } catch (e) {
+      console.error("[parseResumeText] error:", e);
+      throw toPlainError(e, "Parse failed");
+    }
   });
 
 const ParseGuestInput = z.object({
@@ -65,10 +96,19 @@ const ParseGuestInput = z.object({
 // Public, unauthenticated parser used by the guest /resume-builder.
 // No DB writes, just an AI call to extract structured resume JSON.
 export const parseResumeTextGuest = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => ParseGuestInput.parse(d))
+  .inputValidator((d: unknown) => {
+    const r = ParseGuestInput.safeParse(d);
+    if (!r.success) throw new Error("Invalid input: " + r.error.issues.map((i) => i.message).join(", "));
+    return r.data;
+  })
   .handler(async ({ data }) => {
-    const out = await callAIJson<ResumeData>(PARSE_PROMPT(data.text));
-    return out;
+    try {
+      const out = await callAIJson<ResumeData>(PARSE_PROMPT(data.text));
+      return out;
+    } catch (e) {
+      console.error("[parseResumeTextGuest] error:", e);
+      throw toPlainError(e, "Parse failed");
+    }
   });
 
 const MilestonesInput = z.object({
@@ -104,9 +144,18 @@ Resume text:
 ${text}`;
 
 export const extractMilestones = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => MilestonesInput.parse(d))
+  .inputValidator((d: unknown) => {
+    const r = MilestonesInput.safeParse(d);
+    if (!r.success) throw new Error("Invalid input: " + r.error.issues.map((i) => i.message).join(", "));
+    return r.data;
+  })
   .handler(async ({ data }) => {
-    await getUserFromToken(data.accessToken);
-    const out = await callAIJson<{ milestones: ExtractedMilestone[] }>(MILESTONES_PROMPT(data.text));
-    return out.milestones || [];
+    try {
+      await getUserFromToken(data.accessToken);
+      const out = await callAIJson<{ milestones: ExtractedMilestone[] }>(MILESTONES_PROMPT(data.text));
+      return out.milestones || [];
+    } catch (e) {
+      console.error("[extractMilestones] error:", e);
+      throw toPlainError(e, "Milestones extraction failed");
+    }
   });
