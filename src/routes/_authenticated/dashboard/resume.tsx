@@ -463,9 +463,14 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) throw new Error("Sign in required");
       const baseText = baseData ? resumeToPlainText(baseData) : (baseResume.content || "");
+      console.log("[tailor] calling tailorResume, baseText length:", baseText.length, "jd length:", jd.length);
       const r = await tailorFn({
         data: { accessToken: session.access_token, resumeContent: baseText, jobDescription: jd },
       });
+      console.log("[tailor] tailorResume returned:", r && typeof r === "object" ? Object.keys(r) : typeof r);
+      if (!r || typeof r !== "object" || typeof (r as any).tailored_resume !== "string") {
+        throw new Error("Tailor service returned an unexpected response. Please try again.");
+      }
       setOut(r);
       // Save this job to "recent jobs" memory (max 3) so the response generator
       // can offer it without re-pasting the JD.
@@ -479,13 +484,22 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
       } catch {}
       // Parse the AI plain-text resume back into structured data so we can render in the template
       try {
+        console.log("[tailor] calling parseResumeText");
         const parsed = await parseFn({ data: { accessToken: session.access_token, text: r.tailored_resume } });
+        console.log("[tailor] parseResumeText returned");
         setTailoredData({ ...emptyResume, ...parsed, photo: baseData?.photo });
-      } catch {
-        setTailoredData({ ...(baseData || emptyResume), profile: r.tailored_resume.slice(0, 800) });
+      } catch (parseErr) {
+        console.warn("[tailor] parse failed, falling back to plain text:", parseErr);
+        const txt = typeof r.tailored_resume === "string" ? r.tailored_resume : "";
+        setTailoredData({ ...(baseData || emptyResume), profile: txt.slice(0, 800) });
       }
-    } catch (e: any) { toast.error(e.message); setStep(1); }
-    finally { setLoading(false); }
+    } catch (e: any) {
+      console.error("[tailor] generate failed:", e);
+      toast.error(e?.message || "Failed to tailor resume — please try again");
+      setStep(1);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const saveVersion = async () => {
