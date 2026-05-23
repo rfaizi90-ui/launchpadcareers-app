@@ -31,7 +31,7 @@ const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
 }
 
 // Configuration
-const SITE_NAME = "ai-career-craft-009"
+const SITE_NAME = "Launchpad"
 const SENDER_DOMAIN = "notify.launchpadcareers.app"
 const ROOT_DOMAIN = "launchpadcareers.app"
 const FROM_DOMAIN = "launchpadcareers.app"
