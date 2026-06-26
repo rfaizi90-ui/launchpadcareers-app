@@ -96,6 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "XLOPhvytNt5gFR8-4uFKDa5m2VGjO0aVeAZNaVdpjSw" },
       { title: "Launchpad - Your Career, Accelerated" },
       { name: "description", content: "Discover jobs, upgrade your resume, and answer application questions with ease." },
       { property: "og:title", content: "Launchpad - Your Career, Accelerated" },
