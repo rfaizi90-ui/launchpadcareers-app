@@ -46,10 +46,10 @@ function Hero() {
     <section className="relative overflow-hidden">
       {/* decorative blobs */}
       <div className="pointer-events-none absolute -top-32 -left-40 w-[360px] opacity-60 animate-drift" aria-hidden>
-        <img src="/brand/spot/blobs.svg" alt="" className="w-full" />
+        <img src="/brand/spot/blobs.svg" alt="" width="360" height="360" className="w-full h-auto" />
       </div>
       <div className="pointer-events-none absolute top-10 -right-20 w-64 opacity-70 animate-drift" style={{ animationDelay: "1.4s" }} aria-hidden>
-        <img src="/brand/spot/stars.svg" alt="" className="w-full" />
+        <img src="/brand/spot/stars.svg" alt="" width="256" height="256" className="w-full h-auto" />
       </div>
 
       <div className="container mx-auto px-6 pt-8 md:pt-10 pb-20 grid md:grid-cols-2 gap-10 items-center relative">
@@ -107,6 +107,8 @@ function Hero() {
             src="/brand/spot/stars.svg"
             alt=""
             aria-hidden
+            width="80"
+            height="80"
             className="hidden md:block absolute left-2 lg:left-6 top-1/2 -translate-y-1/2 w-20 opacity-80 animate-drift pointer-events-none"
             style={{ animationDelay: "0.7s" }}
           />
@@ -114,6 +116,9 @@ function Hero() {
           <img
             src="/brand/mascot/astro-floating.svg"
             alt="Astro the astronaut, floating in space"
+            width="420"
+            height="420"
+            fetchPriority="high"
             className="relative w-[420px] max-w-full animate-bob"
           />
         </div>
@@ -151,7 +156,7 @@ function FeatureCard({
         </span>
       )}
       <div className="rounded-xl border-2 border-ink p-4 mb-5 grid place-items-center" style={{ background: tint }}>
-        <img src={spot} alt="" className="h-32" />
+        <img src={spot} alt="" width="128" height="128" className="h-32 w-auto" />
       </div>
       <p className="text-xs font-bold uppercase tracking-wider text-[var(--sun)]">{eyebrow}</p>
       <h3 className="mt-2 font-serif text-2xl font-semibold tracking-tight">{title}</h3>
@@ -168,6 +173,8 @@ function Features() {
           src="/brand/spot/stars.svg"
           alt=""
           aria-hidden
+          width="96"
+          height="96"
           className="pointer-events-none absolute -top-6 right-6 w-24 opacity-70 animate-drift"
         />
         <div className="max-w-2xl mb-12">
@@ -225,7 +232,7 @@ function Showcase() {
       <div className="container mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
         <div className="relative grid place-items-center order-2 md:order-1">
           <div className="absolute inset-0 m-auto size-[300px] rounded-full bg-[var(--butter)]" aria-hidden />
-          <img src="/brand/mascot/astro-laptop.svg" alt="Astro typing on a laptop" className="relative w-[340px] animate-bob" />
+          <img src="/brand/mascot/astro-laptop.svg" alt="Astro typing on a laptop" width="340" height="340" className="relative w-[340px] h-auto animate-bob" />
         </div>
         <div className="order-1 md:order-2">
           <p className="text-xs font-bold uppercase tracking-wider text-[var(--butter)]">Your unfair advantage</p>
@@ -285,7 +292,7 @@ function CTA() {
   return (
     <section className="container mx-auto px-6 pb-24">
       <div className="brand-card p-12 text-center bg-[var(--bloom)] relative overflow-hidden">
-        <img src="/brand/spot/rocket.svg" alt="" className="absolute -right-6 -bottom-6 w-40 opacity-90 hidden md:block" aria-hidden />
+        <img src="/brand/spot/rocket.svg" alt="" width="160" height="160" className="absolute -right-6 -bottom-6 w-40 h-auto opacity-90 hidden md:block" aria-hidden />
         <h2 className="font-serif text-4xl md:text-5xl font-semibold tracking-tight max-w-xl mx-auto">Ready when you are.</h2>
         <p className="mt-3 text-ink/75 max-w-md mx-auto">Set up takes about two minutes. Astro will be waiting.</p>
         <Button asChild size="lg" className="mt-7 shadow-[var(--shadow-card)]">
