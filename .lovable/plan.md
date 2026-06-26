@@ -1,50 +1,25 @@
-## What's actually happening
+Now that the site is published with the `google-site-verification` meta tag live in the head, finish the two remaining Search Console steps.
 
-Lovable reports `notify.launchpadcareers.app` is still in **Pending** — DNS has not been verified. The "Setting Up" spinner in **Cloud → Emails** will not advance until Lovable's nameservers can take over that subdomain. This is a DNS-config problem, not a code problem — there is nothing to change in the project files.
+## Steps
 
-For Lovable Emails to work, the subdomain `notify` on `launchpadcareers.app` must be delegated to Lovable via two `NS` records at the registrar that owns the DNS zone for `launchpadcareers.app`:
+1. **Confirm the meta tag is live** — fetch `https://launchpadcareers.app/` and check that the `<meta name="google-site-verification" content="XLOPhvytNt5gFR8-4uFKDa5m2VGjO0aVeAZNaVdpjSw" />` tag is present in the server-rendered HTML. If not, stop and tell you the publish hasn't propagated yet.
 
-```text
-notify.launchpadcareers.app.  NS  ns3.lovable.cloud
-notify.launchpadcareers.app.  NS  ns4.lovable.cloud
-```
+2. **Verify ownership with Google** — call the Site Verification API through the Lovable connector gateway:
+   - `POST /siteVerification/v1/webResource?verificationMethod=META` with `{"site":{"identifier":"https://launchpadcareers.app/","type":"SITE"}}`
+   - A 200 means Google fetched the page and saw the tag.
 
-If those records are missing, wrong, or competing with an existing A/CNAME/MX on `notify`, provisioning gets stuck exactly like you're seeing.
+3. **Add the property to Search Console** so it shows up in your property list:
+   - `PUT /webmasters/v3/sites/https%3A%2F%2Flaunchpadcareers.app%2F`
 
-## Diagnosis (no code, ~5 min)
+4. **Submit the sitemap** so Google starts crawling all listed routes:
+   - `PUT /webmasters/v3/sites/https%3A%2F%2Flaunchpadcareers.app%2F/sitemaps/https%3A%2F%2Flaunchpadcareers.app%2Fsitemap.xml`
 
-1. **Find out where DNS for `launchpadcareers.app` lives.** From the site replay it looks like the domain is connected as a custom domain in Lovable but registered elsewhere. To confirm:
-   - Open **Project Settings → Project section → Domains**.
-   - Click the ⋯ menu next to `launchpadcareers.app`. If you see **Manage DNS records**, the domain was bought through Lovable and DNS is managed in-app. Otherwise it lives at an external registrar (GoDaddy, Namecheap, Cloudflare, Google Domains, etc.) — wherever you originally pointed the A record `185.158.133.1` from.
-2. **Check the current NS records on `notify`.** From a terminal (or https://dnschecker.org) run:
-   ```text
-   dig NS notify.launchpadcareers.app +short
-   ```
-   Expected output is the two `ns3/ns4.lovable.cloud` entries above. Anything else (empty, different nameservers, or A/CNAME records) is the cause.
+5. **Mark the SEO finding `gsc:gsc` fixed** via `update_findings`.
 
-## Fix path A — Domain managed in Lovable
+## If verification fails
 
-Open **Project Settings → Domains → ⋯ → Configure → Manage DNS records** and confirm both `NS` records for `notify` exist and point to `ns3.lovable.cloud` and `ns4.lovable.cloud`. If they don't, add them and then go to **Cloud → Emails → Manage Domains → Rerun Setup**.
+Most common cause is that Google fetched the live HTML and didn't find the meta tag — usually because the publish hasn't fully propagated, or a CDN cache is still serving the previous version. The plan in that case is to wait ~1 minute and retry step 2; if it still fails, re-check the live HTML and report back.
 
-## Fix path B — Domain managed at an external registrar (most likely)
+## Out of scope
 
-At your registrar's DNS panel for `launchpadcareers.app`:
-
-1. Remove any existing records on the `notify` subdomain (A, AAAA, CNAME, MX, TXT). They will block the NS delegation.
-2. Add two `NS` records:
-   ```text
-   Type: NS   Name: notify   Value: ns3.lovable.cloud
-   Type: NS   Name: notify   Value: ns4.lovable.cloud
-   ```
-   (Some registrars use `notify.launchpadcareers.app` as the full name — use whichever format that UI expects.)
-3. Save. Propagation is usually under 15 minutes but can take up to 72h depending on the registrar and TTL.
-4. In Lovable, open **Cloud → Emails → Manage Domains** and click **Verify Domain** (and **Rerun Setup** if verification eventually succeeds but provisioning stays stuck).
-
-## If it still won't move after the NS records are correct and propagated
-
-- Delete `notify.launchpadcareers.app` in **Cloud → Emails → Manage Domains** and re-add it from scratch via the email setup dialog. This re-issues the delegation and re-kicks provisioning cleanly.
-- If that still fails, the most reliable next step is to disable Lovable Emails, fully remove the `notify` NS records, wait for propagation, and re-enable — this clears any half-provisioned state on the Cloudflare zone Lovable manages for the subdomain.
-
-## What I'll do next
-
-Once you tell me what `dig NS notify.launchpadcareers.app +short` returns (or screenshot your registrar's current records on the `notify` subdomain), I can tell you exactly which of the paths above to follow and whether a delete-and-re-add is warranted.
+No code changes. No new routes, no sitemap edits — the existing `src/routes/sitemap[.]xml.ts` already lists `/`, `/pricing`, `/resume-builder`, `/login`, `/signup`.
