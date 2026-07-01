@@ -2,6 +2,7 @@ import { createFileRoute, redirect, Link, useNavigate } from "@tanstack/react-ro
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Loader2, Users, Crown, Briefcase, Calendar, DollarSign, FileText, Trophy, LogOut } from "lucide-react";
 import {
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminPortal,
   beforeLoad: async () => {
     if (typeof window === "undefined") return;
-    const { data } = await supabase.auth.getSession();
+    const _sess = await authStore.ready(); const data = { session: _sess };
     if (!data.session) throw redirect({ to: "/login" });
   },
   head: () => ({ meta: [{ title: "Admin — Launchpad" }] }),
@@ -28,7 +29,7 @@ function AdminPortal() {
 
   useEffect(() => {
     (async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      await authStore.ready(); const user = authStore.user;
       if (!user) { navigate({ to: "/login" }); return; }
       const { data } = await supabase.from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin").maybeSingle();
       if (!data) { navigate({ to: "/dashboard/jobs" }); return; }

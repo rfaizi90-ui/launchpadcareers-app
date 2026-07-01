@@ -11,6 +11,7 @@ import { ResumeTemplate, TEMPLATES } from "@/components/resume-templates";
 import { ResumeForm } from "@/components/resume/ResumeForm";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { parseResumeTextGuest } from "@/lib/resume.functions";
@@ -84,7 +85,7 @@ function GuestResumeBuilder() {
   // If a logged-in user lands here, send them to the dashboard builder.
   useEffect(() => {
     (async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await authStore.ready();
       if (session) {
         toast.info("You're signed in — opening your resume dashboard");
         window.location.replace("/dashboard/resume");

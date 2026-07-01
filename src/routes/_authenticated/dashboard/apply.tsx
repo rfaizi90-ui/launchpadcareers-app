@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { generateResponse, type ResponseOutput } from "@/lib/application.functions";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -50,7 +51,7 @@ function Apply() {
     }
     setLoading(true);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await authStore.ready();
       if (!session) throw new Error("Sign in required");
       const result = await fn({ data: { ...form, accessToken: session.access_token, regenerate } });
       setOut(result);

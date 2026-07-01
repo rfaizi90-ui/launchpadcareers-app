@@ -1,12 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 
 export function usePremium() {
   const { data } = useQuery({
     queryKey: ["auth", "premium"],
     staleTime: 5 * 60_000,
     queryFn: async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await authStore.ready();
       if (!session?.user) return false;
       const { data } = await supabase
         .from("profiles")

@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,7 +27,7 @@ function BecomeCoach() {
 
   useEffect(() => {
     (async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      await authStore.ready(); const user = authStore.user;
       if (!user) return;
       const [{ data: p }, { data: pr }] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
@@ -52,7 +53,7 @@ function BecomeCoach() {
     if (!form.calendly_url.trim()) { toast.error("Calendly URL is required"); return; }
     setSaving(true);
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      await authStore.ready(); const user = authStore.user;
       if (!user) throw new Error("Sign in required");
       const { error: pErr } = await supabase.from("profiles").update({
         full_name: form.full_name.trim(),

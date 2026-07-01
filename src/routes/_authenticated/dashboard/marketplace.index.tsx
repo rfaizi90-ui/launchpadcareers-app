@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -21,7 +22,7 @@ function Marketplace() {
   const { data: isProvider } = useQuery({
     queryKey: ["marketplace", "is-provider"],
     queryFn: async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await authStore.ready();
       const user = session?.user;
       if (!user) return false;
       const { data } = await supabase.from("providers").select("id").eq("user_id", user.id).maybeSingle();

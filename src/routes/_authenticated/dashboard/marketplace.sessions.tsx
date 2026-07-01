@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -22,7 +23,7 @@ function Sessions() {
   const { data, isLoading } = useQuery({
     queryKey: ["marketplace", "my-bookings"],
     queryFn: async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await authStore.ready();
       const user = session?.user;
       if (!user) return [];
       const { data, error } = await supabase
@@ -63,7 +64,7 @@ function Sessions() {
   const markComplete = async (b: BookingWithService) => {
     setMarking(b.id);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await authStore.ready();
       const user = session?.user;
       const { error } = await supabase.from("bookings").update({ booking_status: "completed" }).eq("id", b.id);
       if (error) throw error;

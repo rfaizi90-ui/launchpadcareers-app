@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -10,7 +11,7 @@ export function AdminViewBanner() {
   useEffect(() => {
     let active = true;
     const check = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      await authStore.ready(); const user = authStore.user;
       if (!user) { if (active) setIsAdmin(false); return; }
       const { data } = await supabase
         .from("user_roles")

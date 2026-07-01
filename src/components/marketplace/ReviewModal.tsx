@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Star, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { toast } from "sonner";
 
 interface Props {
@@ -25,7 +26,7 @@ export function ReviewModal({ open, onOpenChange, bookingId, providerId, coachNa
     if (rating < 1) { toast.error("Pick a star rating"); return; }
     setSubmitting(true);
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      await authStore.ready(); const user = authStore.user;
       if (!user) throw new Error("Not signed in");
       const { error } = await supabase.from("reviews").insert({
         booking_id: bookingId,
