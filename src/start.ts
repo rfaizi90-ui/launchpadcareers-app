@@ -1,7 +1,11 @@
 import { createStart, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
-import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
+// Intentionally NOT using the generated `attachSupabaseAuth` — it calls
+// supabase.auth.getSession() on every server-fn call, which contends on
+// the auth-js internal lock and causes navigation freezes. Use the
+// project-specific bearer middleware backed by the centralized auth store.
+import { attachAuthBearer } from "@/lib/auth-bearer-middleware";
 
 const errorMiddleware = createMiddleware().server(async ({ next, request }) => {
   const url = new URL(request.url);
@@ -23,6 +27,6 @@ const errorMiddleware = createMiddleware().server(async ({ next, request }) => {
 });
 
 export const startInstance = createStart(() => ({
-  functionMiddleware: [attachSupabaseAuth],
+  functionMiddleware: [attachAuthBearer],
   requestMiddleware: [errorMiddleware],
 }));
