@@ -22,8 +22,8 @@ export function AdminViewBanner() {
       if (active) setIsAdmin(!!data);
     };
     check();
-    const { data: sub } = supabase.auth.onAuthStateChange(() => check());
-    return () => { active = false; sub.subscription.unsubscribe(); };
+    const unsub = authStore.subscribe(() => check());
+    return () => { active = false; unsub(); };
   }, []);
 
   if (!isAdmin) return null;
