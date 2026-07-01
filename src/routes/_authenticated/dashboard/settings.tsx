@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -27,7 +28,7 @@ function ProfilePage() {
   const { data: profile, isLoading: loading } = useQuery({
     queryKey: ["profile", "me"],
     queryFn: async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await authStore.ready();
       const user = session?.user;
       if (!user) return null;
       const { data } = await supabase.from("profiles").select("*").eq("id", user.id).single();
@@ -46,7 +47,7 @@ function ProfilePage() {
 
   const save = async () => {
     setSaving(true);
-    const { data: { session } } = await supabase.auth.getSession();
+    const session = await authStore.ready();
     const user = session?.user;
     if (!user) return setSaving(false);
     const { error } = await supabase.from("profiles").update({
@@ -61,7 +62,7 @@ function ProfilePage() {
   };
 
   const changeTier = async (tier: Tier): Promise<void> => {
-    const { data: { session } } = await supabase.auth.getSession();
+    const session = await authStore.ready();
     const user = session?.user;
     if (!user) return;
     const { error } = await supabase.from("profiles").update({ subscription_tier: tier } as any).eq("id", user.id);

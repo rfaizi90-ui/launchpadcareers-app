@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { estimateSalary } from "@/lib/salary.functions";
 import { suggestLocations } from "@/lib/locations";
 import { LocationAutocomplete } from "@/components/LocationAutocomplete";
@@ -31,7 +32,7 @@ function SalaryEstimator() {
     setLoading(true);
     setResult(null);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await authStore.ready();
       if (!session) throw new Error("Sign in required");
       const out = await fn({
         data: {

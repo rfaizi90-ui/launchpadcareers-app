@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -126,7 +127,7 @@ export function useProviderId() {
   const nav = useNavigate();
   useEffect(() => {
     (async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      await authStore.ready(); const user = authStore.user;
       if (!user) { nav({ to: "/login" }); return; }
       const { data } = await supabase.from("providers").select("id").eq("user_id", user.id).maybeSingle();
       if (!data) { nav({ to: "/dashboard/marketplace/become-coach" }); return; }

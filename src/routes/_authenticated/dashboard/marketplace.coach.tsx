@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Plus, Loader2, Pencil, Pause, Play, Trash2, ExternalLink, Calendar, DollarSign, Users, Star } from "lucide-react";
@@ -17,7 +18,7 @@ function CoachDashboard() {
 
   useEffect(() => {
     (async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await authStore.ready();
       const user = session?.user;
       if (!user) { nav({ to: "/login" }); return; }
       const { data: p } = await supabase.from("providers").select("id").eq("user_id", user.id).maybeSingle();

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,7 +19,7 @@ function Milestones() {
   const { data, isLoading } = useQuery({
     queryKey: ["milestones", "page"],
     queryFn: async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await authStore.ready();
       const user = session?.user;
       if (!user) return { premium: false, items: [] as any[] };
       const { data: p } = await supabase.from("profiles").select("subscription_tier").eq("id", user.id).single();
@@ -41,7 +42,7 @@ function Milestones() {
 
   const add = async () => {
     if (!form.title) return toast.error("Title required");
-    const { data: { session } } = await supabase.auth.getSession();
+    const session = await authStore.ready();
     const user = session?.user;
     if (!user) return;
     const { error } = await supabase.from("milestones").insert({

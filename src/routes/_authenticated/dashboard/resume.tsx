@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { useServerFn } from "@tanstack/react-start";
 import { tailorResume, parseResumeText, extractMilestones } from "@/lib/resume.functions";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,7 @@ function ResumePage() {
   const [editingId, setEditingId] = useState<string | null>(null); // null = base resume
 
   const refresh = async () => {
-    const { data: { session } } = await supabase.auth.getSession();
+    const session = await authStore.ready();
     const user = session?.user;
     if (!user) return;
     const { data, error } = await supabase
@@ -273,7 +274,7 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
       toast.info("Parsing your resume…");
       const text = await extractTextFromFile(f);
       if (!text || text.length < 20) throw new Error("Couldn't read text from this file");
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await authStore.ready();
       if (!session) throw new Error("Sign in required");
       const parsed = await parseFn({ data: { accessToken: session.access_token, text } });
       setData({ ...emptyResume, ...parsed, photo: data.photo });
@@ -283,7 +284,7 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
         try {
           const ms = await milestonesFn({ data: { accessToken: session.access_token, text } });
           if (!ms.length) return;
-          const { data: { session: s2 } } = await supabase.auth.getSession();
+          const s2 = await authStore.ready();
           const user = s2?.user;
           if (!user) return;
           const rows = ms.map((m) => ({
@@ -316,7 +317,7 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
   const onSave = async () => {
     setSaving(true);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await authStore.ready();
       const user = session?.user;
       if (!user) throw new Error("Sign in required");
       const content = serializeResumeData(data, template);
@@ -460,7 +461,7 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
     setLoading(true);
     setStep(2);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await authStore.ready();
       if (!session) throw new Error("Sign in required");
       const baseText = baseData ? resumeToPlainText(baseData) : (baseResume.content || "");
       console.log("[tailor] calling tailorResume, baseText length:", baseText.length, "jd length:", jd.length);
@@ -505,7 +506,7 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
   const saveVersion = async () => {
     if (!tailoredData) return;
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await authStore.ready();
       const user = session?.user;
       if (!user) throw new Error("Sign in required");
       const label = makeTailoredLabel(company, jobTitle);

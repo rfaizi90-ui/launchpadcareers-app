@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,7 +16,7 @@ function Onboarding() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => { (async () => {
-    const { data: { user } } = await supabase.auth.getUser();
+    await authStore.ready(); const user = authStore.user;
     if (!user) return;
     const { data: p } = await supabase.from("profiles").select("*").eq("id", user.id).single();
     if (p?.full_name) setForm((f) => ({ ...f, full_name: p.full_name || "" }));
@@ -25,7 +26,7 @@ function Onboarding() {
 
   const finish = async () => {
     setSaving(true);
-    const { data: { user } } = await supabase.auth.getUser();
+    await authStore.ready(); const user = authStore.user;
     if (!user) return;
     const { error } = await supabase.from("profiles").update({
       full_name: form.full_name,
@@ -46,7 +47,7 @@ function Onboarding() {
 
   const skip = async () => {
     setSaving(true);
-    const { data: { user } } = await supabase.auth.getUser();
+    await authStore.ready(); const user = authStore.user;
     if (!user) { setSaving(false); return; }
     await supabase.from("profiles").update({ onboarded: true }).eq("id", user.id);
     setSaving(false);

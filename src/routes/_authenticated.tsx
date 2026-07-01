@@ -1,22 +1,44 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { authStore, readySessionOrTimeout } from "@/lib/auth-store";
 
 export const Route = createFileRoute("/_authenticated")({
   component: Guard,
+  // Show a spinner for the NEW route after 150ms instead of freezing the OLD one.
+  pendingComponent: PendingSpinner,
+  pendingMs: 150,
   beforeLoad: async () => {
     if (typeof window === "undefined") return;
-    const { data } = await supabase.auth.getSession();
-    if (!data.session) throw redirect({ to: "/login" });
+    // If auth is already initialized, this is synchronous. Otherwise race a
+    // 3s timeout so navigation never hangs on a stuck auth lock.
+    if (authStore.isInitialized) {
+      if (!authStore.session) throw redirect({ to: "/login" });
+      return;
+    }
+    const session = await readySessionOrTimeout(3000);
+    if (!session && authStore.isInitialized) {
+      throw redirect({ to: "/login" });
+    }
+    // Timeout without init: let navigation through — the client-side auth
+    // listener in <Guard/> will redirect once state resolves.
   },
 });
 
+function PendingSpinner() {
+  return (
+    <div className="flex min-h-screen items-center justify-center">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-muted-foreground border-t-transparent" />
+    </div>
+  );
+}
+
 function Guard() {
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((_e, session) => {
-      if (!session) window.location.assign("/");
+    return authStore.subscribe((session) => {
+      if (authStore.isInitialized && !session) {
+        window.location.assign("/");
+      }
     });
-    return () => data.subscription.unsubscribe();
   }, []);
   return <Outlet />;
 }
