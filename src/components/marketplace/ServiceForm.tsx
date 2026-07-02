@@ -110,8 +110,8 @@ export function ServiceForm({ providerId, service }: { providerId: string; servi
       </div>
 
       <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200">
-        <span className="font-medium">Off-platform payment:</span> You'll collect payment directly from the client yourself.
-        We do not process marketplace transactions — use your own invoicing, Stripe, Venmo, etc.
+        <span className="font-medium">Off-platform payment (Beta):</span> Launchpad is in Beta, so you'll collect payment directly from the client yourself for now.
+        We do not process marketplace transactions yet — use your own invoicing, Stripe, Venmo, etc.
       </div>
 
       <div className="flex flex-wrap gap-2 pt-2">

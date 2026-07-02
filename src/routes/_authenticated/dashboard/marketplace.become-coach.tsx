@@ -107,8 +107,8 @@ function BecomeCoach() {
       <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 mb-6 text-sm text-amber-800 dark:text-amber-200">
         <p className="font-medium mb-1">Payments are handled off-platform</p>
         <p className="text-xs opacity-90">
-          You'll set your own rates, but all payments are collected directly from clients outside of Launchpad.
-          We do not process marketplace transactions — you handle invoicing, Stripe, Venmo, or whatever works for you.
+          Launchpad is in Beta, so all marketplace payments are collected directly from clients outside the platform for now.
+          You'll set your own rates and handle invoicing, Stripe, Venmo, or whatever works for you.
         </p>
       </div>
 

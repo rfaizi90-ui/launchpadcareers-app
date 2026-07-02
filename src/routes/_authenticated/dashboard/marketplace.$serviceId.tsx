@@ -304,7 +304,7 @@ function ServiceDetail() {
               </p>
             )}
             <p className="text-[11px] text-amber-600 dark:text-amber-400 text-center">
-              Payment is handled directly with the coach off-platform.
+              Launchpad is in Beta — payment is handled directly with the coach off-platform.
             </p>
           </div>
         </aside>
@@ -339,7 +339,7 @@ function Confirmation({ bookingId, service }: { bookingId: string; service: Serv
           Pick a time that works for you on their Calendly.
         </p>
         <p className="text-xs text-amber-600 dark:text-amber-400 mb-6">
-          Payment is handled directly with the coach off-platform. Reach out to them to arrange payment.
+          Launchpad is in Beta, so payment is handled directly with the coach off-platform. Reach out to them to arrange payment.
         </p>
         <p className="text-xs text-muted-foreground mb-6">Booking ID: {bookingId.slice(0, 8)}</p>
         <div className="flex flex-col sm:flex-row gap-2 justify-center flex-wrap">
