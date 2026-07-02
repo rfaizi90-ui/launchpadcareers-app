@@ -77,7 +77,6 @@ function Milestones() {
     <div className="p-4 md:p-8 max-w-4xl mx-auto">
       <div className="flex items-center gap-3 mb-2">
         <h1 className="text-3xl font-semibold tracking-tight">Career memory bank</h1>
-        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md border-2 border-ink bg-butter">Premium</span>
       </div>
       <h2 className="text-base text-muted-foreground mb-6 max-w-3xl">
         Build a private bank of your achievements that can organically be weaved into your response generator
