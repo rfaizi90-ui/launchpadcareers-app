@@ -334,9 +334,12 @@ function Confirmation({ bookingId, service }: { bookingId: string; service: Serv
           <Check className="size-7 text-primary" />
         </div>
         <h1 className="text-2xl font-semibold mb-2">Booking confirmed!</h1>
-        <p className="text-muted-foreground mb-6">
+        <p className="text-muted-foreground mb-2">
           You've booked <strong className="text-foreground">{service.title}</strong> with {profile?.full_name || "your coach"}.
           Pick a time that works for you on their Calendly.
+        </p>
+        <p className="text-xs text-amber-600 dark:text-amber-400 mb-6">
+          Payment is handled directly with the coach off-platform. Reach out to them to arrange payment.
         </p>
         <p className="text-xs text-muted-foreground mb-6">Booking ID: {bookingId.slice(0, 8)}</p>
         <div className="flex flex-col sm:flex-row gap-2 justify-center flex-wrap">
