@@ -303,15 +303,18 @@ function ServiceDetail() {
                 You'll pick a time on the coach's Calendly after booking.
               </p>
             )}
+            <p className="text-[11px] text-amber-600 dark:text-amber-400 text-center">
+              Payment is handled directly with the coach off-platform.
+            </p>
           </div>
         </aside>
       </div>
 
       {/* Mobile sticky bar */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-background border-t border-border p-4 flex items-center gap-3">
-        <div>
+        <div className="min-w-0">
           <p className="font-semibold">{formatPrice(service.price_cents)}</p>
-          <p className="text-xs text-muted-foreground">{service.duration_minutes} min</p>
+          <p className="text-xs text-muted-foreground">{service.duration_minutes} min · pay coach directly</p>
         </div>
         <Button className="flex-1" size="lg" onClick={handleBook} disabled={booking || !service.providers?.calendly_url}>
           {booking ? <Loader2 className="size-4 animate-spin" /> : "Book session"}
@@ -331,9 +334,12 @@ function Confirmation({ bookingId, service }: { bookingId: string; service: Serv
           <Check className="size-7 text-primary" />
         </div>
         <h1 className="text-2xl font-semibold mb-2">Booking confirmed!</h1>
-        <p className="text-muted-foreground mb-6">
+        <p className="text-muted-foreground mb-2">
           You've booked <strong className="text-foreground">{service.title}</strong> with {profile?.full_name || "your coach"}.
           Pick a time that works for you on their Calendly.
+        </p>
+        <p className="text-xs text-amber-600 dark:text-amber-400 mb-6">
+          Payment is handled directly with the coach off-platform. Reach out to them to arrange payment.
         </p>
         <p className="text-xs text-muted-foreground mb-6">Booking ID: {bookingId.slice(0, 8)}</p>
         <div className="flex flex-col sm:flex-row gap-2 justify-center flex-wrap">

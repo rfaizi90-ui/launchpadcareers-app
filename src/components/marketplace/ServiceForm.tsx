@@ -109,6 +109,11 @@ export function ServiceForm({ providerId, service }: { providerId: string; servi
         You earn <span className="font-semibold text-foreground">{formatPrice(earnings)}</span> per booking. Platform fee: {PLATFORM_FEE_PERCENTAGE}%.
       </div>
 
+      <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200">
+        <span className="font-medium">Off-platform payment:</span> You'll collect payment directly from the client yourself.
+        We do not process marketplace transactions — use your own invoicing, Stripe, Venmo, etc.
+      </div>
+
       <div className="flex flex-wrap gap-2 pt-2">
         <Button type="submit" disabled={saving}>{saving ? <><Loader2 className="size-4 animate-spin" /> Saving…</> : service ? "Save changes" : "Create service"}</Button>
         <Button type="button" variant="ghost" onClick={() => nav({ to: "/dashboard/marketplace/coach" })}>Cancel</Button>
