@@ -15,6 +15,8 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
 
 export const Route = createFileRoute("/_authenticated/dashboard/settings")({ component: ProfilePage });
 
@@ -144,7 +146,7 @@ function SubscriptionSection({ tier, onChange }: { tier: Tier; onChange: (t: Tie
 
       <div className="mt-5 flex gap-2 justify-end">
         {!isPremium ? (
-          <UpgradeDialog onConfirm={() => onChange("premium")} />
+          <UpgradeDialog />
         ) : (
           <DowngradeDialog onConfirm={() => onChange("free")} />
         )}
@@ -174,44 +176,28 @@ function PlanCard({ name, price, features, current, highlight }: {
   );
 }
 
-function UpgradeDialog({ onConfirm }: { onConfirm: () => Promise<void> | void }) {
-  const [step, setStep] = useState<"review" | "checkout">("review");
+function UpgradeDialog() {
+  const [open, setOpen] = useState(false);
   return (
-    <AlertDialog onOpenChange={(o) => { if (!o) setStep("review"); }}>
-      <AlertDialogTrigger asChild>
-        <Button><Sparkles className="size-4" /> Upgrade to Premium</Button>
-      </AlertDialogTrigger>
-      <AlertDialogContent>
-        {step === "review" ? (
-          <>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Upgrade to Premium — $19/mo</AlertDialogTitle>
-              <AlertDialogDescription>
-                Unlock unlimited tailored resumes, the career memory bank, daily job alerts, and priority AI.
-                You can cancel any time.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <Button onClick={() => setStep("checkout")}>Continue to checkout</Button>
-            </AlertDialogFooter>
-          </>
-        ) : (
-          <>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Confirm payment</AlertDialogTitle>
-              <AlertDialogDescription>
-                Stripe checkout will be wired up shortly. For now we'll activate Premium on your account so you can preview the experience.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={() => onConfirm()}>Activate Premium</AlertDialogAction>
-            </AlertDialogFooter>
-          </>
-        )}
-      </AlertDialogContent>
-    </AlertDialog>
+    <>
+      <Button onClick={() => setOpen(true)}><Sparkles className="size-4" /> Upgrade to Premium</Button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>Start your 3-day free trial</DialogTitle>
+            <DialogDescription>
+              Premium is $19/month after your trial. Cancel any time.
+            </DialogDescription>
+          </DialogHeader>
+          {open && (
+            <StripeEmbeddedCheckout
+              priceId="premium_monthly"
+              returnUrl={`${window.location.origin}/dashboard/settings?checkout=success&session_id={CHECKOUT_SESSION_ID}`}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 
