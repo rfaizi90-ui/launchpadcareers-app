@@ -303,6 +303,9 @@ function ServiceDetail() {
                 You'll pick a time on the coach's Calendly after booking.
               </p>
             )}
+            <p className="text-[11px] text-amber-600 dark:text-amber-400 text-center">
+              Payment is handled directly with the coach off-platform.
+            </p>
           </div>
         </aside>
       </div>
