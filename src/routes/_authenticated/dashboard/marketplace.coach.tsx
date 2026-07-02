@@ -78,8 +78,8 @@ function CoachDashboard() {
       <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 mb-6 text-sm text-amber-800 dark:text-amber-200">
         <p className="font-medium mb-1">Payments are handled off-platform</p>
         <p className="text-xs opacity-90">
-          You collect payment directly from clients yourself — we do not process marketplace transactions.
-          Use your own invoicing, Stripe, Venmo, or whatever works for you.
+          Launchpad is in Beta, so you collect payment directly from clients yourself for now.
+          We do not process marketplace transactions yet — use your own invoicing, Stripe, Venmo, or whatever works for you.
         </p>
       </div>
 
