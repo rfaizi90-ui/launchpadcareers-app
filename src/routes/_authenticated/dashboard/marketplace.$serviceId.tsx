@@ -312,9 +312,9 @@ function ServiceDetail() {
 
       {/* Mobile sticky bar */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-background border-t border-border p-4 flex items-center gap-3">
-        <div>
+        <div className="min-w-0">
           <p className="font-semibold">{formatPrice(service.price_cents)}</p>
-          <p className="text-xs text-muted-foreground">{service.duration_minutes} min</p>
+          <p className="text-xs text-muted-foreground">{service.duration_minutes} min · pay coach directly</p>
         </div>
         <Button className="flex-1" size="lg" onClick={handleBook} disabled={booking || !service.providers?.calendly_url}>
           {booking ? <Loader2 className="size-4 animate-spin" /> : "Book session"}
