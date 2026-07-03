@@ -8,6 +8,14 @@ function redactEmail(email: string | null | undefined): string {
   return `${localPart[0]}***@${domain}`
 }
 
+async function sha256Hex(input: string): Promise<string> {
+  const data = new TextEncoder().encode(input)
+  const digest = await crypto.subtle.digest('SHA-256', data)
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+}
+
 export const Route = createFileRoute("/email/unsubscribe")({
   server: {
     handlers: {
@@ -29,11 +37,12 @@ export const Route = createFileRoute("/email/unsubscribe")({
 
         const supabase = createClient(supabaseUrl, supabaseServiceKey)
 
-        // Look up the token
+        // Look up by hash — raw tokens are never stored at rest.
+        const tokenHash = await sha256Hex(token)
         const { data: tokenRecord, error: lookupError } = await supabase
           .from('email_unsubscribe_tokens')
           .select('*')
-          .eq('token', token)
+          .eq('token_hash', tokenHash)
           .maybeSingle()
 
         if (lookupError || !tokenRecord) {
@@ -92,11 +101,11 @@ export const Route = createFileRoute("/email/unsubscribe")({
 
         const supabase = createClient(supabaseUrl, supabaseServiceKey)
 
-        // Look up the token
+        const tokenHash = await sha256Hex(token)
         const { data: tokenRecord, error: lookupError } = await supabase
           .from('email_unsubscribe_tokens')
           .select('*')
-          .eq('token', token)
+          .eq('token_hash', tokenHash)
           .maybeSingle()
 
         if (lookupError || !tokenRecord) {
@@ -111,7 +120,7 @@ export const Route = createFileRoute("/email/unsubscribe")({
         const { data: updated, error: updateError } = await supabase
           .from('email_unsubscribe_tokens')
           .update({ used_at: new Date().toISOString() })
-          .eq('token', token)
+          .eq('token_hash', tokenHash)
           .is('used_at', null)
           .select()
           .maybeSingle()
