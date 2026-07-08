@@ -26,9 +26,13 @@ function ProfilePage() {
   const qc = useQueryClient();
   const [form, setForm] = useState({ full_name: "", digest_frequency: "weekly" as "daily" | "weekly" | "monthly" });
   const [saving, setSaving] = useState(false);
+  const [userId, setUserId] = useState<string | undefined>(authStore.user?.id);
+  useEffect(() => authStore.subscribe((s) => setUserId(s?.user?.id)), []);
 
   const { data: profile, isLoading: loading } = useQuery({
-    queryKey: ["profile", "me"],
+    queryKey: ["profile", "me", userId],
+    enabled: !!userId,
+    staleTime: 60_000,
     queryFn: async () => {
       const session = await authStore.ready();
       const user = session?.user;
