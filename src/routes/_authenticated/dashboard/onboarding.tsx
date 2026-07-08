@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { authStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
@@ -11,16 +12,29 @@ export const Route = createFileRoute("/_authenticated/dashboard/onboarding")({ c
 
 function Onboarding() {
   const nav = useNavigate();
+  const qc = useQueryClient();
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({ full_name: "", target_titles: "", seniority: "mid", location_preference: "", remote_preference: "any", salary_min: 80000, salary_max: 150000, industries: "", skills: "" });
   const [saving, setSaving] = useState(false);
+  const [userId, setUserId] = useState<string | undefined>(authStore.user?.id);
+  useEffect(() => authStore.subscribe((s) => setUserId(s?.user?.id)), []);
 
-  useEffect(() => { (async () => {
-    await authStore.ready(); const user = authStore.user;
-    if (!user) return;
-    const { data: p } = await supabase.from("profiles").select("*").eq("id", user.id).single();
-    if (p?.full_name) setForm((f) => ({ ...f, full_name: p.full_name || "" }));
-  })(); }, []);
+  const { data: profile } = useQuery({
+    queryKey: ["profile", "me", userId],
+    enabled: !!userId,
+    staleTime: 60_000,
+    queryFn: async () => {
+      const session = await authStore.ready();
+      const user = session?.user;
+      if (!user) return null;
+      const { data } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+      return data;
+    },
+  });
+
+  useEffect(() => {
+    if (profile?.full_name) setForm((f) => (f.full_name ? f : { ...f, full_name: profile.full_name || "" }));
+  }, [profile]);
 
   const set = (k: string, v: any) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -41,6 +55,7 @@ function Onboarding() {
     }).eq("id", user.id);
     setSaving(false);
     if (error) return toast.error(error.message);
+    qc.invalidateQueries({ queryKey: ["profile", "me"] });
     toast.success("Profile saved!");
     nav({ to: "/dashboard/resume" });
   };
@@ -51,6 +66,7 @@ function Onboarding() {
     if (!user) { setSaving(false); return; }
     await supabase.from("profiles").update({ onboarded: true }).eq("id", user.id);
     setSaving(false);
+    qc.invalidateQueries({ queryKey: ["profile", "me"] });
     nav({ to: "/dashboard/resume" });
   };
 
