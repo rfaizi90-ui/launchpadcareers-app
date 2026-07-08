@@ -85,7 +85,7 @@ function SalaryEstimator() {
         Tell us the role, where you'd be working, and your experience — we'll estimate a realistic salary range.
       </p>
 
-      <form onSubmit={run} className="brand-card p-6 space-y-4">
+      <form onSubmit={run} className="rounded-2xl border border-border p-6 space-y-4" style={{ background: "var(--gradient-card)" }}>
         <div>
           <Label className="text-xs">Job title</Label>
           <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Senior Product Designer" required />
