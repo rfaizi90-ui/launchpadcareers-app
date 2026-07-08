@@ -64,6 +64,9 @@ function Signup() {
         <div className="space-y-2"><Label htmlFor="p">Password</Label><Input id="p" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} /></div>
         <Button type="submit" className="w-full" disabled={loading}>{loading ? "Creating…" : "Create account"}</Button>
       </form>
+      <p className="text-center text-xs text-muted-foreground mt-3">
+        Free plan — no credit card. Upgrade to Premium any time with a 3-day free trial.
+      </p>
       <p className="text-center text-sm text-muted-foreground mt-6">Already have one? <Link to="/login" className="text-primary hover:underline">Sign in</Link></p>
     </AuthShell>
   );
