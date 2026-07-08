@@ -140,11 +140,11 @@ function SubscriptionSection({ tier, onChange }: { tier: Tier; onChange: (t: Tie
       <div className="grid sm:grid-cols-2 gap-4">
         <PlanCard
           name="Free" price="$0" current={!isPremium}
-          features={["Job search & scoring", "Basic resume builder", "5 tailored resumes / month"]}
+          features={["Job search & scoring", "Basic resume builder", "3 tailored resumes / month"]}
         />
         <PlanCard
           name="Premium" price="$19/mo" highlight current={isPremium}
-          features={["Everything in Free", "Unlimited tailored resumes", "Career memory bank", "Daily/weekly job alerts", "Priority AI"]}
+          features={["3-day free trial", "Everything in Free", "Unlimited tailored resumes", "Career memory bank", "Daily/weekly job alerts", "Priority AI"]}
         />
       </div>
 
@@ -184,7 +184,7 @@ function UpgradeDialog() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}><Sparkles className="size-4" /> Upgrade to Premium</Button>
+      <Button onClick={() => setOpen(true)}><Sparkles className="size-4" /> Start 3-day free trial</Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-3xl">
           <DialogHeader>

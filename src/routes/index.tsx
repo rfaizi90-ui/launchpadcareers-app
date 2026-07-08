@@ -55,7 +55,7 @@ function Hero() {
       <div className="container mx-auto px-6 pt-8 md:pt-10 pb-20 grid md:grid-cols-2 gap-10 items-center relative">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-butter px-3 py-1 text-xs font-semibold uppercase tracking-wider">
-            ✦ Free, unlimited resume tailoring
+            ✦ Free plan · 3-day Premium trial
           </span>
           <h1 className="mt-6 font-serif text-5xl md:text-6xl font-semibold tracking-tight leading-[1.02]">
             <span className="relative inline-block">
@@ -78,7 +78,7 @@ function Hero() {
               <Link to="/pricing">See pricing</Link>
             </Button>
           </div>
-          <p className="mt-4 text-sm text-ink/60">Unlimited resume tailoring on the free plan. No credit card.</p>
+          <p className="mt-4 text-sm text-ink/60">Start free — no credit card. Premium unlocks the full toolkit with a 3-day free trial.</p>
         </div>
 
         <div className="relative grid place-items-center">
@@ -89,8 +89,8 @@ function Hero() {
           >
             <span className="text-xl">🌟</span>
             <div className="leading-tight">
-              <div className="font-serif text-base font-semibold">$0 forever</div>
-              <div className="text-[11px] text-ink/60 uppercase tracking-wider">resume tailoring</div>
+              <div className="font-serif text-base font-semibold">$0 to start</div>
+              <div className="text-[11px] text-ink/60 uppercase tracking-wider">free plan</div>
             </div>
           </div>
           <div
@@ -277,11 +277,11 @@ function PricingTeaser() {
           <p className="text-sm font-semibold">Premium</p>
           <p className="font-serif text-4xl font-semibold mt-1">$19<span className="text-base font-sans text-ink/70 font-normal">/month</span></p>
           <ul className="mt-6 space-y-2 text-sm">
-            {["Everything in Free", "Unlimited resume tailoring", "AI application replies", "Career memory bank", "Salary estimator", "Priority job refresh"].map((f) => (
+            {["3-day free trial", "Everything in Free", "Unlimited resume tailoring", "AI application replies", "Career memory bank", "Salary estimator", "Priority job refresh"].map((f) => (
               <li key={f} className="flex gap-2"><Check className="size-4 text-ink mt-0.5" />{f}</li>
             ))}
           </ul>
-          <Button asChild className="mt-6 w-full" size="lg"><Link to="/signup">Start free trial</Link></Button>
+          <Button asChild className="mt-6 w-full" size="lg"><Link to="/signup">Start 3-day free trial</Link></Button>
         </div>
       </div>
     </section>
