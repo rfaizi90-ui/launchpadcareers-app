@@ -15,9 +15,13 @@ export const Route = createFileRoute("/_authenticated/dashboard/milestones")({ c
 function Milestones() {
   const qc = useQueryClient();
   const [form, setForm] = useState({ title: "", situation: "", action: "", result: "", skills_demonstrated: "" });
+  const [userId, setUserId] = useState<string | undefined>(authStore.user?.id);
+  useEffect(() => authStore.subscribe((s) => setUserId(s?.user?.id)), []);
 
   const { data, isLoading } = useQuery({
-    queryKey: ["milestones", "page"],
+    queryKey: ["milestones", "page", userId],
+    enabled: !!userId,
+    staleTime: 60_000,
     queryFn: async () => {
       const session = await authStore.ready();
       const user = session?.user;
