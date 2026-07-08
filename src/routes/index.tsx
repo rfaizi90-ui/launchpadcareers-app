@@ -89,7 +89,6 @@ function Hero() {
           >
             <span className="text-xl">🌟</span>
             <div className="leading-tight">
-              <div class="font-serif text-base font-semibold"></div>
               <div className="font-serif text-base font-semibold">$0 to start</div>
               <div className="text-[11px] text-ink/60 uppercase tracking-wider">free plan</div>
             </div>
