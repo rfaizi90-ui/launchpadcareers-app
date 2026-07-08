@@ -39,6 +39,44 @@ async function sha256Hex(input: string): Promise<string> {
     .join('')
 }
 
+// Validate that a value is an https:// URL, optionally on an allowlisted host suffix.
+// Returns the normalized URL string, or null if invalid.
+function safeHttpsUrl(value: unknown, hostSuffixes?: string[]): string | null {
+  if (typeof value !== 'string' || value.length > 2048) return null
+  let parsed: URL
+  try { parsed = new URL(value) } catch { return null }
+  if (parsed.protocol !== 'https:') return null
+  if (hostSuffixes && hostSuffixes.length > 0) {
+    const host = parsed.hostname.toLowerCase()
+    const ok = hostSuffixes.some((s) => host === s || host.endsWith('.' + s))
+    if (!ok) return null
+  }
+  return parsed.toString()
+}
+
+// Sanitize known URL-shaped fields per template. Anything that fails validation
+// is stripped so a malicious caller cannot smuggle attacker-controlled links
+// into emails sent from the platform's trusted sender domain.
+function sanitizeTemplateData(templateName: string, data: Record<string, any>): Record<string, any> {
+  const out: Record<string, any> = { ...data }
+  if ('calendlyUrl' in out) {
+    const v = safeHttpsUrl(out.calendlyUrl, ['calendly.com'])
+    if (v) out.calendlyUrl = v; else delete out.calendlyUrl
+  }
+  if (Array.isArray(out.jobs)) {
+    out.jobs = (out.jobs as any[]).slice(0, 25).map((j) => {
+      if (!j || typeof j !== 'object') return j
+      const clean = { ...j }
+      if ('url' in clean) {
+        const v = safeHttpsUrl(clean.url)
+        if (v) clean.url = v; else delete clean.url
+      }
+      return clean
+    })
+  }
+  return out
+}
+
 export const Route = createFileRoute("/lovable/email/transactional/send")({
   server: {
     handlers: {
@@ -124,6 +162,29 @@ export const Route = createFileRoute("/lovable/email/transactional/send")({
             { status: 400 }
           )
         }
+
+        // Authorization: templates without a fixed `to` may only be sent to the
+        // caller's own email. This prevents an authenticated user from using
+        // platform templates to email arbitrary recipients from the trusted
+        // sender domain.
+        if (!template.to) {
+          const callerEmail = (user.email ?? '').toLowerCase()
+          if (!callerEmail || callerEmail !== effectiveRecipient.toLowerCase()) {
+            console.warn('[email] recipient mismatch rejected', {
+              templateName,
+              caller_redacted: redactEmail(user.email),
+              recipient_redacted: redactEmail(effectiveRecipient),
+            })
+            return Response.json(
+              { error: 'Recipient must match the authenticated user' },
+              { status: 403 }
+            )
+          }
+        }
+
+        // Sanitize URL fields in caller-supplied templateData to prevent
+        // link-injection / phishing via anchor hrefs.
+        templateData = sanitizeTemplateData(templateName, templateData)
 
         // 2. Check suppression list (fail-closed: if we can't verify, don't send)
         const { data: suppressed, error: suppressionError } = await supabase
