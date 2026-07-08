@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { MessageSquareQuote, Copy, RefreshCw, Sparkles, Briefcase } from "lucide-react";
+import { Copy, RefreshCw, Sparkles, Briefcase } from "lucide-react";
 import { usePremium } from "@/hooks/use-premium";
 import { Link } from "@tanstack/react-router";
 
