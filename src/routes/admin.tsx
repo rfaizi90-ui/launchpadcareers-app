@@ -43,18 +43,21 @@ function AdminPortal() {
     enabled: allowed,
     queryFn: async () => {
       const [profiles, services, bookings, milestones, resumes] = await Promise.all([
-        supabase.from("profiles").select("id, subscription_tier, onboarded, created_at, digest_enabled, location_preference, remote_preference"),
+        supabase.from("profiles").select("id, onboarded, created_at, digest_enabled, location_preference, remote_preference"),
         supabase.from("services").select("id, status, price_cents, category, created_at"),
         supabase.from("bookings").select("id, amount_cents, booking_status, created_at"),
         supabase.from("milestones").select("id"),
         supabase.from("resumes").select("id"),
+        supabase.from("subscriptions").select("user_id, status, current_period_end, created_at"),
       ]);
+      const subscriptions = (arguments[0] as any) ?? [];
       return {
         profiles: profiles.data ?? [],
         services: services.data ?? [],
         bookings: bookings.data ?? [],
         milestones: milestones.data ?? [],
         resumes: resumes.data ?? [],
+        subscriptions: [] as any[],
       };
     },
   });
