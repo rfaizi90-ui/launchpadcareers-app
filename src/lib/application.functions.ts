@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { getUserFromToken } from "./auth.server";
 import { callAIJson } from "./ai.server";
+import { isPremium } from "./premium.server";
 import { RESPOND_PROMPT } from "./prompts";
 
 const Input = z.object({
@@ -25,8 +26,7 @@ export const generateResponse = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { userId, supabase } = await getUserFromToken(data.accessToken);
 
-    const { data: profile } = await supabase.from("profiles").select("subscription_tier").eq("id", userId).single();
-    if (profile?.subscription_tier !== "premium") {
+    if (!(await isPremium(supabase, userId))) {
       throw new Error("Premium feature — upgrade to draft application responses.");
     }
 
