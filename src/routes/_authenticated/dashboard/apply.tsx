@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { MessageSquareQuote, Copy, RefreshCw, Sparkles, Briefcase } from "lucide-react";
+import { Copy, RefreshCw, Sparkles, Briefcase } from "lucide-react";
 import { usePremium } from "@/hooks/use-premium";
 import { Link } from "@tanstack/react-router";
 
@@ -83,7 +83,6 @@ function Apply() {
   return (
     <div className="p-4 md:p-8 max-w-4xl mx-auto">
       <div className="flex items-center gap-3 mb-6">
-        <MessageSquareQuote className="size-7 text-primary" />
         <h1 className="text-3xl font-semibold tracking-tight">Response generator</h1>
         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md border-2 border-ink bg-butter">Premium</span>
       </div>

@@ -55,7 +55,7 @@ function Signup() {
   };
 
   return (
-    <AuthShell title="Create your account" subtitle="Free forever. No credit card.">
+    <AuthShell title="Create your account">
       <GoogleButton label="Sign up with Google" />
       <OrDivider />
       <form onSubmit={submit} className="space-y-4">
