@@ -67,7 +67,7 @@ function Login() {
   );
 }
 
-export function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
+export function AuthShell({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-cream grid md:grid-cols-2">
       <div className="hidden md:flex flex-col justify-between p-12 bg-[var(--deep-space)] text-cream relative overflow-hidden border-r-2 border-ink">
@@ -83,7 +83,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
       <div className="flex items-center justify-center p-8">
         <div className="w-full max-w-sm">
           <h1 className="font-serif text-3xl font-semibold tracking-tight">{title}</h1>
-          <p className="text-sm text-muted-foreground mt-1 mb-8">{subtitle}</p>
+          {subtitle && <p className="text-sm text-muted-foreground mt-1 mb-8">{subtitle}</p>}
           {children}
         </div>
       </div>
