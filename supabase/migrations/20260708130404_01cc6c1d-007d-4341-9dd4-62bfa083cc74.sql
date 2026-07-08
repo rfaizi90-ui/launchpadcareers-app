@@ -1,0 +1,1 @@
+CREATE POLICY "admins read all subscriptions" ON public.subscriptions FOR SELECT TO authenticated USING (private.has_role(auth.uid(), 'admin'::app_role));
