@@ -1,10 +1,30 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 
+function timingSafeEqualStr(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 export const Route = createFileRoute("/api/public/hooks/digest")({
   server: {
     handlers: {
-      POST: async () => {
+      POST: async ({ request }) => {
+        const expected = process.env.DIGEST_SECRET;
+        if (!expected) {
+          console.error("[digest] DIGEST_SECRET not configured");
+          return Response.json({ ok: false, error: "server_misconfigured" }, { status: 500 });
+        }
+        const authHeader = request.headers.get("authorization") ?? "";
+        const presented = authHeader.startsWith("Bearer ")
+          ? authHeader.slice("Bearer ".length).trim()
+          : "";
+        if (!presented || !timingSafeEqualStr(presented, expected)) {
+          return Response.json({ ok: false, error: "unauthorized" }, { status: 401 });
+        }
+
         const supabase = createClient(
           process.env.SUPABASE_URL!,
           process.env.SUPABASE_SERVICE_ROLE_KEY!,
