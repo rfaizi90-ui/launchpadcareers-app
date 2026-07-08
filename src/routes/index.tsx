@@ -55,7 +55,7 @@ function Hero() {
       <div className="container mx-auto px-6 pt-8 md:pt-10 pb-20 grid md:grid-cols-2 gap-10 items-center relative">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-butter px-3 py-1 text-xs font-semibold uppercase tracking-wider">
-            ✦ Free, unlimited resume tailoring
+            ✦ Free plan · 3-day Premium trial
           </span>
           <h1 className="mt-6 font-serif text-5xl md:text-6xl font-semibold tracking-tight leading-[1.02]">
             <span className="relative inline-block">
@@ -78,7 +78,7 @@ function Hero() {
               <Link to="/pricing">See pricing</Link>
             </Button>
           </div>
-          <p className="mt-4 text-sm text-ink/60">Unlimited resume tailoring on the free plan. No credit card.</p>
+          <p className="mt-4 text-sm text-ink/60">Start free — no credit card. Premium unlocks the full toolkit with a 3-day free trial.</p>
         </div>
 
         <div className="relative grid place-items-center">
@@ -89,8 +89,9 @@ function Hero() {
           >
             <span className="text-xl">🌟</span>
             <div className="leading-tight">
-              <div className="font-serif text-base font-semibold">$0 forever</div>
-              <div className="text-[11px] text-ink/60 uppercase tracking-wider">resume tailoring</div>
+              <div class="font-serif text-base font-semibold"></div>
+              <div className="font-serif text-base font-semibold">$0 to start</div>
+              <div className="text-[11px] text-ink/60 uppercase tracking-wider">free plan</div>
             </div>
           </div>
           <div
