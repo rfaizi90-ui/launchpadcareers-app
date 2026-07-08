@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { authStore } from "@/lib/auth-store";
 import { useServerFn } from "@tanstack/react-start";
@@ -29,27 +30,35 @@ export const Route = createFileRoute("/_authenticated/dashboard/resume")({ compo
 type View = "library" | "base" | "tailor";
 
 function ResumePage() {
+  const qc = useQueryClient();
   const [view, setView] = useState<View>("library");
-  const [resumes, setResumes] = useState<ResumeRow[]>([]);
-  const [loading, setLoading] = useState(true);
   const [editingId, setEditingId] = useState<string | null>(null); // null = base resume
+  const [userId, setUserId] = useState<string | undefined>(authStore.user?.id);
+  useEffect(() => authStore.subscribe((s) => setUserId(s?.user?.id)), []);
 
+  const { data: resumesData, isLoading, isPending } = useQuery({
+    queryKey: ["resumes", userId],
+    enabled: !!userId,
+    staleTime: 60_000,
+    queryFn: async () => {
+      const session = await authStore.ready();
+      const user = session?.user;
+      if (!user) return [] as ResumeRow[];
+      const { data, error } = await supabase
+        .from("resumes")
+        .select("id,user_id,label,content,is_base,resume_type,job_title,company_name,created_at")
+        .eq("user_id", user.id)
+        .order("is_base", { ascending: false })
+        .order("created_at", { ascending: false });
+      if (error) { toast.error(error.message); return [] as ResumeRow[]; }
+      return (data || []) as ResumeRow[];
+    },
+  });
+  const resumes = resumesData ?? [];
+  const loading = isPending || (!userId && isLoading);
   const refresh = async () => {
-    const session = await authStore.ready();
-    const user = session?.user;
-    if (!user) return;
-    const { data, error } = await supabase
-      .from("resumes")
-      .select("id,user_id,label,content,is_base,resume_type,job_title,company_name,created_at")
-      .eq("user_id", user.id)
-      .order("is_base", { ascending: false })
-      .order("created_at", { ascending: false });
-    if (error) toast.error(error.message);
-    else setResumes((data || []) as ResumeRow[]);
-    setLoading(false);
+    await qc.invalidateQueries({ queryKey: ["resumes"] });
   };
-
-  useEffect(() => { void refresh(); }, []);
 
   const baseResume = useMemo(() => resumes.find((r) => r.resume_type === "base" || r.is_base) || null, [resumes]);
 
