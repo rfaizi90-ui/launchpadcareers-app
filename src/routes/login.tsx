@@ -77,7 +77,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
         <img src="/brand/mascot/astro-floating.svg" alt="" className="absolute right-0 top-8 w-[360px] opacity-95 animate-bob" aria-hidden />
         <div className="relative z-10 mt-auto">
           <p className="font-serif text-3xl font-medium leading-snug max-w-sm">"Stopped sending generic resumes. Started getting interviews."</p>
-          <p className="mt-3 text-sm opacity-75">— A Launchpad user</p>
+          <p className="mt-3 text-sm opacity-75">— John C.</p>
         </div>
       </div>
       <div className="flex items-center justify-center p-8">
