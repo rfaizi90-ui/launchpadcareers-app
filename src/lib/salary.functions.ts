@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { getUserFromToken } from "./auth.server";
 import { callAIJson } from "./ai.server";
+import { isPremium } from "./premium.server";
 
 const Input = z.object({
   accessToken: z.string().min(10),
@@ -15,8 +16,7 @@ export const estimateSalary = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => Input.parse(d))
   .handler(async ({ data }) => {
     const { userId, supabase } = await getUserFromToken(data.accessToken);
-    const { data: profile } = await supabase.from("profiles").select("subscription_tier").eq("id", userId).single();
-    if (profile?.subscription_tier !== "premium") {
+    if (!(await isPremium(supabase, userId))) {
       throw new Error("Premium feature — upgrade to estimate salaries.");
     }
 

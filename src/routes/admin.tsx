@@ -42,12 +42,13 @@ function AdminPortal() {
     queryKey: ["admin", "stats"],
     enabled: allowed,
     queryFn: async () => {
-      const [profiles, services, bookings, milestones, resumes] = await Promise.all([
-        supabase.from("profiles").select("id, subscription_tier, onboarded, created_at, digest_enabled, location_preference, remote_preference"),
+      const [profiles, services, bookings, milestones, resumes, subscriptions] = await Promise.all([
+        supabase.from("profiles").select("id, onboarded, created_at, digest_enabled, location_preference, remote_preference"),
         supabase.from("services").select("id, status, price_cents, category, created_at"),
         supabase.from("bookings").select("id, amount_cents, booking_status, created_at"),
         supabase.from("milestones").select("id"),
         supabase.from("resumes").select("id"),
+        supabase.from("subscriptions").select("user_id, status, current_period_end, created_at"),
       ]);
       return {
         profiles: profiles.data ?? [],
@@ -55,6 +56,7 @@ function AdminPortal() {
         bookings: bookings.data ?? [],
         milestones: milestones.data ?? [],
         resumes: resumes.data ?? [],
+        subscriptions: subscriptions.data ?? [],
       };
     },
   });
@@ -62,7 +64,27 @@ function AdminPortal() {
   if (!checked) return <div className="p-12 text-center"><Loader2 className="size-6 animate-spin inline" /></div>;
 
   const totalUsers = stats?.profiles.length ?? 0;
-  const premiumUsers = stats?.profiles.filter((p) => p.subscription_tier && p.subscription_tier !== "free").length ?? 0;
+  // Premium is derived from the subscriptions table (single source of truth),
+  // mirroring the isActive logic in usePremium / has_active_subscription:
+  // keep the most recent row per user and count active/trialing/past_due with
+  // a future (or null) period end, plus canceled with a future period end.
+  const premiumUserIds = new Set<string>();
+  const latestByUser = new Map<string, { status: string | null; current_period_end: string | null; created_at: string | null }>();
+  for (const s of stats?.subscriptions ?? []) {
+    const prev = latestByUser.get(s.user_id);
+    if (!prev || (s.created_at ?? "") > (prev.created_at ?? "")) {
+      latestByUser.set(s.user_id, s);
+    }
+  }
+  const now = new Date();
+  latestByUser.forEach((sub, userId) => {
+    const notExpired = !sub.current_period_end || new Date(sub.current_period_end) > now;
+    const active =
+      ((sub.status === "active" || sub.status === "trialing" || sub.status === "past_due") && notExpired) ||
+      (sub.status === "canceled" && sub.current_period_end && new Date(sub.current_period_end) > now);
+    if (active) premiumUserIds.add(userId);
+  });
+  const premiumUsers = premiumUserIds.size;
   const premiumPct = totalUsers ? Math.round((premiumUsers / totalUsers) * 100) : 0;
   const onboardedUsers = stats?.profiles.filter((p) => p.onboarded).length ?? 0;
   const totalBookings = stats?.bookings.length ?? 0;
