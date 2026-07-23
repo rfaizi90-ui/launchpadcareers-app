@@ -8,8 +8,14 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { GoogleButton, OrDivider } from "@/components/GoogleButton";
 
+function sanitizeNext(next: unknown): string | undefined {
+  if (typeof next !== "string" || !next.startsWith("/") || next.startsWith("//")) return undefined;
+  return next;
+}
+
 export const Route = createFileRoute("/login")({
   component: Login,
+  validateSearch: (s: Record<string, unknown>) => ({ next: sanitizeNext(s.next) }),
   beforeLoad: async () => {
     if (typeof window === "undefined") return;
     const _sess = await authStore.ready(); const data = { session: _sess };
@@ -28,6 +34,7 @@ export const Route = createFileRoute("/login")({
 
 function Login() {
   const navigate = useNavigate();
+  const { next } = Route.useSearch();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -39,6 +46,7 @@ function Login() {
     setLoading(false);
     if (error) return toast.error(error.message);
     toast.success("Welcome back!");
+    if (next) { window.location.href = next; return; }
     // Route admins to the admin portal
     let isAdmin = false;
     if (data.user) {
@@ -55,14 +63,14 @@ function Login() {
 
   return (
     <AuthShell title="Welcome back" subtitle="Sign in to your Launchpad account">
-      <GoogleButton label="Sign in with Google" />
+      <GoogleButton label="Sign in with Google" next={next} />
       <OrDivider />
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-2"><Label htmlFor="email">Email</Label><Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
         <div className="space-y-2"><Label htmlFor="pw">Password</Label><Input id="pw" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} /></div>
         <Button type="submit" className="w-full" disabled={loading}>{loading ? "Signing in…" : "Sign in"}</Button>
       </form>
-      <p className="text-center text-sm text-muted-foreground mt-6">No account? <Link to="/signup" className="text-primary hover:underline">Create one</Link></p>
+      <p className="text-center text-sm text-muted-foreground mt-6">No account? <Link to="/signup" search={next ? { next } : undefined} className="text-primary hover:underline">Create one</Link></p>
     </AuthShell>
   );
 }
