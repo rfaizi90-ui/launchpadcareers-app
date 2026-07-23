@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "sdk_version": "0.24.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://iyghksgshqpqrjtedohl.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "launchpad-careers-mcp",
+      "version": "0.1.0",
+      "title": "Launchpad Careers"
+    },
+    "tools": [
+      {
+        "name": "get_profile",
+        "title": "Get my Launchpad profile",
+        "description": "Return the signed-in user's Launchpad profile (name, headline, location, current role, target roles, and other saved profile fields).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_milestones",
+        "title": "List career milestones",
+        "description": "List the signed-in user's career milestones (situation, action, result, skills) from their Launchpad career bank.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "create_milestone",
+        "title": "Create career milestone",
+        "description": "Add a career milestone (STAR-format: situation, action, result, plus skills) to the signed-in user's Launchpad career bank.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Short milestone title."
+            },
+            "situation": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The situation or context."
+            },
+            "action": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The action you took."
+            },
+            "result": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The measurable result."
+            },
+            "skills_demonstrated": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "default": [],
+              "description": "Skills this milestone demonstrates."
+            }
+          },
+          "required": [
+            "title",
+            "situation",
+            "action",
+            "result"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_resumes",
+        "title": "List my resumes",
+        "description": "List the signed-in user's saved resumes (title, template, updated_at) from Launchpad.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_saved_jobs",
+        "title": "List saved jobs",
+        "description": "List jobs the signed-in user has saved on Launchpad.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25,
+              "description": "Max jobs to return."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
