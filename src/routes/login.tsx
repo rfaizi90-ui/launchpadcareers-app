@@ -16,10 +16,13 @@ function sanitizeNext(next: unknown): string | undefined {
 export const Route = createFileRoute("/login")({
   component: Login,
   validateSearch: (s: Record<string, unknown>) => ({ next: sanitizeNext(s.next) }),
-  beforeLoad: async () => {
+  beforeLoad: async ({ search }) => {
     if (typeof window === "undefined") return;
     const _sess = await authStore.ready(); const data = { session: _sess };
-    if (data.session) throw redirect({ to: "/dashboard/resume" });
+    if (data.session) {
+      if (search.next) { window.location.href = search.next; throw new Error("redirecting"); }
+      throw redirect({ to: "/dashboard/resume" });
+    }
   },
   head: () => ({
     meta: [
