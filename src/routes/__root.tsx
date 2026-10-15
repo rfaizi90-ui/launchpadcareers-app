@@ -41,7 +41,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
   const isChunkError =
     /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk [\d]+ failed/i
-      .test(error?.message || "");
+      .test((error as Error)?.message || "");
 
   // Auto-recover from stale chunk hashes after a redeploy
   useEffect(() => {
