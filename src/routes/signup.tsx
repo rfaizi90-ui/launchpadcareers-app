@@ -12,7 +12,7 @@ import { sendTransactionalEmail } from "@/lib/email/send";
 
 export const Route = createFileRoute("/signup")({
   component: Signup,
-  validateSearch: (s: Record<string, unknown>) => {
+  validateSearch: (s: Record<string, unknown>): { next?: string } => {
     const n = s.next;
     return { next: typeof n === "string" && n.startsWith("/") && !n.startsWith("//") ? n : undefined };
   },
