@@ -468,6 +468,104 @@ export type Database = {
         }
         Relationships: []
       }
+      referral_listings: {
+        Row: {
+          company_name: string
+          company_website: string | null
+          connection_type: string
+          created_at: string
+          currency: string
+          description: string
+          eligible_roles: string[]
+          fee_amount: number
+          id: string
+          is_active: boolean
+          requirements: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          company_name: string
+          company_website?: string | null
+          connection_type?: string
+          created_at?: string
+          currency?: string
+          description: string
+          eligible_roles?: string[]
+          fee_amount?: number
+          id?: string
+          is_active?: boolean
+          requirements?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          company_name?: string
+          company_website?: string | null
+          connection_type?: string
+          created_at?: string
+          currency?: string
+          description?: string
+          eligible_roles?: string[]
+          fee_amount?: number
+          id?: string
+          is_active?: boolean
+          requirements?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      referral_requests: {
+        Row: {
+          additional_context: string | null
+          created_at: string
+          id: string
+          job_posting_url: string | null
+          listing_id: string
+          message: string
+          referrer_id: string
+          requester_id: string
+          status: string
+          target_job_title: string
+          updated_at: string
+        }
+        Insert: {
+          additional_context?: string | null
+          created_at?: string
+          id?: string
+          job_posting_url?: string | null
+          listing_id: string
+          message: string
+          referrer_id: string
+          requester_id: string
+          status?: string
+          target_job_title: string
+          updated_at?: string
+        }
+        Update: {
+          additional_context?: string | null
+          created_at?: string
+          id?: string
+          job_posting_url?: string | null
+          listing_id?: string
+          message?: string
+          referrer_id?: string
+          requester_id?: string
+          status?: string
+          target_job_title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referral_requests_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "referral_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       resumes: {
         Row: {
           company_name: string | null
@@ -752,6 +850,19 @@ export type Database = {
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
+      }
+      get_public_profiles: {
+        Args: { _ids: string[] }
+        Returns: {
+          avatar_url: string
+          bio: string
+          company: string
+          created_at: string
+          current_position: string
+          full_name: string
+          id: string
+          linkedin_url: string
+        }[]
       }
       has_active_subscription: {
         Args: { check_env?: string; user_uuid: string }
