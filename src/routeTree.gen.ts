@@ -9,81 +9,61 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as ResumeBuilderRouteImport } from './routes/resume-builder'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as McpRouteImport } from './routes/mcp'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
-import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
-import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as McpRouteImport } from './routes/mcp'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as ResumeBuilderRouteImport } from './routes/resume-builder'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
-import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard/index'
-import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
-import { Route as AuthenticatedDashboardSettingsRouteImport } from './routes/_authenticated/dashboard/settings'
-import { Route as AuthenticatedDashboardSalaryRouteImport } from './routes/_authenticated/dashboard/salary'
-import { Route as AuthenticatedDashboardResumeRouteImport } from './routes/_authenticated/dashboard/resume'
-import { Route as AuthenticatedDashboardOnboardingRouteImport } from './routes/_authenticated/dashboard/onboarding'
-import { Route as AuthenticatedDashboardMilestonesRouteImport } from './routes/_authenticated/dashboard/milestones'
-import { Route as AuthenticatedDashboardMarketplaceRouteImport } from './routes/_authenticated/dashboard/marketplace'
-import { Route as AuthenticatedDashboardJobsRouteImport } from './routes/_authenticated/dashboard/jobs'
-import { Route as AuthenticatedDashboardApplyRouteImport } from './routes/_authenticated/dashboard/apply'
-import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
+import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard/index'
+import { Route as AuthenticatedDashboardApplyRouteImport } from './routes/_authenticated/dashboard/apply'
+import { Route as AuthenticatedDashboardJobsRouteImport } from './routes/_authenticated/dashboard/jobs'
+import { Route as AuthenticatedDashboardMarketplaceRouteImport } from './routes/_authenticated/dashboard/marketplace'
+import { Route as AuthenticatedDashboardMilestonesRouteImport } from './routes/_authenticated/dashboard/milestones'
+import { Route as AuthenticatedDashboardOnboardingRouteImport } from './routes/_authenticated/dashboard/onboarding'
+import { Route as AuthenticatedDashboardReferralsRouteImport } from './routes/_authenticated/dashboard/referrals'
+import { Route as AuthenticatedDashboardResumeRouteImport } from './routes/_authenticated/dashboard/resume'
+import { Route as AuthenticatedDashboardSalaryRouteImport } from './routes/_authenticated/dashboard/salary'
+import { Route as AuthenticatedDashboardSettingsRouteImport } from './routes/_authenticated/dashboard/settings'
+import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
 import { Route as AuthenticatedDashboardMarketplaceIndexRouteImport } from './routes/_authenticated/dashboard/marketplace.index'
-import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
-import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
-import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
-import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
-import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
-import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
-import { Route as ApiPublicHooksDigestRouteImport } from './routes/api/public/hooks/digest'
-import { Route as AuthenticatedDashboardMarketplaceSessionsRouteImport } from './routes/_authenticated/dashboard/marketplace.sessions'
-import { Route as AuthenticatedDashboardMarketplaceCoachNewRouteImport } from './routes/_authenticated/dashboard/marketplace.coach-new'
-import { Route as AuthenticatedDashboardMarketplaceCoachRouteImport } from './routes/_authenticated/dashboard/marketplace.coach'
-import { Route as AuthenticatedDashboardMarketplaceBecomeCoachRouteImport } from './routes/_authenticated/dashboard/marketplace.become-coach'
 import { Route as AuthenticatedDashboardMarketplaceServiceIdRouteImport } from './routes/_authenticated/dashboard/marketplace.$serviceId'
+import { Route as AuthenticatedDashboardMarketplaceBecomeCoachRouteImport } from './routes/_authenticated/dashboard/marketplace.become-coach'
+import { Route as AuthenticatedDashboardMarketplaceCoachRouteImport } from './routes/_authenticated/dashboard/marketplace.coach'
+import { Route as AuthenticatedDashboardMarketplaceCoachNewRouteImport } from './routes/_authenticated/dashboard/marketplace.coach-new'
+import { Route as AuthenticatedDashboardMarketplaceSessionsRouteImport } from './routes/_authenticated/dashboard/marketplace.sessions'
+import { Route as AuthenticatedDashboardReferralsIndexRouteImport } from './routes/_authenticated/dashboard/referrals.index'
+import { Route as AuthenticatedDashboardReferralsListingIdRouteImport } from './routes/_authenticated/dashboard/referrals.$listingId'
+import { Route as AuthenticatedDashboardReferralsManageRouteImport } from './routes/_authenticated/dashboard/referrals.manage'
+import { Route as AuthenticatedDashboardReferralsNewRouteImport } from './routes/_authenticated/dashboard/referrals.new'
+import { Route as ApiPublicHooksDigestRouteImport } from './routes/api/public/hooks/digest'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
+import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
+import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
+import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
 import { Route as AuthenticatedDashboardMarketplaceCoachEditServiceIdRouteImport } from './routes/_authenticated/dashboard/marketplace.coach-edit.$serviceId'
+import { Route as AuthenticatedDashboardReferralsEditListingIdRouteImport } from './routes/_authenticated/dashboard/referrals.edit.$listingId'
 
-const UnsubscribeRoute = UnsubscribeRouteImport.update({
-  id: '/unsubscribe',
-  path: '/unsubscribe',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResumeBuilderRoute = ResumeBuilderRouteImport.update({
-  id: '/resume-builder',
-  path: '/resume-builder',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -91,13 +71,61 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRoute = AuthenticatedRouteImport.update({
-  id: '/_authenticated',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResumeBuilderRoute = ResumeBuilderRouteImport.update({
+  id: '/resume-builder',
+  path: '/resume-builder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char91DotmcpChar93ListToolsRoute =
+  Char91DotmcpChar93ListToolsRouteImport.update({
+    id: '/.mcp/list-tools',
+    path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
@@ -105,26 +133,15 @@ const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
   path: '/email/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthCallbackRoute = AuthCallbackRouteImport.update({
-  id: '/auth/callback',
-  path: '/auth/callback',
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
-const Char91DotwellKnownChar93OauthProtectedResourceRoute =
-  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
-    id: '/.well-known/oauth-protected-resource',
-    path: '/.well-known/oauth-protected-resource',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const Char91DotmcpChar93ListToolsRoute =
-  Char91DotmcpChar93ListToolsRouteImport.update({
-    id: '/.mcp/list-tools',
-    path: '/.mcp/list-tools',
+const Char91DotmcpChar93InvokeToolToolRoute =
+  Char91DotmcpChar93InvokeToolToolRouteImport.update({
+    id: '/.mcp/invoke-tool/$tool',
+    path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
   } as any)
 const AuthenticatedDashboardIndexRoute =
@@ -133,45 +150,10 @@ const AuthenticatedDashboardIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
-const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
-  id: '/lovable/email/suppression',
-  path: '/lovable/email/suppression',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedDashboardSettingsRoute =
-  AuthenticatedDashboardSettingsRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardSalaryRoute =
-  AuthenticatedDashboardSalaryRouteImport.update({
-    id: '/salary',
-    path: '/salary',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardResumeRoute =
-  AuthenticatedDashboardResumeRouteImport.update({
-    id: '/resume',
-    path: '/resume',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardOnboardingRoute =
-  AuthenticatedDashboardOnboardingRouteImport.update({
-    id: '/onboarding',
-    path: '/onboarding',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardMilestonesRoute =
-  AuthenticatedDashboardMilestonesRouteImport.update({
-    id: '/milestones',
-    path: '/milestones',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardMarketplaceRoute =
-  AuthenticatedDashboardMarketplaceRouteImport.update({
-    id: '/marketplace',
-    path: '/marketplace',
+const AuthenticatedDashboardApplyRoute =
+  AuthenticatedDashboardApplyRouteImport.update({
+    id: '/apply',
+    path: '/apply',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardJobsRoute =
@@ -180,21 +162,51 @@ const AuthenticatedDashboardJobsRoute =
     path: '/jobs',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
-const AuthenticatedDashboardApplyRoute =
-  AuthenticatedDashboardApplyRouteImport.update({
-    id: '/apply',
-    path: '/apply',
+const AuthenticatedDashboardMarketplaceRoute =
+  AuthenticatedDashboardMarketplaceRouteImport.update({
+    id: '/marketplace',
+    path: '/marketplace',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
-const Char91DotmcpChar93InvokeToolToolRoute =
-  Char91DotmcpChar93InvokeToolToolRouteImport.update({
-    id: '/.mcp/invoke-tool/$tool',
-    path: '/.mcp/invoke-tool/$tool',
-    getParentRoute: () => rootRouteImport,
+const AuthenticatedDashboardMilestonesRoute =
+  AuthenticatedDashboardMilestonesRouteImport.update({
+    id: '/milestones',
+    path: '/milestones',
+    getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
-const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
-  id: '/.lovable/oauth/consent',
-  path: '/.lovable/oauth/consent',
+const AuthenticatedDashboardOnboardingRoute =
+  AuthenticatedDashboardOnboardingRouteImport.update({
+    id: '/onboarding',
+    path: '/onboarding',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardReferralsRoute =
+  AuthenticatedDashboardReferralsRouteImport.update({
+    id: '/referrals',
+    path: '/referrals',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardResumeRoute =
+  AuthenticatedDashboardResumeRouteImport.update({
+    id: '/resume',
+    path: '/resume',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardSalaryRoute =
+  AuthenticatedDashboardSalaryRouteImport.update({
+    id: '/salary',
+    path: '/salary',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardSettingsRoute =
+  AuthenticatedDashboardSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
+  id: '/lovable/email/suppression',
+  path: '/lovable/email/suppression',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedDashboardMarketplaceIndexRoute =
@@ -203,61 +215,10 @@ const AuthenticatedDashboardMarketplaceIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
   } as any)
-const LovableEmailTransactionalSendRoute =
-  LovableEmailTransactionalSendRouteImport.update({
-    id: '/lovable/email/transactional/send',
-    path: '/lovable/email/transactional/send',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const LovableEmailTransactionalPreviewRoute =
-  LovableEmailTransactionalPreviewRouteImport.update({
-    id: '/lovable/email/transactional/preview',
-    path: '/lovable/email/transactional/preview',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const LovableEmailQueueProcessRoute =
-  LovableEmailQueueProcessRouteImport.update({
-    id: '/lovable/email/queue/process',
-    path: '/lovable/email/queue/process',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
-  id: '/lovable/email/auth/webhook',
-  path: '/lovable/email/auth/webhook',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
-  id: '/lovable/email/auth/preview',
-  path: '/lovable/email/auth/preview',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPublicPaymentsWebhookRoute =
-  ApiPublicPaymentsWebhookRouteImport.update({
-    id: '/api/public/payments/webhook',
-    path: '/api/public/payments/webhook',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicHooksDigestRoute = ApiPublicHooksDigestRouteImport.update({
-  id: '/api/public/hooks/digest',
-  path: '/api/public/hooks/digest',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedDashboardMarketplaceSessionsRoute =
-  AuthenticatedDashboardMarketplaceSessionsRouteImport.update({
-    id: '/sessions',
-    path: '/sessions',
-    getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
-  } as any)
-const AuthenticatedDashboardMarketplaceCoachNewRoute =
-  AuthenticatedDashboardMarketplaceCoachNewRouteImport.update({
-    id: '/coach-new',
-    path: '/coach-new',
-    getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
-  } as any)
-const AuthenticatedDashboardMarketplaceCoachRoute =
-  AuthenticatedDashboardMarketplaceCoachRouteImport.update({
-    id: '/coach',
-    path: '/coach',
+const AuthenticatedDashboardMarketplaceServiceIdRoute =
+  AuthenticatedDashboardMarketplaceServiceIdRouteImport.update({
+    id: '/$serviceId',
+    path: '/$serviceId',
     getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
   } as any)
 const AuthenticatedDashboardMarketplaceBecomeCoachRoute =
@@ -266,17 +227,98 @@ const AuthenticatedDashboardMarketplaceBecomeCoachRoute =
     path: '/become-coach',
     getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
   } as any)
-const AuthenticatedDashboardMarketplaceServiceIdRoute =
-  AuthenticatedDashboardMarketplaceServiceIdRouteImport.update({
-    id: '/$serviceId',
-    path: '/$serviceId',
+const AuthenticatedDashboardMarketplaceCoachRoute =
+  AuthenticatedDashboardMarketplaceCoachRouteImport.update({
+    id: '/coach',
+    path: '/coach',
     getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
+  } as any)
+const AuthenticatedDashboardMarketplaceCoachNewRoute =
+  AuthenticatedDashboardMarketplaceCoachNewRouteImport.update({
+    id: '/coach-new',
+    path: '/coach-new',
+    getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
+  } as any)
+const AuthenticatedDashboardMarketplaceSessionsRoute =
+  AuthenticatedDashboardMarketplaceSessionsRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
+  } as any)
+const AuthenticatedDashboardReferralsIndexRoute =
+  AuthenticatedDashboardReferralsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedDashboardReferralsRoute,
+  } as any)
+const AuthenticatedDashboardReferralsListingIdRoute =
+  AuthenticatedDashboardReferralsListingIdRouteImport.update({
+    id: '/$listingId',
+    path: '/$listingId',
+    getParentRoute: () => AuthenticatedDashboardReferralsRoute,
+  } as any)
+const AuthenticatedDashboardReferralsManageRoute =
+  AuthenticatedDashboardReferralsManageRouteImport.update({
+    id: '/manage',
+    path: '/manage',
+    getParentRoute: () => AuthenticatedDashboardReferralsRoute,
+  } as any)
+const AuthenticatedDashboardReferralsNewRoute =
+  AuthenticatedDashboardReferralsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedDashboardReferralsRoute,
+  } as any)
+const ApiPublicHooksDigestRoute = ApiPublicHooksDigestRouteImport.update({
+  id: '/api/public/hooks/digest',
+  path: '/api/public/hooks/digest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
+  id: '/lovable/email/auth/preview',
+  path: '/lovable/email/auth/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
+  id: '/lovable/email/auth/webhook',
+  path: '/lovable/email/auth/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LovableEmailQueueProcessRoute =
+  LovableEmailQueueProcessRouteImport.update({
+    id: '/lovable/email/queue/process',
+    path: '/lovable/email/queue/process',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LovableEmailTransactionalSendRoute =
+  LovableEmailTransactionalSendRouteImport.update({
+    id: '/lovable/email/transactional/send',
+    path: '/lovable/email/transactional/send',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute =
   AuthenticatedDashboardMarketplaceCoachEditServiceIdRouteImport.update({
     id: '/coach-edit/$serviceId',
     path: '/coach-edit/$serviceId',
     getParentRoute: () => AuthenticatedDashboardMarketplaceRoute,
+  } as any)
+const AuthenticatedDashboardReferralsEditListingIdRoute =
+  AuthenticatedDashboardReferralsEditListingIdRouteImport.update({
+    id: '/edit/$listingId',
+    path: '/edit/$listingId',
+    getParentRoute: () => AuthenticatedDashboardReferralsRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -301,6 +343,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/marketplace': typeof AuthenticatedDashboardMarketplaceRouteWithChildren
   '/dashboard/milestones': typeof AuthenticatedDashboardMilestonesRoute
   '/dashboard/onboarding': typeof AuthenticatedDashboardOnboardingRoute
+  '/dashboard/referrals': typeof AuthenticatedDashboardReferralsRouteWithChildren
   '/dashboard/resume': typeof AuthenticatedDashboardResumeRoute
   '/dashboard/salary': typeof AuthenticatedDashboardSalaryRoute
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
@@ -311,6 +354,9 @@ export interface FileRoutesByFullPath {
   '/dashboard/marketplace/coach': typeof AuthenticatedDashboardMarketplaceCoachRoute
   '/dashboard/marketplace/coach-new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
   '/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
+  '/dashboard/referrals/$listingId': typeof AuthenticatedDashboardReferralsListingIdRoute
+  '/dashboard/referrals/manage': typeof AuthenticatedDashboardReferralsManageRoute
+  '/dashboard/referrals/new': typeof AuthenticatedDashboardReferralsNewRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -319,7 +365,9 @@ export interface FileRoutesByFullPath {
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
   '/dashboard/marketplace/': typeof AuthenticatedDashboardMarketplaceIndexRoute
+  '/dashboard/referrals/': typeof AuthenticatedDashboardReferralsIndexRoute
   '/dashboard/marketplace/coach-edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
+  '/dashboard/referrals/edit/$listingId': typeof AuthenticatedDashboardReferralsEditListingIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -351,6 +399,9 @@ export interface FileRoutesByTo {
   '/dashboard/marketplace/coach': typeof AuthenticatedDashboardMarketplaceCoachRoute
   '/dashboard/marketplace/coach-new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
   '/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
+  '/dashboard/referrals/$listingId': typeof AuthenticatedDashboardReferralsListingIdRoute
+  '/dashboard/referrals/manage': typeof AuthenticatedDashboardReferralsManageRoute
+  '/dashboard/referrals/new': typeof AuthenticatedDashboardReferralsNewRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -359,7 +410,9 @@ export interface FileRoutesByTo {
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
   '/dashboard/marketplace': typeof AuthenticatedDashboardMarketplaceIndexRoute
+  '/dashboard/referrals': typeof AuthenticatedDashboardReferralsIndexRoute
   '/dashboard/marketplace/coach-edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
+  '/dashboard/referrals/edit/$listingId': typeof AuthenticatedDashboardReferralsEditListingIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -385,6 +438,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/marketplace': typeof AuthenticatedDashboardMarketplaceRouteWithChildren
   '/_authenticated/dashboard/milestones': typeof AuthenticatedDashboardMilestonesRoute
   '/_authenticated/dashboard/onboarding': typeof AuthenticatedDashboardOnboardingRoute
+  '/_authenticated/dashboard/referrals': typeof AuthenticatedDashboardReferralsRouteWithChildren
   '/_authenticated/dashboard/resume': typeof AuthenticatedDashboardResumeRoute
   '/_authenticated/dashboard/salary': typeof AuthenticatedDashboardSalaryRoute
   '/_authenticated/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
@@ -395,6 +449,9 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/marketplace/coach': typeof AuthenticatedDashboardMarketplaceCoachRoute
   '/_authenticated/dashboard/marketplace/coach-new': typeof AuthenticatedDashboardMarketplaceCoachNewRoute
   '/_authenticated/dashboard/marketplace/sessions': typeof AuthenticatedDashboardMarketplaceSessionsRoute
+  '/_authenticated/dashboard/referrals/$listingId': typeof AuthenticatedDashboardReferralsListingIdRoute
+  '/_authenticated/dashboard/referrals/manage': typeof AuthenticatedDashboardReferralsManageRoute
+  '/_authenticated/dashboard/referrals/new': typeof AuthenticatedDashboardReferralsNewRoute
   '/api/public/hooks/digest': typeof ApiPublicHooksDigestRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -403,7 +460,9 @@ export interface FileRoutesById {
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
   '/_authenticated/dashboard/marketplace/': typeof AuthenticatedDashboardMarketplaceIndexRoute
+  '/_authenticated/dashboard/referrals/': typeof AuthenticatedDashboardReferralsIndexRoute
   '/_authenticated/dashboard/marketplace/coach-edit/$serviceId': typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRoute
+  '/_authenticated/dashboard/referrals/edit/$listingId': typeof AuthenticatedDashboardReferralsEditListingIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -429,6 +488,7 @@ export interface FileRouteTypes {
     | '/dashboard/marketplace'
     | '/dashboard/milestones'
     | '/dashboard/onboarding'
+    | '/dashboard/referrals'
     | '/dashboard/resume'
     | '/dashboard/salary'
     | '/dashboard/settings'
@@ -439,6 +499,9 @@ export interface FileRouteTypes {
     | '/dashboard/marketplace/coach'
     | '/dashboard/marketplace/coach-new'
     | '/dashboard/marketplace/sessions'
+    | '/dashboard/referrals/$listingId'
+    | '/dashboard/referrals/manage'
+    | '/dashboard/referrals/new'
     | '/api/public/hooks/digest'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -447,7 +510,9 @@ export interface FileRouteTypes {
     | '/lovable/email/transactional/preview'
     | '/lovable/email/transactional/send'
     | '/dashboard/marketplace/'
+    | '/dashboard/referrals/'
     | '/dashboard/marketplace/coach-edit/$serviceId'
+    | '/dashboard/referrals/edit/$listingId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -479,6 +544,9 @@ export interface FileRouteTypes {
     | '/dashboard/marketplace/coach'
     | '/dashboard/marketplace/coach-new'
     | '/dashboard/marketplace/sessions'
+    | '/dashboard/referrals/$listingId'
+    | '/dashboard/referrals/manage'
+    | '/dashboard/referrals/new'
     | '/api/public/hooks/digest'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -487,7 +555,9 @@ export interface FileRouteTypes {
     | '/lovable/email/transactional/preview'
     | '/lovable/email/transactional/send'
     | '/dashboard/marketplace'
+    | '/dashboard/referrals'
     | '/dashboard/marketplace/coach-edit/$serviceId'
+    | '/dashboard/referrals/edit/$listingId'
   id:
     | '__root__'
     | '/'
@@ -512,6 +582,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/marketplace'
     | '/_authenticated/dashboard/milestones'
     | '/_authenticated/dashboard/onboarding'
+    | '/_authenticated/dashboard/referrals'
     | '/_authenticated/dashboard/resume'
     | '/_authenticated/dashboard/salary'
     | '/_authenticated/dashboard/settings'
@@ -522,6 +593,9 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/marketplace/coach'
     | '/_authenticated/dashboard/marketplace/coach-new'
     | '/_authenticated/dashboard/marketplace/sessions'
+    | '/_authenticated/dashboard/referrals/$listingId'
+    | '/_authenticated/dashboard/referrals/manage'
+    | '/_authenticated/dashboard/referrals/new'
     | '/api/public/hooks/digest'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -530,7 +604,9 @@ export interface FileRouteTypes {
     | '/lovable/email/transactional/preview'
     | '/lovable/email/transactional/send'
     | '/_authenticated/dashboard/marketplace/'
+    | '/_authenticated/dashboard/referrals/'
     | '/_authenticated/dashboard/marketplace/coach-edit/$serviceId'
+    | '/_authenticated/dashboard/referrals/edit/$listingId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -562,60 +638,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/unsubscribe': {
-      id: '/unsubscribe'
-      path: '/unsubscribe'
-      fullPath: '/unsubscribe'
-      preLoaderRoute: typeof UnsubscribeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/resume-builder': {
-      id: '/resume-builder'
-      path: '/resume-builder'
-      fullPath: '/resume-builder'
-      preLoaderRoute: typeof ResumeBuilderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -625,39 +652,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/email/unsubscribe': {
-      id: '/email/unsubscribe'
-      path: '/email/unsubscribe'
-      fullPath: '/email/unsubscribe'
-      preLoaderRoute: typeof EmailUnsubscribeRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/callback': {
-      id: '/auth/callback'
-      path: '/auth/callback'
-      fullPath: '/auth/callback'
-      preLoaderRoute: typeof AuthCallbackRouteImport
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
-      parentRoute: typeof AuthenticatedRoute
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/.well-known/oauth-protected-resource': {
-      id: '/.well-known/oauth-protected-resource'
-      path: '/.well-known/oauth-protected-resource'
-      fullPath: '/.well-known/oauth-protected-resource'
-      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+    '/resume-builder': {
+      id: '/resume-builder'
+      path: '/resume-builder'
+      fullPath: '/resume-builder'
+      preLoaderRoute: typeof ResumeBuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/list-tools': {
@@ -667,81 +715,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/dashboard/': {
-      id: '/_authenticated/dashboard/'
-      path: '/'
-      fullPath: '/dashboard/'
-      preLoaderRoute: typeof AuthenticatedDashboardIndexRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/lovable/email/suppression': {
-      id: '/lovable/email/suppression'
-      path: '/lovable/email/suppression'
-      fullPath: '/lovable/email/suppression'
-      preLoaderRoute: typeof LovableEmailSuppressionRouteImport
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/dashboard/settings': {
-      id: '/_authenticated/dashboard/settings'
-      path: '/settings'
-      fullPath: '/dashboard/settings'
-      preLoaderRoute: typeof AuthenticatedDashboardSettingsRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/dashboard/salary': {
-      id: '/_authenticated/dashboard/salary'
-      path: '/salary'
-      fullPath: '/dashboard/salary'
-      preLoaderRoute: typeof AuthenticatedDashboardSalaryRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/dashboard/resume': {
-      id: '/_authenticated/dashboard/resume'
-      path: '/resume'
-      fullPath: '/dashboard/resume'
-      preLoaderRoute: typeof AuthenticatedDashboardResumeRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/onboarding': {
-      id: '/_authenticated/dashboard/onboarding'
-      path: '/onboarding'
-      fullPath: '/dashboard/onboarding'
-      preLoaderRoute: typeof AuthenticatedDashboardOnboardingRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/milestones': {
-      id: '/_authenticated/dashboard/milestones'
-      path: '/milestones'
-      fullPath: '/dashboard/milestones'
-      preLoaderRoute: typeof AuthenticatedDashboardMilestonesRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/marketplace': {
-      id: '/_authenticated/dashboard/marketplace'
-      path: '/marketplace'
-      fullPath: '/dashboard/marketplace'
-      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/jobs': {
-      id: '/_authenticated/dashboard/jobs'
-      path: '/jobs'
-      fullPath: '/dashboard/jobs'
-      preLoaderRoute: typeof AuthenticatedDashboardJobsRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/apply': {
-      id: '/_authenticated/dashboard/apply'
-      path: '/apply'
-      fullPath: '/dashboard/apply'
-      preLoaderRoute: typeof AuthenticatedDashboardApplyRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/.mcp/invoke-tool/$tool': {
-      id: '/.mcp/invoke-tool/$tool'
-      path: '/.mcp/invoke-tool/$tool'
-      fullPath: '/.mcp/invoke-tool/$tool'
-      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
+    '/email/unsubscribe': {
+      id: '/email/unsubscribe'
+      path: '/email/unsubscribe'
+      fullPath: '/email/unsubscribe'
+      preLoaderRoute: typeof EmailUnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.lovable/oauth/consent': {
@@ -751,88 +750,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.mcp/invoke-tool/$tool': {
+      id: '/.mcp/invoke-tool/$tool'
+      path: '/.mcp/invoke-tool/$tool'
+      fullPath: '/.mcp/invoke-tool/$tool'
+      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard/': {
+      id: '/_authenticated/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof AuthenticatedDashboardIndexRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/apply': {
+      id: '/_authenticated/dashboard/apply'
+      path: '/apply'
+      fullPath: '/dashboard/apply'
+      preLoaderRoute: typeof AuthenticatedDashboardApplyRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/jobs': {
+      id: '/_authenticated/dashboard/jobs'
+      path: '/jobs'
+      fullPath: '/dashboard/jobs'
+      preLoaderRoute: typeof AuthenticatedDashboardJobsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/marketplace': {
+      id: '/_authenticated/dashboard/marketplace'
+      path: '/marketplace'
+      fullPath: '/dashboard/marketplace'
+      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/milestones': {
+      id: '/_authenticated/dashboard/milestones'
+      path: '/milestones'
+      fullPath: '/dashboard/milestones'
+      preLoaderRoute: typeof AuthenticatedDashboardMilestonesRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/onboarding': {
+      id: '/_authenticated/dashboard/onboarding'
+      path: '/onboarding'
+      fullPath: '/dashboard/onboarding'
+      preLoaderRoute: typeof AuthenticatedDashboardOnboardingRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/referrals': {
+      id: '/_authenticated/dashboard/referrals'
+      path: '/referrals'
+      fullPath: '/dashboard/referrals'
+      preLoaderRoute: typeof AuthenticatedDashboardReferralsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/resume': {
+      id: '/_authenticated/dashboard/resume'
+      path: '/resume'
+      fullPath: '/dashboard/resume'
+      preLoaderRoute: typeof AuthenticatedDashboardResumeRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/salary': {
+      id: '/_authenticated/dashboard/salary'
+      path: '/salary'
+      fullPath: '/dashboard/salary'
+      preLoaderRoute: typeof AuthenticatedDashboardSalaryRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/settings': {
+      id: '/_authenticated/dashboard/settings'
+      path: '/settings'
+      fullPath: '/dashboard/settings'
+      preLoaderRoute: typeof AuthenticatedDashboardSettingsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/lovable/email/suppression': {
+      id: '/lovable/email/suppression'
+      path: '/lovable/email/suppression'
+      fullPath: '/lovable/email/suppression'
+      preLoaderRoute: typeof LovableEmailSuppressionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/dashboard/marketplace/': {
       id: '/_authenticated/dashboard/marketplace/'
       path: '/'
       fullPath: '/dashboard/marketplace/'
       preLoaderRoute: typeof AuthenticatedDashboardMarketplaceIndexRouteImport
-      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
-    }
-    '/lovable/email/transactional/send': {
-      id: '/lovable/email/transactional/send'
-      path: '/lovable/email/transactional/send'
-      fullPath: '/lovable/email/transactional/send'
-      preLoaderRoute: typeof LovableEmailTransactionalSendRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lovable/email/transactional/preview': {
-      id: '/lovable/email/transactional/preview'
-      path: '/lovable/email/transactional/preview'
-      fullPath: '/lovable/email/transactional/preview'
-      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lovable/email/queue/process': {
-      id: '/lovable/email/queue/process'
-      path: '/lovable/email/queue/process'
-      fullPath: '/lovable/email/queue/process'
-      preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lovable/email/auth/webhook': {
-      id: '/lovable/email/auth/webhook'
-      path: '/lovable/email/auth/webhook'
-      fullPath: '/lovable/email/auth/webhook'
-      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lovable/email/auth/preview': {
-      id: '/lovable/email/auth/preview'
-      path: '/lovable/email/auth/preview'
-      fullPath: '/lovable/email/auth/preview'
-      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/payments/webhook': {
-      id: '/api/public/payments/webhook'
-      path: '/api/public/payments/webhook'
-      fullPath: '/api/public/payments/webhook'
-      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/hooks/digest': {
-      id: '/api/public/hooks/digest'
-      path: '/api/public/hooks/digest'
-      fullPath: '/api/public/hooks/digest'
-      preLoaderRoute: typeof ApiPublicHooksDigestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/dashboard/marketplace/sessions': {
-      id: '/_authenticated/dashboard/marketplace/sessions'
-      path: '/sessions'
-      fullPath: '/dashboard/marketplace/sessions'
-      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceSessionsRouteImport
-      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
-    }
-    '/_authenticated/dashboard/marketplace/coach-new': {
-      id: '/_authenticated/dashboard/marketplace/coach-new'
-      path: '/coach-new'
-      fullPath: '/dashboard/marketplace/coach-new'
-      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceCoachNewRouteImport
-      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
-    }
-    '/_authenticated/dashboard/marketplace/coach': {
-      id: '/_authenticated/dashboard/marketplace/coach'
-      path: '/coach'
-      fullPath: '/dashboard/marketplace/coach'
-      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceCoachRouteImport
-      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
-    }
-    '/_authenticated/dashboard/marketplace/become-coach': {
-      id: '/_authenticated/dashboard/marketplace/become-coach'
-      path: '/become-coach'
-      fullPath: '/dashboard/marketplace/become-coach'
-      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceBecomeCoachRouteImport
       parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
     }
     '/_authenticated/dashboard/marketplace/$serviceId': {
@@ -842,12 +848,124 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardMarketplaceServiceIdRouteImport
       parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
     }
+    '/_authenticated/dashboard/marketplace/become-coach': {
+      id: '/_authenticated/dashboard/marketplace/become-coach'
+      path: '/become-coach'
+      fullPath: '/dashboard/marketplace/become-coach'
+      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceBecomeCoachRouteImport
+      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
+    }
+    '/_authenticated/dashboard/marketplace/coach': {
+      id: '/_authenticated/dashboard/marketplace/coach'
+      path: '/coach'
+      fullPath: '/dashboard/marketplace/coach'
+      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceCoachRouteImport
+      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
+    }
+    '/_authenticated/dashboard/marketplace/coach-new': {
+      id: '/_authenticated/dashboard/marketplace/coach-new'
+      path: '/coach-new'
+      fullPath: '/dashboard/marketplace/coach-new'
+      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceCoachNewRouteImport
+      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
+    }
+    '/_authenticated/dashboard/marketplace/sessions': {
+      id: '/_authenticated/dashboard/marketplace/sessions'
+      path: '/sessions'
+      fullPath: '/dashboard/marketplace/sessions'
+      preLoaderRoute: typeof AuthenticatedDashboardMarketplaceSessionsRouteImport
+      parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
+    }
+    '/_authenticated/dashboard/referrals/': {
+      id: '/_authenticated/dashboard/referrals/'
+      path: '/'
+      fullPath: '/dashboard/referrals/'
+      preLoaderRoute: typeof AuthenticatedDashboardReferralsIndexRouteImport
+      parentRoute: typeof AuthenticatedDashboardReferralsRoute
+    }
+    '/_authenticated/dashboard/referrals/$listingId': {
+      id: '/_authenticated/dashboard/referrals/$listingId'
+      path: '/$listingId'
+      fullPath: '/dashboard/referrals/$listingId'
+      preLoaderRoute: typeof AuthenticatedDashboardReferralsListingIdRouteImport
+      parentRoute: typeof AuthenticatedDashboardReferralsRoute
+    }
+    '/_authenticated/dashboard/referrals/manage': {
+      id: '/_authenticated/dashboard/referrals/manage'
+      path: '/manage'
+      fullPath: '/dashboard/referrals/manage'
+      preLoaderRoute: typeof AuthenticatedDashboardReferralsManageRouteImport
+      parentRoute: typeof AuthenticatedDashboardReferralsRoute
+    }
+    '/_authenticated/dashboard/referrals/new': {
+      id: '/_authenticated/dashboard/referrals/new'
+      path: '/new'
+      fullPath: '/dashboard/referrals/new'
+      preLoaderRoute: typeof AuthenticatedDashboardReferralsNewRouteImport
+      parentRoute: typeof AuthenticatedDashboardReferralsRoute
+    }
+    '/api/public/hooks/digest': {
+      id: '/api/public/hooks/digest'
+      path: '/api/public/hooks/digest'
+      fullPath: '/api/public/hooks/digest'
+      preLoaderRoute: typeof ApiPublicHooksDigestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/preview': {
+      id: '/lovable/email/auth/preview'
+      path: '/lovable/email/auth/preview'
+      fullPath: '/lovable/email/auth/preview'
+      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/webhook': {
+      id: '/lovable/email/auth/webhook'
+      path: '/lovable/email/auth/webhook'
+      fullPath: '/lovable/email/auth/webhook'
+      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/queue/process': {
+      id: '/lovable/email/queue/process'
+      path: '/lovable/email/queue/process'
+      fullPath: '/lovable/email/queue/process'
+      preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/transactional/send': {
+      id: '/lovable/email/transactional/send'
+      path: '/lovable/email/transactional/send'
+      fullPath: '/lovable/email/transactional/send'
+      preLoaderRoute: typeof LovableEmailTransactionalSendRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/dashboard/marketplace/coach-edit/$serviceId': {
       id: '/_authenticated/dashboard/marketplace/coach-edit/$serviceId'
       path: '/coach-edit/$serviceId'
       fullPath: '/dashboard/marketplace/coach-edit/$serviceId'
       preLoaderRoute: typeof AuthenticatedDashboardMarketplaceCoachEditServiceIdRouteImport
       parentRoute: typeof AuthenticatedDashboardMarketplaceRoute
+    }
+    '/_authenticated/dashboard/referrals/edit/$listingId': {
+      id: '/_authenticated/dashboard/referrals/edit/$listingId'
+      path: '/edit/$listingId'
+      fullPath: '/dashboard/referrals/edit/$listingId'
+      preLoaderRoute: typeof AuthenticatedDashboardReferralsEditListingIdRouteImport
+      parentRoute: typeof AuthenticatedDashboardReferralsRoute
     }
   }
 }
@@ -885,12 +1003,40 @@ const AuthenticatedDashboardMarketplaceRouteWithChildren =
     AuthenticatedDashboardMarketplaceRouteChildren,
   )
 
+interface AuthenticatedDashboardReferralsRouteChildren {
+  AuthenticatedDashboardReferralsListingIdRoute: typeof AuthenticatedDashboardReferralsListingIdRoute
+  AuthenticatedDashboardReferralsManageRoute: typeof AuthenticatedDashboardReferralsManageRoute
+  AuthenticatedDashboardReferralsNewRoute: typeof AuthenticatedDashboardReferralsNewRoute
+  AuthenticatedDashboardReferralsIndexRoute: typeof AuthenticatedDashboardReferralsIndexRoute
+  AuthenticatedDashboardReferralsEditListingIdRoute: typeof AuthenticatedDashboardReferralsEditListingIdRoute
+}
+
+const AuthenticatedDashboardReferralsRouteChildren: AuthenticatedDashboardReferralsRouteChildren =
+  {
+    AuthenticatedDashboardReferralsListingIdRoute:
+      AuthenticatedDashboardReferralsListingIdRoute,
+    AuthenticatedDashboardReferralsManageRoute:
+      AuthenticatedDashboardReferralsManageRoute,
+    AuthenticatedDashboardReferralsNewRoute:
+      AuthenticatedDashboardReferralsNewRoute,
+    AuthenticatedDashboardReferralsIndexRoute:
+      AuthenticatedDashboardReferralsIndexRoute,
+    AuthenticatedDashboardReferralsEditListingIdRoute:
+      AuthenticatedDashboardReferralsEditListingIdRoute,
+  }
+
+const AuthenticatedDashboardReferralsRouteWithChildren =
+  AuthenticatedDashboardReferralsRoute._addFileChildren(
+    AuthenticatedDashboardReferralsRouteChildren,
+  )
+
 interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardApplyRoute: typeof AuthenticatedDashboardApplyRoute
   AuthenticatedDashboardJobsRoute: typeof AuthenticatedDashboardJobsRoute
   AuthenticatedDashboardMarketplaceRoute: typeof AuthenticatedDashboardMarketplaceRouteWithChildren
   AuthenticatedDashboardMilestonesRoute: typeof AuthenticatedDashboardMilestonesRoute
   AuthenticatedDashboardOnboardingRoute: typeof AuthenticatedDashboardOnboardingRoute
+  AuthenticatedDashboardReferralsRoute: typeof AuthenticatedDashboardReferralsRouteWithChildren
   AuthenticatedDashboardResumeRoute: typeof AuthenticatedDashboardResumeRoute
   AuthenticatedDashboardSalaryRoute: typeof AuthenticatedDashboardSalaryRoute
   AuthenticatedDashboardSettingsRoute: typeof AuthenticatedDashboardSettingsRoute
@@ -907,6 +1053,8 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
       AuthenticatedDashboardMilestonesRoute,
     AuthenticatedDashboardOnboardingRoute:
       AuthenticatedDashboardOnboardingRoute,
+    AuthenticatedDashboardReferralsRoute:
+      AuthenticatedDashboardReferralsRouteWithChildren,
     AuthenticatedDashboardResumeRoute: AuthenticatedDashboardResumeRoute,
     AuthenticatedDashboardSalaryRoute: AuthenticatedDashboardSalaryRoute,
     AuthenticatedDashboardSettingsRoute: AuthenticatedDashboardSettingsRoute,
