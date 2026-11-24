@@ -15,6 +15,20 @@
       "when": 1795548986261,
       "tag": "0001_restrict_providers_read",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795549066064,
+      "tag": "0002_scope_providers_reviews_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795549080121,
+      "tag": "0003_providers_read_for_booked",
+      "breakpoints": true
     }
   ]
 }
