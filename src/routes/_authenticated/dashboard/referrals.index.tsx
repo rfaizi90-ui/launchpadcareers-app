@@ -57,7 +57,7 @@ function Referrals() {
       <div className="mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div>
           <h1 className="text-3xl md:text-4xl font-semibold tracking-tight flex items-center gap-3">
-            Referrals <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--sun)] text-cream">Beta</span>
+            Referrals <span className="text-sm font-sans font-normal text-muted-foreground">Beta</span>
           </h1>
           <p className="text-sm text-muted-foreground mt-1.5 max-w-xl">Find people who can refer you at the company you want to work for.</p>
         </div>
@@ -110,9 +110,9 @@ function ListingCard({ l }: { l: Item }) {
   const name = l.profile?.full_name || "Referrer";
   const role = [l.profile?.current_position, l.profile?.company].filter(Boolean).join(" @ ");
   return (
-    <Link to="/dashboard/referrals/$listingId" params={{ listingId: l.id }} className="group rounded-2xl border border-border p-5 hover:border-primary/40 transition flex flex-col gap-4 min-w-0" style={{ background: "var(--gradient-card)" }}>
+    <Link to="/dashboard/referrals/$listingId" params={{ listingId: l.id }} className="group rounded-2xl border border-border p-5 hover:border-primary/40 transition-colors flex flex-col gap-4 min-w-0" style={{ background: "var(--gradient-card)" }}>
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-semibold text-lg leading-snug group-hover:text-primary transition truncate">{l.company_name}</h3>
+        <h3 className="font-semibold text-lg leading-snug group-hover:text-primary transition-colors truncate">{l.company_name}</h3>
         <span className="font-semibold shrink-0">{formatFee(l.fee_amount, l.currency)}</span>
       </div>
       <div className="flex items-center gap-3 min-w-0">

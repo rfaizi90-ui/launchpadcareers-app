@@ -24,6 +24,7 @@ import {
   type ResumeRow,
 } from "@/lib/resume-storage";
 import { cn } from "@/lib/utils";
+import { shrinkImageDataUrl } from "@/lib/image";
 
 export const Route = createFileRoute("/_authenticated/dashboard/resume")({ component: ResumePage });
 
@@ -210,7 +211,7 @@ function ResumeCard({ r, isBase, onEdit, onDeleted }: {
   return (
     <div className="rounded-2xl border border-border p-5 relative flex flex-col gap-3" style={{ background: "var(--gradient-card)" }}>
       {isBase && (
-        <span className="absolute top-2 left-2 z-10 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-1 rounded-md bg-primary text-primary-foreground shadow-sm">
+        <span className="absolute top-2 left-2 z-10 inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-md bg-primary text-primary-foreground shadow-sm">
           <BadgeCheck className="size-3" /> Base
         </span>
       )}
@@ -269,9 +270,13 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
         .eq("id", resumeId).maybeSingle();
       if (error || !row) return;
       setLoadedRow(row as ResumeRow);
-      setData(parseResumeContent(row.content));
+      const parsed = parseResumeContent(row.content);
+      setData(parsed);
       const t = parseResumeTemplate(row.content);
       if (t) setTemplate(t);
+      // Older resumes may hold a full-size photo; shrink it so editing stays snappy.
+      const small = await shrinkImageDataUrl(parsed.photo);
+      if (small && small !== parsed.photo) setData((d) => ({ ...d, photo: small }));
     })();
   }, [resumeId]);
 
@@ -329,7 +334,7 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
       const session = await authStore.ready();
       const user = session?.user;
       if (!user) throw new Error("Sign in required");
-      const content = serializeResumeData(data, template);
+      const content = serializeResumeData({ ...data, photo: await shrinkImageDataUrl(data.photo) }, template);
       const isEditingTailored = loadedRow && loadedRow.resume_type === "tailored";
       const label = isEditingTailored
         ? loadedRow!.label
@@ -520,7 +525,7 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
       if (!user) throw new Error("Sign in required");
       const label = makeTailoredLabel(company, jobTitle);
       const { data: row, error } = await supabase.from("resumes").insert({
-        user_id: user.id, label, content: serializeResumeData(tailoredData, template),
+        user_id: user.id, label, content: serializeResumeData({ ...tailoredData, photo: await shrinkImageDataUrl(tailoredData.photo) }, template),
         is_base: false, resume_type: "tailored",
         company_name: company, job_title: jobTitle,
       }).select().single();
@@ -619,7 +624,7 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
       {step === 3 && savedRow && tailoredData && (
         <div className="rounded-2xl border border-border p-8 max-w-3xl mx-auto text-center" style={{ background: "var(--gradient-card)" }}>
           <CheckCircle2 className="size-12 mx-auto text-primary mb-3" />
-          <h2 className="text-xl font-semibold mb-1">Saved!</h2>
+          <h2 className="text-xl font-semibold mb-1">Saved</h2>
           <p className="text-sm text-muted-foreground mb-6">{savedRow.label}</p>
           <div className="mb-6 max-h-[420px] overflow-auto rounded-lg border border-border bg-muted/20 p-4">
             <div className="flex justify-center">
@@ -688,12 +693,12 @@ function EditableResume({ data, onChange, template, setTemplate, previewRef }: {
       <Editable className="text-sm text-muted-foreground" value={data.title} onChange={(v) => update("title", v)} placeholder="Title" />
 
       <section>
-        <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">Profile</h4>
+        <h4 className="text-sm font-medium text-muted-foreground mb-1">Profile</h4>
         <Editable multiline value={data.profile} onChange={(v) => update("profile", v)} placeholder="Profile summary" />
       </section>
 
       <section>
-        <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">Experience</h4>
+        <h4 className="text-sm font-medium text-muted-foreground mb-2">Experience</h4>
         <div className="space-y-4">
           {data.experience.map((e, i) => (
             <div key={i} className="rounded-md border border-border p-3 space-y-1">
@@ -739,7 +744,7 @@ function EditableResume({ data, onChange, template, setTemplate, previewRef }: {
       </section>
 
       <section>
-        <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">Skills</h4>
+        <h4 className="text-sm font-medium text-muted-foreground mb-1">Skills</h4>
         <Editable multiline value={data.skills.join(", ")} onChange={(v) => update("skills", v.split(",").map((s) => s.trim()).filter(Boolean))} placeholder="Skills" />
       </section>
 

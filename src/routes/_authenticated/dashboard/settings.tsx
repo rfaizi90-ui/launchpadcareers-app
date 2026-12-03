@@ -8,15 +8,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { User, Sparkles, LogOut, Check, AlertTriangle } from "lucide-react";
-import { sendTransactionalEmail } from "@/lib/email/send";
-import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
-  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+import { User, LogOut, Check, Loader2, CreditCard } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
+import { usePremium } from "@/hooks/use-premium";
+import { createPortalSession } from "@/lib/payments.functions";
+import { getStripeEnvironment } from "@/lib/stripe";
 
 export const Route = createFileRoute("/_authenticated/dashboard/settings")({ component: ProfilePage });
 
@@ -67,31 +64,15 @@ function ProfilePage() {
     toast.success("Profile saved");
   };
 
-  const changeTier = async (tier: Tier): Promise<void> => {
-    const session = await authStore.ready();
-    const user = session?.user;
-    if (!user) return;
-    const { error } = await supabase.from("profiles").update({ subscription_tier: tier } as any).eq("id", user.id);
-    if (error) { toast.error(error.message); return; }
-    qc.invalidateQueries({ queryKey: ["profile", "me"] });
-    qc.invalidateQueries({ queryKey: ["auth", "premium"] });
-    toast.success(tier === "premium" ? "Welcome to Premium!" : "Downgraded to Free");
-    if (user.email) {
-      void sendTransactionalEmail({
-        templateName: tier === "premium" ? "plan-upgrade" : "plan-downgrade",
-        recipientEmail: user.email,
-        idempotencyKey: `plan-${tier}-${user.id}-${Date.now()}`,
-        templateData: { name: profile?.full_name ?? undefined },
-      });
-    }
-  };
-
   const signOut = async () => { await supabase.auth.signOut(); };
 
-  if (loading) return <div className="p-8 text-muted-foreground">Loading...</div>;
+  // Plan comes from the Stripe-backed `subscriptions` table (same check the
+  // server uses), not the legacy profiles.subscription_tier column.
+  const premium = usePremium();
 
-  const tier: Tier = (profile?.subscription_tier as Tier) || "free";
-  const isPremium = tier === "premium";
+  if (loading || premium === null) return <div className="p-8 text-muted-foreground">Loading...</div>;
+
+  const tier: Tier = premium ? "premium" : "free";
 
   return (
     <div className="p-4 md:p-8 max-w-3xl mx-auto">
@@ -121,18 +102,18 @@ function ProfilePage() {
         <Button onClick={save} disabled={saving}>{saving ? "Saving…" : "Save changes"}</Button>
       </section>
 
-      <SubscriptionSection tier={tier} onChange={changeTier} />
+      <SubscriptionSection tier={tier} />
 
       <Button variant="outline" onClick={signOut} className="mt-6"><LogOut className="size-4" /> Sign out</Button>
     </div>
   );
 }
 
-function SubscriptionSection({ tier, onChange }: { tier: Tier; onChange: (t: Tier) => Promise<void> | void }) {
+function SubscriptionSection({ tier }: { tier: Tier }) {
   const isPremium = tier === "premium";
   return (
     <section className="rounded-2xl border border-border p-6" style={{ background: "var(--gradient-card)" }}>
-      <h2 className="font-semibold mb-1 flex items-center gap-2"><Sparkles className="size-4 text-primary" /> Subscription</h2>
+      <h2 className="font-semibold mb-1 flex items-center gap-2"><CreditCard className="size-4 text-muted-foreground" /> Subscription</h2>
       <p className="text-sm text-muted-foreground mb-4">
         Current plan: <span className="font-medium text-foreground">{isPremium ? "Premium" : "Free"}</span>
       </p>
@@ -152,7 +133,7 @@ function SubscriptionSection({ tier, onChange }: { tier: Tier; onChange: (t: Tie
         {!isPremium ? (
           <UpgradeDialog />
         ) : (
-          <DowngradeDialog onConfirm={() => onChange("free")} />
+          <ManageBillingButton />
         )}
       </div>
     </section>
@@ -174,7 +155,7 @@ function PlanCard({ name, price, features, current, highlight }: {
         ))}
       </ul>
       {current && (
-        <div className="mt-4 text-xs uppercase tracking-wider font-semibold text-primary">Current plan</div>
+        <div className="mt-4 text-sm font-medium text-ink/70">Current plan</div>
       )}
     </div>
   );
@@ -184,7 +165,7 @@ function UpgradeDialog() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}><Sparkles className="size-4" /> Start 3-day free trial</Button>
+      <Button onClick={() => setOpen(true)}>Start 3-day free trial</Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-3xl">
           <DialogHeader>
@@ -205,24 +186,29 @@ function UpgradeDialog() {
   );
 }
 
-function DowngradeDialog({ onConfirm }: { onConfirm: () => Promise<void> | void }) {
+/**
+ * Cancelling or changing a plan must happen in Stripe — otherwise the customer
+ * keeps being charged. Stripe's customer portal handles cancel (end of period),
+ * payment method updates, and invoices; the webhook then syncs our database.
+ */
+function ManageBillingButton() {
+  const [busy, setBusy] = useState(false);
+  const open = async () => {
+    setBusy(true);
+    try {
+      const res = await createPortalSession({
+        data: { returnUrl: `${window.location.origin}/dashboard/settings`, environment: getStripeEnvironment() },
+      });
+      if ("error" in res) throw new Error(res.error);
+      window.location.assign(res.url);
+    } catch (e: any) {
+      toast.error(e?.message || "Couldn't open billing. Please try again.");
+      setBusy(false);
+    }
+  };
   return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="outline">Downgrade to Free</Button>
-      </AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle className="flex items-center gap-2"><AlertTriangle className="size-5 text-warning" /> Downgrade to Free?</AlertDialogTitle>
-          <AlertDialogDescription>
-            You'll lose access to unlimited tailored resumes, the career memory bank, and daily job alerts at the end of your current billing period. Your saved data stays put — you can re-upgrade any time.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Keep Premium</AlertDialogCancel>
-          <AlertDialogAction onClick={() => onConfirm()}>Confirm downgrade</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <Button variant="outline" onClick={open} disabled={busy}>
+      {busy && <Loader2 className="size-4 animate-spin" />} Manage or cancel subscription
+    </Button>
   );
 }

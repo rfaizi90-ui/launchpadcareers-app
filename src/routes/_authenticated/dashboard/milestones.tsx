@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Trash2 } from "lucide-react";
+import { usePremium } from "@/hooks/use-premium";
 
 export const Route = createFileRoute("/_authenticated/dashboard/milestones")({ component: Milestones });
 
@@ -25,14 +26,14 @@ function Milestones() {
     queryFn: async () => {
       const session = await authStore.ready();
       const user = session?.user;
-      if (!user) return { premium: false, items: [] as any[] };
-      const { data: p } = await supabase.from("profiles").select("subscription_tier").eq("id", user.id).single();
+      if (!user) return { items: [] as any[] };
       const { data: items } = await supabase.from("milestones").select("*").eq("user_id", user.id).order("created_at", { ascending: false });
-      return { premium: p?.subscription_tier === "premium", items: items || [] };
+      return { items: items || [] };
     },
   });
 
-  const premium = data?.premium ?? false;
+  // Same Stripe-backed premium check the rest of the app and the server use.
+  const premium = usePremium();
   const items = data?.items ?? [];
 
   useEffect(() => {
@@ -64,7 +65,7 @@ function Milestones() {
     qc.invalidateQueries({ queryKey: ["milestones", "page"] });
   };
 
-  if (isLoading) return <div className="p-8 text-muted-foreground">Loading...</div>;
+  if (isLoading || premium === null) return <div className="p-8 text-muted-foreground">Loading...</div>;
 
   if (!premium) {
     return (

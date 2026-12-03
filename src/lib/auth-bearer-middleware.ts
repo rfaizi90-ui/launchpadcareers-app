@@ -12,11 +12,10 @@ import { authStore } from "./auth-store";
  */
 export const attachAuthBearer = createMiddleware({ type: "function" }).client(
   async ({ next }) => {
-    // Wait once for first initialization; subsequent calls are instant.
-    if (!authStore.isInitialized) {
-      try { await authStore.ready(); } catch { /* fall through */ }
-    }
-    const token = authStore.accessToken;
+    // Instant once initialized; only does work if the token is about to expire
+    // (bounded by a timeout inside the store, so it can never hang a request).
+    let token: string | null = null;
+    try { token = (await authStore.ready())?.access_token ?? null; } catch { token = authStore.accessToken; }
     return next({
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });

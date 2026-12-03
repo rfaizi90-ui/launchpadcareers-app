@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog";
-import { Download, Save, Sparkles, ArrowRight, Upload, Loader2 } from "lucide-react";
+import { Download, Save, ArrowRight, Upload, Loader2, Check } from "lucide-react";
 import type { ResumeData, TemplateId } from "@/lib/resume-types";
 import { emptyResume } from "@/lib/resume-types";
 import { ResumeTemplate, TEMPLATES } from "@/components/resume-templates";
@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { parseResumeTextGuest } from "@/lib/resume.functions";
 import { extractTextFromFile } from "@/lib/extract-resume-file";
+import { shrinkImageDataUrl } from "@/lib/image";
 
 const STORAGE_KEY = "guest:resume:v1";
 
@@ -67,19 +68,30 @@ function GuestResumeBuilder() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed?.data) setData({ ...emptyResume, ...parsed.data });
+        if (parsed?.data) {
+          const loaded = { ...emptyResume, ...parsed.data } as ResumeData;
+          setData(loaded);
+          // Shrink any full-size photo saved by an older version of the builder.
+          void shrinkImageDataUrl(loaded.photo).then((small) => {
+            if (small && small !== loaded.photo) setData((d) => ({ ...d, photo: small }));
+          });
+        }
         if (parsed?.template) setTemplate(parsed.template);
       }
     } catch {}
     setHydrated(true);
   }, []);
 
-  // Persist on change
+  // Persist on change — debounced so typing doesn't serialize the whole resume
+  // (photo included) to localStorage on every keystroke.
   useEffect(() => {
     if (!hydrated) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ data, template }));
-    } catch {}
+    const t = setTimeout(() => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ data, template }));
+      } catch {}
+    }, 500);
+    return () => clearTimeout(t);
   }, [data, template, hydrated]);
 
   // If a logged-in user lands here, send them to the dashboard builder.
@@ -103,8 +115,8 @@ function GuestResumeBuilder() {
             Launchpad
           </Link>
           <nav className="flex items-center gap-4 text-sm font-medium">
-            <Link to="/pricing" className="hover:text-[var(--sun)] transition hidden sm:inline">Pricing</Link>
-            <Link to="/login" className="hover:text-[var(--sun)] transition hidden sm:inline">Sign in</Link>
+            <Link to="/pricing" className="hover:text-[var(--sun)] transition-colors hidden sm:inline">Pricing</Link>
+            <Link to="/login" className="hover:text-[var(--sun)] transition-colors hidden sm:inline">Sign in</Link>
             <Button asChild size="sm"><Link to="/signup">Get started</Link></Button>
           </nav>
         </div>
@@ -181,17 +193,17 @@ function GuestResumeBuilder() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <div className="size-10 rounded-full bg-[var(--sun)]/20 inline-flex items-center justify-center mb-2">
-              <Sparkles className="size-5 text-[var(--sun)]" />
+              <Download className="size-5 text-ink" />
             </div>
             <DialogTitle className="font-serif text-2xl">Create a free account to download</DialogTitle>
             <DialogDescription>
-              Your resume is saved in this browser. Create a free Launchpad account to download it as a PDF — and unlock job tracking, tailored resumes, and more.
+              Your resume is saved in this browser. Create a free Launchpad account to download it as a PDF. Your account also gets job tracking and tailored resumes.
             </DialogDescription>
           </DialogHeader>
           <ul className="text-sm space-y-2 my-2">
-            <li className="flex gap-2"><span>✅</span> Download unlimited PDFs</li>
-            <li className="flex gap-2"><span>✅</span> Save and edit anytime</li>
-            <li className="flex gap-2"><span>✅</span> Tailor your resume for any job</li>
+            <li className="flex gap-2"><Check className="size-4 mt-0.5 shrink-0 text-ink/60" aria-hidden /> Download unlimited PDFs</li>
+            <li className="flex gap-2"><Check className="size-4 mt-0.5 shrink-0 text-ink/60" aria-hidden /> Save and edit anytime</li>
+            <li className="flex gap-2"><Check className="size-4 mt-0.5 shrink-0 text-ink/60" aria-hidden /> Tailor your resume for any job</li>
           </ul>
           <DialogFooter className="flex-col sm:flex-col gap-2">
             <Button asChild className="w-full">

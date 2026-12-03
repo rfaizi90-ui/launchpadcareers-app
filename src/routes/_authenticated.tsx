@@ -34,11 +34,23 @@ function PendingSpinner() {
 
 function Guard() {
   useEffect(() => {
-    return authStore.subscribe((session) => {
+    let active = true;
+    // Check the current state on mount, not just future events: on a direct page
+    // load the initial auth event can fire before this component mounts, which
+    // left signed-out (or expired) visitors on an endless "Loading…" screen.
+    void authStore.ready().then((session) => {
+      if (active && !session) {
+        const next = window.location.pathname + window.location.search;
+        window.location.assign(`/login?next=${encodeURIComponent(next)}`);
+      }
+    });
+    // Later sign-outs (this tab or another) send the user home.
+    const unsub = authStore.subscribe((session) => {
       if (authStore.isInitialized && !session) {
         window.location.assign("/");
       }
     });
+    return () => { active = false; unsub(); };
   }, []);
   return <Outlet />;
 }

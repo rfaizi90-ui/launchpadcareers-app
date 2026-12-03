@@ -6,7 +6,7 @@ import { authStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ArrowLeft, Star, Clock, Video, Linkedin, Loader2, Calendar, Check, Sparkles, ExternalLink } from "lucide-react";
+import { ArrowLeft, Star, Clock, Video, Linkedin, Loader2, Calendar, Check, ExternalLink, CalendarCheck } from "lucide-react";
 import { toast } from "sonner";
 import { sendTransactionalEmail } from "@/lib/email/send";
 import {
@@ -124,26 +124,14 @@ function ServiceDetail() {
         });
       }
       if (coachUserId) {
-        try {
-          const { data: coachAuthEmail } = await supabase.rpc("get_user_email" as any, { _user_id: coachUserId });
-          // Fallback: read from profiles is not possible (no email column). Skip if RPC missing.
-          if (typeof coachAuthEmail === "string" && coachAuthEmail) {
-            void sendTransactionalEmail({
-              templateName: "booking-confirmation-coach",
-              recipientEmail: coachAuthEmail,
-              idempotencyKey: `booking-coach-${data.id}`,
-              templateData: {
-                coachName: coachProfile?.full_name ?? undefined,
-                buyerName: buyerName ?? "A new client",
-                serviceTitle: service.title,
-                durationMinutes: service.duration_minutes,
-                amount: `$${Math.round(service.price_cents / 100)}`,
-              },
-            });
-          }
-        } catch {
-          // RPC not present yet — coach email skipped silently.
-        }
+        // The server looks up the coach's email from this booking and builds
+        // the message itself; the browser never sees the coach's address.
+        void sendTransactionalEmail({
+          templateName: "booking-confirmation-coach",
+          recipientEmail: "",
+          idempotencyKey: `booking-coach-${data.id}`,
+          templateData: { bookingId: data.id },
+        });
       }
     } catch (e: any) {
       toast.error(e.message);
@@ -283,7 +271,7 @@ function ServiceDetail() {
         <aside className="hidden md:block">
           <div className="rounded-2xl border border-border p-5 sticky top-6 space-y-4" style={{ background: "var(--gradient-card)" }}>
             <div>
-              <p className="text-xs uppercase tracking-wider text-muted-foreground">Price</p>
+              <p className="text-sm text-muted-foreground">Price</p>
               <p className="text-3xl font-semibold">{formatPrice(service.price_cents)}</p>
             </div>
             <ul className="text-sm space-y-2 text-foreground/90">
@@ -292,7 +280,7 @@ function ServiceDetail() {
               <li className="flex items-center gap-2"><Calendar className="size-4 text-muted-foreground" />Schedule after booking</li>
             </ul>
           <Button className="w-full" size="lg" onClick={handleBook} disabled={booking || !service.providers?.calendly_url}>
-              {booking ? <><Loader2 className="size-4 animate-spin" /> Processing…</> : <><Sparkles className="size-4" /> Book session</>}
+              {booking ? <><Loader2 className="size-4 animate-spin" /> Processing…</> : <><CalendarCheck className="size-4" /> Book session</>}
             </Button>
             {!service.providers?.calendly_url ? (
               <p className="text-[11px] text-amber-600 dark:text-amber-400 text-center">
@@ -333,7 +321,7 @@ function Confirmation({ bookingId, service }: { bookingId: string; service: Serv
         <div className="size-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
           <Check className="size-7 text-primary" />
         </div>
-        <h1 className="text-2xl font-semibold mb-2">Booking confirmed!</h1>
+        <h1 className="text-2xl font-semibold mb-2">Booking confirmed</h1>
         <p className="text-muted-foreground mb-2">
           You've booked <strong className="text-foreground">{service.title}</strong> with {profile?.full_name || "your coach"}.
           Pick a time that works for you on their Calendly.

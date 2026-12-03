@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Loader2, Sparkles, Calendar } from "lucide-react";
+import { ArrowLeft, Loader2, Calendar, GraduationCap } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/marketplace/become-coach")({ component: BecomeCoach });
@@ -98,7 +98,7 @@ function BecomeCoach() {
       </Button>
       <div className="mb-6">
         <div className="inline-flex items-center gap-2 text-xs font-medium text-primary mb-2">
-          <Sparkles className="size-3.5" /> Become a coach
+          <GraduationCap className="size-3.5" /> Become a coach
         </div>
         <h1 className="text-3xl font-semibold tracking-tight">Set up your coach profile</h1>
         <p className="text-sm text-muted-foreground mt-1.5">Tell people who you are. You can refine this anytime.</p>

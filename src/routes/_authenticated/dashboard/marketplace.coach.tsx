@@ -181,7 +181,7 @@ function StatusBadge({ status }: { status: string }) {
     draft: "bg-muted text-muted-foreground",
     paused: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
   };
-  return <span className={`text-[10px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded ${map[status] ?? "bg-muted"}`}>{status}</span>;
+  return <span className={`text-xs font-medium capitalize px-1.5 py-0.5 rounded ${map[status] ?? "bg-muted"}`}>{status}</span>;
 }
 
 function EmptyState({ title, description, action }: { title: string; description: string; action?: React.ReactNode }) {

@@ -6,7 +6,7 @@ import { authStore } from "@/lib/auth-store";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Search, Sparkles, Calendar, Briefcase, LayoutDashboard } from "lucide-react";
+import { Search, Calendar, Briefcase, LayoutDashboard, GraduationCap } from "lucide-react";
 import { CATEGORIES, initials, type ServiceWithProvider } from "@/lib/marketplace";
 import { ServiceCard, ServiceCardSkeleton } from "@/components/marketplace/ServiceCard";
 
@@ -119,7 +119,7 @@ function Marketplace() {
             </Button>
           ) : (
             <Button asChild>
-              <Link to="/dashboard/marketplace/become-coach"><Sparkles className="size-4" /> Become a coach</Link>
+              <Link to="/dashboard/marketplace/become-coach"><GraduationCap className="size-4" /> Become a coach</Link>
             </Button>
           )}
         </div>
@@ -217,13 +217,13 @@ function Marketplace() {
         <h2 className="text-2xl font-semibold mb-2">Have career experience to share?</h2>
         <p className="text-muted-foreground max-w-md mx-auto mb-5">Earn money on the side coaching the next generation. Set your own price and schedule.</p>
         <Button size="lg" asChild>
-          <Link to="/dashboard/marketplace/become-coach"><Sparkles className="size-4" /> Become a coach</Link>
+          <Link to="/dashboard/marketplace/become-coach"><GraduationCap className="size-4" /> Become a coach</Link>
         </Button>
       </section>
 
       <div className="md:hidden fixed bottom-4 inset-x-4 z-30">
         <Button size="lg" className="w-full shadow-lg" asChild>
-          <Link to="/dashboard/marketplace/become-coach"><Sparkles className="size-4" /> Become a coach</Link>
+          <Link to="/dashboard/marketplace/become-coach"><GraduationCap className="size-4" /> Become a coach</Link>
         </Button>
       </div>
     </div>

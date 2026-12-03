@@ -61,7 +61,8 @@ function Jobs() {
 
   const { data, isLoading, isFetching, error, refetch } = useQuery({
     queryKey: ["jobs", submitted, page, premium],
-    enabled: !!submitted,
+    // Wait for the plan check so we don't search twice (once as free, once as premium).
+    enabled: !!submitted && premium !== null,
     queryFn: async ({ signal }) =>
       fetchFn({
         data: {
@@ -154,7 +155,7 @@ function Jobs() {
         </div>
       ) : error ? (
         <ErrorState message={(error as Error).message} onRetry={() => refetch()} />
-      ) : isLoading ? (
+      ) : isLoading || premium === null ? (
         <SkeletonList />
       ) : jobs.length === 0 ? (
         <EmptyState />

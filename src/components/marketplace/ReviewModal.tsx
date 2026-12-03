@@ -36,7 +36,7 @@ export function ReviewModal({ open, onOpenChange, bookingId, providerId, coachNa
         review_text: text.trim() || null,
       });
       if (error) throw error;
-      toast.success("Review submitted — thanks!");
+      toast.success("Review submitted, thanks");
       onSubmitted?.();
       onOpenChange(false);
       setRating(0); setText("");
