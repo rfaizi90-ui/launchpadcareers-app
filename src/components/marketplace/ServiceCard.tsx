@@ -14,7 +14,7 @@ export function ServiceCard({ service, rating, reviewCount }: { service: Service
     <Link
       to="/dashboard/marketplace/$serviceId"
       params={{ serviceId: service.id }}
-      className="group rounded-2xl border border-border p-5 hover:border-primary/40 transition flex flex-col gap-4 min-w-0"
+      className="group rounded-2xl border border-border p-5 hover:border-primary/40 transition-colors flex flex-col gap-4 min-w-0"
       style={{ background: "var(--gradient-card)" }}
     >
       <div className="flex items-start gap-3 min-w-0">
@@ -33,7 +33,7 @@ export function ServiceCard({ service, rating, reviewCount }: { service: Service
           <span>{categoryEmoji(service.category)}</span>
           <span>{categoryLabel(service.category)}</span>
         </div>
-        <h3 className="font-semibold text-base leading-snug group-hover:text-primary transition line-clamp-2">{service.title}</h3>
+        <h3 className="font-semibold text-base leading-snug group-hover:text-primary transition-colors line-clamp-2">{service.title}</h3>
         {service.short_description && (
           <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{service.short_description}</p>
         )}
@@ -53,7 +53,7 @@ export function ServiceCard({ service, rating, reviewCount }: { service: Service
 
       <div className="flex items-end justify-between pt-2 border-t border-border">
         <div>
-          <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Starting at</p>
+          <p className="text-xs text-muted-foreground">Starting at</p>
           <p className="font-semibold text-lg">{formatPrice(service.price_cents)}</p>
         </div>
         <Button size="sm" variant="default" className="pointer-events-none">Book session</Button>

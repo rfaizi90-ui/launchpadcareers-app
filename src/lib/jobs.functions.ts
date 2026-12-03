@@ -1,5 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { isPremium } from "./premium.server";
+
+/** Free accounts see this many results and no pagination (enforced here, not just in the UI). */
+const FREE_LIMIT = 3;
 
 const Input = z.object({
   query: z.string().optional().default(""),
@@ -12,14 +17,20 @@ const Input = z.object({
 });
 
 export const searchJobs = createServerFn({ method: "POST" })
+  // Signed-in users only — this calls the paid TheirStack API.
+  .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => Input.parse(d))
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
     const key = process.env.THEIRSTACK_API_KEY;
     if (!key) throw new Error("THEIRSTACK_API_KEY not configured");
 
+    const premium = await isPremium(context.supabase, context.userId);
+    const limit = premium ? data.limit : Math.min(data.limit, FREE_LIMIT);
+    const offset = premium ? data.offset : 0;
+
     const body: Record<string, unknown> = {
-      limit: data.limit,
-      offset: data.offset,
+      limit,
+      offset,
       posted_at_max_age_days: 15,
       job_title_or: data.query.trim() ? [data.query.trim()] : [],
       remote: data.remote === "remote" ? true : data.remote === "onsite" ? false : null,
@@ -28,14 +39,24 @@ export const searchJobs = createServerFn({ method: "POST" })
       employment_statuses_or: data.employment,
     };
 
-    const res = await fetch("https://api.theirstack.com/v1/jobs/search", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${key}`,
-      },
-      body: JSON.stringify(body),
-    });
+    let res: Response;
+    try {
+      res = await fetch("https://api.theirstack.com/v1/jobs/search", {
+        method: "POST",
+        // Don't let a slow upstream hang the job search forever.
+        signal: AbortSignal.timeout(20_000),
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${key}`,
+        },
+        body: JSON.stringify(body),
+      });
+    } catch (e) {
+      if (e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError")) {
+        throw new Error("Job search is taking too long right now. Please try again.");
+      }
+      throw e;
+    }
 
     if (!res.ok) {
       const t = await res.text();

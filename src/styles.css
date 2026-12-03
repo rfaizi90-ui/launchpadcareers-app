@@ -7,7 +7,7 @@
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
 @import "@fontsource/inter/700.css";
-@import "@fontsource/inter/800.css";
+@import "@fontsource/inter/800.css"; /* used by resume templates */
 @import "@fontsource-variable/fraunces";
 
 @custom-variant dark (&:is(.dark *));
@@ -108,7 +108,6 @@
 
   --gradient-hero: linear-gradient(135deg, #FFD96F 0%, #FFB7C5 50%, #4DC3E8 100%);
   --gradient-card: linear-gradient(180deg, #FFFFFF 0%, #FFF5DC 100%);
-  --shadow-glow: 0 16px 40px -12px rgba(255, 79, 46, 0.45);
   --shadow-card: 4px 4px 0 0 #0F0F0F;
   --shadow-card-sm: 2px 2px 0 0 #0F0F0F;
   --shadow-card-lg: 6px 6px 0 0 #0F0F0F;
@@ -123,11 +122,12 @@
   --sidebar-ring: #FF4F2E;
 
   /* Motion */
-  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 180ms;
-  --dur-med:  320ms;
-  --dur-slow: 500ms;
+  /* One easing curve everywhere; no overshoot */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: var(--ease-out);
+  --dur-fast: 160ms;
+  --dur-med:  200ms;
+  --dur-slow: 400ms;
 }
 
 .dark {
@@ -203,9 +203,23 @@
   border-radius: var(--radius);
   background: #FFFFFF;
   box-shadow: var(--shadow-card);
-  transition: transform var(--dur-med) var(--ease-pop), box-shadow var(--dur-med) var(--ease-pop);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 .brand-card:hover {
   transform: translate(-2px, -2px);
   box-shadow: var(--shadow-card-lg);
+}
+
+/* Signature: the bloom highlighter stroke, for the one word that matters */
+.mark-hl {
+  background-image: linear-gradient(var(--bloom), var(--bloom));
+  background-repeat: no-repeat;
+  background-size: 100% 0.3em;
+  background-position: 0 78%;
+  box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-card, .brand-card:hover { transition: none; transform: none; }
+  .animate-bob, .animate-drift, .animate-twinkle, .animate-marquee { animation: none; }
 }

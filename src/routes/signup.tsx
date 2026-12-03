@@ -53,7 +53,7 @@ function Signup() {
     });
     setLoading(false);
     if (error) return toast.error(error.message);
-    toast.success("Account created!");
+    toast.success("Account created");
     void sendTransactionalEmail({
       templateName: "welcome",
       recipientEmail: email,

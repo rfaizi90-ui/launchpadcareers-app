@@ -186,7 +186,7 @@ function Stat({ icon: Icon, label, value, sub, accent }: { icon: any; label: str
   return (
     <div className={`rounded-2xl border p-5 ${accent ? "border-primary/40" : "border-border"}`} style={{ background: "var(--gradient-card)" }}>
       <div className="flex items-center justify-between">
-        <span className="text-xs uppercase tracking-wide text-muted-foreground">{label}</span>
+        <span className="text-sm text-muted-foreground">{label}</span>
         <Icon className={`size-4 ${accent ? "text-primary" : "text-muted-foreground"}`} />
       </div>
       <div className="mt-2 text-2xl font-semibold tracking-tight">{value}</div>

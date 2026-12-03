@@ -57,7 +57,7 @@ function ListingDetail() {
               <p className="text-sm text-muted-foreground mt-1">{connectionLabel(listing.connection_type)}</p>
             </div>
             <div className="text-right">
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Referral fee</p>
+              <p className="text-xs text-muted-foreground">Referral fee</p>
               <p className="text-2xl font-semibold">{formatFee(listing.fee_amount, listing.currency)}</p>
             </div>
           </div>
@@ -97,7 +97,7 @@ function ListingDetail() {
           {linkedin && <Button variant="outline" size="sm" className="w-full" asChild><a href={linkedin} target="_blank" rel="noopener noreferrer"><Linkedin className="size-4" /> LinkedIn</a></Button>}
           {others.length > 0 && (
             <div className="border-t border-border pt-3">
-              <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Also refers at</p>
+              <p className="text-sm text-muted-foreground mb-2">Also refers at</p>
               <ul className="space-y-1">
                 {others.map((o) => (
                   <li key={o.id}>

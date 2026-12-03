@@ -41,7 +41,7 @@ function Onboarding() {
   const finish = async () => {
     setSaving(true);
     await authStore.ready(); const user = authStore.user;
-    if (!user) return;
+    if (!user) { setSaving(false); toast.error("Your session expired — please sign in again."); return; }
     const { error } = await supabase.from("profiles").update({
       full_name: form.full_name,
       target_titles: form.target_titles.split(",").map((s) => s.trim()).filter(Boolean),
@@ -56,7 +56,7 @@ function Onboarding() {
     setSaving(false);
     if (error) return toast.error(error.message);
     qc.invalidateQueries({ queryKey: ["profile", "me"] });
-    toast.success("Profile saved!");
+    toast.success("Profile saved");
     nav({ to: "/dashboard/resume" });
   };
 
@@ -74,7 +74,7 @@ function Onboarding() {
     <div className="p-4 md:p-8 max-w-2xl mx-auto">
       <div className="mb-8">
         <div className="h-1.5 bg-muted rounded-full overflow-hidden">
-          <div className="h-full bg-primary transition-all" style={{ width: `${(step / 3) * 100}%` }} />
+          <div className="h-full bg-primary transition-[color,background-color,border-color,box-shadow,transform,opacity]" style={{ width: `${(step / 3) * 100}%` }} />
         </div>
         <p className="text-xs text-muted-foreground mt-2">Step {step} of 3</p>
       </div>

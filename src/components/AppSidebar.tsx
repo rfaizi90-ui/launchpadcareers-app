@@ -54,32 +54,26 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   };
   return (
     <div className="flex flex-col h-full bg-sidebar text-sidebar-foreground">
-      <div className="flex items-center gap-2 font-serif text-lg font-semibold p-5 border-b border-sidebar-border">
+      <div className="flex items-center gap-2 font-serif text-lg font-medium px-5 h-16 border-b border-sidebar-border">
         Launchpad
       </div>
-      <nav className="relative flex-1 p-3 space-y-1 overflow-hidden">
-        <img
-          src="/brand/spot/blobs.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute bottom-2 left-1/2 -translate-x-1/2 w-48 opacity-25"
-        />
+      <nav className="relative flex-1 p-3 space-y-1 overflow-y-auto">
         {items.map((it) => {
           const active = loc.pathname.startsWith(it.to);
           const showDot =
             (it.to === "/dashboard/milestones" && milestonesNew) ||
             (it.to === "/dashboard/apply" && applyNew);
           return (
-            <Link key={it.to} to={it.to} onClick={onNavigate} className={`relative flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition ${active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-cream/70 hover:text-cream hover:bg-sidebar-accent/50"}`}>
+            <Link key={it.to} to={it.to} onClick={onNavigate} className={`relative flex items-center gap-3 px-3 h-9 rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring ${active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-cream/70 hover:text-cream hover:bg-sidebar-accent/50"}`}>
               <span className="relative inline-flex">
                 <it.icon className="size-4" />
                 {showDot && (
-                  <span className="absolute -top-1 -right-1 size-2 rounded-full bg-red-500 ring-2 ring-sidebar" aria-label="New" />
+                  <span className="absolute -top-1 -right-1 size-2 rounded-full bg-[var(--sun)] ring-2 ring-sidebar" aria-label="New" />
                 )}
               </span>
               <span className="flex-1">{it.label}</span>
               {"beta" in it && it.beta && (
-                <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--sun)] text-cream">Beta</span>
+                <span className="text-xs text-cream/50">Beta</span>
               )}
             </Link>
           );
@@ -118,7 +112,7 @@ export function MobileTopBar() {
           <SidebarContent onNavigate={() => setOpen(false)} />
         </SheetContent>
       </Sheet>
-      <div className="flex items-center gap-2 font-serif font-semibold">
+      <div className="flex items-center gap-2 font-serif font-medium">
         {current?.label || "Launchpad"}
       </div>
     </div>

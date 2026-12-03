@@ -3,7 +3,13 @@ import { z } from "zod";
 import { getUserFromToken } from "./auth.server";
 import { callAIJson } from "./ai.server";
 import { TAILOR_PROMPT } from "./prompts";
+import { isPremium } from "./premium.server";
+import { getRequest } from "@tanstack/react-start/server";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { ResumeData } from "./resume-types";
+
+/** Free plan: this many tailored resumes per calendar month (UTC). */
+const FREE_TAILORS_PER_MONTH = 3;
 
 function toPlainError(e: unknown, fallback: string): Error {
   if (e instanceof Error) return new Error(e.message || fallback);
@@ -31,11 +37,38 @@ export const tailorResume = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     try {
-      await getUserFromToken(data.accessToken);
+      const { userId, supabase } = await getUserFromToken(data.accessToken);
+
+      // Enforce the free-plan limit on the server (the UI alone can be bypassed).
+      // `ai_usage` isn't in the generated DB types until they're regenerated,
+      // so use an untyped view of the same (user-scoped, RLS-enforced) client.
+      const db = supabase as unknown as SupabaseClient;
+      const premium = await isPremium(supabase, userId);
+      if (!premium) {
+        const now = new Date();
+        const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
+        const { count, error } = await db
+          .from("ai_usage")
+          .select("id", { count: "exact", head: true })
+          .eq("user_id", userId)
+          .eq("kind", "tailor")
+          .gte("created_at", monthStart);
+        if (error) {
+          // Table missing (migration not applied yet) — don't block users over it.
+          console.error("[tailorResume] usage check failed:", error.message);
+        } else if ((count ?? 0) >= FREE_TAILORS_PER_MONTH) {
+          throw new Error(
+            `You've used your ${FREE_TAILORS_PER_MONTH} free tailored resumes this month. Upgrade to Premium for unlimited tailoring.`,
+          );
+        }
+      }
+
       const out = await callAIJson<TailorOutput>(TAILOR_PROMPT(data.resumeContent, data.jobDescription));
       if (!out || typeof (out as any).tailored_resume !== "string") {
         throw new Error("AI returned an unexpected shape");
       }
+      const { error: logError } = await db.from("ai_usage").insert({ user_id: userId, kind: "tailor" });
+      if (logError) console.error("[tailorResume] usage log failed:", logError.message);
       return {
         tailored_resume: String((out as any).tailored_resume),
         changes: Array.isArray((out as any).changes) ? (out as any).changes.map(String) : [],
@@ -90,8 +123,50 @@ export const parseResumeText = createServerFn({ method: "POST" })
   });
 
 const ParseGuestInput = z.object({
-  text: z.string().min(20).max(40000),
+  text: z.string().min(20).max(20000),
 });
+
+/** Signed-out resume imports allowed per visitor (IP) per hour. */
+const GUEST_PER_IP_PER_HOUR = 5;
+/** Ceiling on signed-out imports across all visitors per hour (protects AI spend). */
+const GUEST_GLOBAL_PER_HOUR = 300;
+
+async function sha256Hex(input: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Throws if this visitor (or all guests together) exceeded the hourly limit; otherwise records the use. */
+async function enforceGuestRateLimit(): Promise<void> {
+  const url = process.env.SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !serviceKey) {
+    console.error("[parseResumeTextGuest] rate limit disabled: missing SUPABASE_SERVICE_ROLE_KEY");
+    return;
+  }
+  const headers = getRequest()?.headers;
+  const ip =
+    headers?.get("cf-connecting-ip") ||
+    headers?.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "unknown";
+  const ipHash = await sha256Hex(`guest-ai:${ip}`);
+  const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+
+  const [mine, all] = await Promise.all([
+    admin.from("guest_ai_usage").select("id", { count: "exact", head: true }).eq("ip_hash", ipHash).gte("created_at", since),
+    admin.from("guest_ai_usage").select("id", { count: "exact", head: true }).gte("created_at", since),
+  ]);
+  if (mine.error || all.error) {
+    // Table missing (migration not applied yet) — log, don't break the builder.
+    console.error("[parseResumeTextGuest] rate limit check failed:", (mine.error || all.error)?.message);
+    return;
+  }
+  if ((mine.count ?? 0) >= GUEST_PER_IP_PER_HOUR || (all.count ?? 0) >= GUEST_GLOBAL_PER_HOUR) {
+    throw new Error("Too many imports right now. Create a free account to keep importing, or try again later.");
+  }
+  await admin.from("guest_ai_usage").insert({ ip_hash: ipHash });
+}
 
 // Public, unauthenticated parser used by the guest /resume-builder.
 // No DB writes, just an AI call to extract structured resume JSON.
@@ -103,6 +178,7 @@ export const parseResumeTextGuest = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     try {
+      await enforceGuestRateLimit();
       const out = await callAIJson<ResumeData>(PARSE_PROMPT(data.text));
       return out;
     } catch (e) {

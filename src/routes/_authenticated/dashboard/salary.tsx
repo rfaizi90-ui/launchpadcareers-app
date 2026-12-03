@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Loader2, DollarSign, Sparkles, MapPin } from "lucide-react";
+import { Loader2, DollarSign, MapPin, Calculator } from "lucide-react";
 import { toast } from "sonner";
 import { usePremium } from "@/hooks/use-premium";
 
@@ -63,7 +63,14 @@ function SalaryEstimator() {
     }
   };
 
-  if (premium === null) return null;
+  if (premium === null) {
+    // Still checking the plan — show a spinner instead of a blank page.
+    return (
+      <div className="flex items-center justify-center py-24" aria-label="Loading">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-muted-foreground border-t-transparent" />
+      </div>
+    );
+  }
   if (!premium) {
     return (
       <div className="p-4 md:p-8 max-w-2xl mx-auto text-center">
@@ -79,7 +86,7 @@ function SalaryEstimator() {
     <div className="p-4 md:p-8 max-w-4xl mx-auto">
       <div className="flex items-center gap-3 mb-2">
         <h1 className="text-3xl font-semibold tracking-tight font-serif">Salary Estimator</h1>
-        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md border-2 border-ink bg-butter">Premium</span>
+        <span className="text-xs font-medium px-2 py-1 rounded-md border-2 border-ink bg-butter">Premium</span>
       </div>
       <p className="text-muted-foreground mb-8">
         Tell us the role, where you'd be working, and your experience — we'll estimate a realistic salary range.
@@ -106,7 +113,7 @@ function SalaryEstimator() {
         </div>
         <div className="flex justify-end">
           <Button type="submit" disabled={loading || !title || !location}>
-            {loading ? <><Loader2 className="size-4 animate-spin" /> Estimating…</> : <><Sparkles className="size-4" /> Estimate salary</>}
+            {loading ? <><Loader2 className="size-4 animate-spin" /> Estimating…</> : <><Calculator className="size-4" /> Estimate salary</>}
           </Button>
         </div>
       </form>
@@ -116,7 +123,7 @@ function SalaryEstimator() {
           <img src="/brand/spot/rocket.svg" alt="" aria-hidden="true" className="absolute -top-3 -right-3 size-24 opacity-90 rotate-12 pointer-events-none hidden sm:block" />
           <img src="/brand/spot/stars.svg" alt="" aria-hidden="true" className="absolute -bottom-4 -left-4 size-20 opacity-70 pointer-events-none hidden sm:block" />
           <div className="relative text-center">
-            <p className="text-xs font-bold uppercase tracking-wider mb-2">Estimated annual base salary</p>
+            <p className="text-sm font-medium text-ink/70 mb-2">Estimated annual base salary</p>
             <div className="flex items-center justify-center gap-2">
               <DollarSign className="size-8" />
               <span className="font-serif text-5xl font-semibold">{fmt(result.median, result.currency)}</span>
@@ -125,7 +132,7 @@ function SalaryEstimator() {
               Range: <strong>{fmt(result.low, result.currency)}</strong> – <strong>{fmt(result.high, result.currency)}</strong>
             </p>
             {result.rationale && <p className="text-xs text-ink/60 mt-4 max-w-lg mx-auto">{result.rationale}</p>}
-            <p className="text-[10px] text-ink/50 mt-3 uppercase tracking-wider">AI estimate. Actual offers vary.</p>
+            <p className="text-xs text-ink/60 mt-3">AI estimate, actual offers vary</p>
           </div>
         </div>
       )}

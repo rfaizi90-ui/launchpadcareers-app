@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { authStore } from "@/lib/auth-store";
 
 export interface SendTransactionalEmailParams {
   templateName: string;
@@ -13,7 +13,8 @@ export interface SendTransactionalEmailParams {
  */
 export async function sendTransactionalEmail(params: SendTransactionalEmailParams): Promise<void> {
   try {
-    const { data: { session } } = await supabase.auth.getSession();
+    // Use the shared auth store rather than getSession(), which takes the auth lock.
+    const session = await authStore.ready();
     if (!session?.access_token) return;
     const res = await fetch("/lovable/email/transactional/send", {
       method: "POST",

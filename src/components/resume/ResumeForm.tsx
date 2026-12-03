@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Plus, Trash2 } from "lucide-react";
 import type { ResumeData, ResumeExperience, ResumeEducation } from "@/lib/resume-types";
+import { fileToSmallDataUrl } from "@/lib/image";
 
 export function ResumeForm({ data, onChange }: { data: ResumeData; onChange: (d: ResumeData) => void }) {
   const photoRef = useRef<HTMLInputElement>(null);
@@ -20,12 +21,22 @@ export function ResumeForm({ data, onChange }: { data: ResumeData; onChange: (d:
     update("education", data.education.map((e, j) => (j === i ? { ...e, ...patch } : e)));
   const removeEdu = (i: number) => update("education", data.education.filter((_, j) => j !== i));
 
-  const onUploadPhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0];
+  // Keep the latest data in a ref so an async photo upload doesn't overwrite
+  // edits the user made while the image was being processed.
+  const latest = useRef(data);
+  latest.current = data;
+  const onUploadPhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const input = e.currentTarget;
+    const f = input.files?.[0];
     if (!f) return;
-    const reader = new FileReader();
-    reader.onload = () => update("photo", reader.result as string);
-    reader.readAsDataURL(f);
+    try {
+      const photo = await fileToSmallDataUrl(f);
+      onChange({ ...latest.current, photo });
+    } catch {
+      /* unreadable image — ignore */
+    } finally {
+      input.value = "";
+    }
   };
 
   return (

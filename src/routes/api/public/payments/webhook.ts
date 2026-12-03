@@ -89,11 +89,13 @@ async function handleSubscriptionDeleted(subscription: any, env: StripeEnv) {
   if (userId) await syncProfileTier(userId, "canceled", null);
 }
 
-// Keeps the legacy profiles.subscription_tier column in sync so any code
-// that still reads it (e.g. the usePremium hook) reflects the truth.
+// Keeps the legacy profiles.subscription_tier column in sync. The app itself
+// decides premium from the `subscriptions` table (usePremium / isPremium); this
+// uses the exact same rules so the two can never disagree.
 async function syncProfileTier(userId: string, status: string, periodEndUnix: number | null) {
-  const active = status === "active" || status === "trialing"
-    || (status === "canceled" && periodEndUnix && periodEndUnix * 1000 > Date.now());
+  const notExpired = !periodEndUnix || periodEndUnix * 1000 > Date.now();
+  const active = ((status === "active" || status === "trialing" || status === "past_due") && notExpired)
+    || (status === "canceled" && !!periodEndUnix && periodEndUnix * 1000 > Date.now());
   await getSupabase()
     .from("profiles")
     .update({ subscription_tier: active ? "premium" : "free" })

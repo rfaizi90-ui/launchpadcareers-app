@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { Copy, RefreshCw, Sparkles, Briefcase } from "lucide-react";
+import { Copy, RefreshCw, Briefcase, PenLine } from "lucide-react";
 import { usePremium } from "@/hooks/use-premium";
 import { Link } from "@tanstack/react-router";
 
@@ -68,7 +68,14 @@ function Apply() {
     toast.success("Copied");
   };
 
-  if (premium === null) return null;
+  if (premium === null) {
+    // Still checking the plan — show a spinner instead of a blank page.
+    return (
+      <div className="flex items-center justify-center py-24" aria-label="Loading">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-muted-foreground border-t-transparent" />
+      </div>
+    );
+  }
   if (!premium) {
     return (
       <div className="p-4 md:p-8 max-w-2xl mx-auto text-center">
@@ -84,7 +91,7 @@ function Apply() {
     <div className="p-4 md:p-8 max-w-4xl mx-auto">
       <div className="flex items-center gap-3 mb-6">
         <h1 className="text-3xl font-semibold tracking-tight">Response generator</h1>
-        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md border-2 border-ink bg-butter">Premium</span>
+        <span className="text-xs font-medium px-2 py-1 rounded-md border-2 border-ink bg-butter">Premium</span>
       </div>
       <p className="text-muted-foreground mb-6">Draft honest grounded answers to application questions, powered by your Milestones</p>
 
@@ -121,7 +128,7 @@ function Apply() {
         <div><Label>Application question</Label><Textarea rows={3} value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} placeholder="Tell us about a time you..." /></div>
         <div><Label>Job description (optional)</Label><Textarea rows={4} value={form.jobDescription} onChange={(e) => setForm({ ...form, jobDescription: e.target.value })} /></div>
         <Button onClick={() => run(false)} disabled={loading}>
-          <Sparkles className="size-4" /> {loading ? "Drafting..." : "Generate response"}
+          <PenLine className="size-4" /> {loading ? "Drafting…" : "Generate response"}
         </Button>
       </div>
 

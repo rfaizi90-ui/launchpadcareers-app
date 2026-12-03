@@ -152,7 +152,52 @@ export const Route = createFileRoute("/lovable/email/transactional/send")({
         // Resolve effective recipient: template-level `to` takes precedence over
         // the caller-provided recipientEmail. This allows notification templates
         // to always send to a fixed address (e.g., site owner from env var).
-        const effectiveRecipient = template.to || recipientEmail
+        let effectiveRecipient = template.to || recipientEmail
+        let recipientVerifiedByServer = false
+
+        // Coach booking notifications go to someone other than the caller, so
+        // the browser can't know (or be trusted with) the address. Resolve the
+        // coach's email here, only for a booking the caller actually made, and
+        // build the email content from the database rather than caller input.
+        if (templateName === 'booking-confirmation-coach') {
+          const bookingId = templateData?.bookingId
+          if (typeof bookingId !== 'string' || !/^[0-9a-f-]{36}$/i.test(bookingId)) {
+            return Response.json({ error: 'bookingId is required' }, { status: 400 })
+          }
+          const { data: booking } = await supabase
+            .from('bookings')
+            .select('id, buyer_id, provider_id, service_id, amount_cents')
+            .eq('id', bookingId)
+            .maybeSingle()
+          if (!booking || booking.buyer_id !== user.id) {
+            return Response.json({ error: 'Booking not found' }, { status: 403 })
+          }
+          const [{ data: provider }, { data: service }] = await Promise.all([
+            supabase.from('providers').select('user_id').eq('id', booking.provider_id).maybeSingle(),
+            supabase.from('services').select('title, duration_minutes').eq('id', booking.service_id).maybeSingle(),
+          ])
+          if (!provider?.user_id) {
+            return Response.json({ error: 'Coach not found' }, { status: 404 })
+          }
+          const [{ data: coachAuth }, { data: coachProfile }] = await Promise.all([
+            supabase.auth.admin.getUserById(provider.user_id),
+            supabase.from('profiles').select('full_name').eq('id', provider.user_id).maybeSingle(),
+          ])
+          const coachEmail = coachAuth?.user?.email
+          if (!coachEmail) {
+            return Response.json({ error: 'Coach has no email on file' }, { status: 404 })
+          }
+          effectiveRecipient = coachEmail
+          recipientVerifiedByServer = true
+          idempotencyKey = `booking-coach-${booking.id}`
+          templateData = {
+            coachName: coachProfile?.full_name ?? undefined,
+            buyerName: (user.user_metadata?.full_name as string | undefined) || 'A new client',
+            serviceTitle: service?.title ?? undefined,
+            durationMinutes: service?.duration_minutes ?? undefined,
+            amount: `$${Math.round((booking.amount_cents ?? 0) / 100)}`,
+          }
+        }
 
         if (!effectiveRecipient) {
           return Response.json(
@@ -167,7 +212,7 @@ export const Route = createFileRoute("/lovable/email/transactional/send")({
         // caller's own email. This prevents an authenticated user from using
         // platform templates to email arbitrary recipients from the trusted
         // sender domain.
-        if (!template.to) {
+        if (!template.to && !recipientVerifiedByServer) {
           const callerEmail = (user.email ?? '').toLowerCase()
           if (!callerEmail || callerEmail !== effectiveRecipient.toLowerCase()) {
             console.warn('[email] recipient mismatch rejected', {
