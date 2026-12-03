@@ -29,6 +29,13 @@
       "when": 1795549080121,
       "tag": "0003_providers_read_for_booked",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796333544844,
+      "tag": "0004_qa_fixes",
+      "breakpoints": true
     }
   ]
 }
