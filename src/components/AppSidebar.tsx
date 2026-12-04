@@ -2,6 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Briefcase, FileText, MessageSquareQuote, BookHeart, LogOut, User, DollarSign, Menu, Store, Handshake } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/Logo";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { useEffect, useState } from "react";
@@ -54,8 +55,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   };
   return (
     <div className="flex flex-col h-full bg-sidebar text-sidebar-foreground">
-      <div className="flex items-center gap-2 font-serif text-lg font-medium px-5 h-16 border-b border-sidebar-border">
-        Launchpad
+      <div className="flex items-center px-5 h-16 border-b border-sidebar-border text-lg">
+        <Logo size={30} />
       </div>
       <nav className="relative flex-1 p-3 space-y-1 overflow-y-auto">
         {items.map((it) => {

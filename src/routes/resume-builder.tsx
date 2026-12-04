@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/Logo";
 import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog";
@@ -111,8 +112,8 @@ function GuestResumeBuilder() {
     <div className="min-h-screen bg-cream text-ink">
       <header className="sticky top-0 z-30 backdrop-blur bg-cream/85 border-b-2 border-ink">
         <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 font-serif font-semibold text-xl tracking-tight">
-            Launchpad
+          <Link to="/" aria-label="Launchpad home" className="text-xl">
+            <Logo size={34} />
           </Link>
           <nav className="flex items-center gap-4 text-sm font-medium">
             <Link to="/pricing" className="hover:text-[var(--sun)] transition-colors hidden sm:inline">Pricing</Link>
