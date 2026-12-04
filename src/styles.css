@@ -223,3 +223,35 @@
   .brand-card, .brand-card:hover { transition: none; transform: none; }
   .animate-bob, .animate-drift, .animate-twinkle, .animate-marquee { animation: none; }
 }
+
+/* Homepage: starfield, orbit and playful hover lift */
+.bg-stars {
+  background-image:
+    radial-gradient(2px 2px at 8% 20%, var(--cream) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 22% 70%, var(--cream) 50%, transparent 51%),
+    radial-gradient(2px 2px at 41% 12%, var(--butter) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 63% 82%, var(--cream) 50%, transparent 51%),
+    radial-gradient(2.5px 2.5px at 78% 30%, var(--cream) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 92% 62%, var(--sky) 50%, transparent 51%),
+    radial-gradient(2px 2px at 52% 48%, var(--cream) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 33% 40%, var(--cream) 50%, transparent 51%);
+}
+@keyframes orbit { to { transform: rotate(360deg); } }
+.animate-orbit { animation: orbit 18s linear infinite; }
+@media (min-width: 768px) {
+.dashed-path {
+  background-image: linear-gradient(var(--ink) 60%, transparent 0);
+  background-size: 3px 18px;
+  background-repeat: repeat-y;
+  background-position: center;
+}
+}
+.lift { transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 250ms ease; }
+.lift:hover { transform: translateY(-4px); }
+.pop-btn { transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease; }
+.pop-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--ink); }
+.pop-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit { animation: none; }
+  .lift, .lift:hover, .pop-btn, .pop-btn:hover { transition: none; transform: none; }
+}

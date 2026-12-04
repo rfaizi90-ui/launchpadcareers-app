@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
 import { Logo as BrandLogo } from "@/components/Logo";
 import { ArrowRight, Check } from "lucide-react";
 import type React from "react";
@@ -9,9 +8,17 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Launchpad — Your career launchpad" },
-      { name: "description", content: "Find roles that fit. Tailor your resume in a click. Send applications that sound like you — not a robot." },
+      {
+        name: "description",
+        content:
+          "Find roles that fit, tailor your resume to each listing, and answer application questions in your own voice, not a robot's.",
+      },
       { property: "og:title", content: "Launchpad — Your career launchpad" },
-      { property: "og:description", content: "Find roles that fit. Tailor your resume in a click. Send applications that sound like you." },
+      {
+        property: "og:description",
+        content:
+          "Find roles that fit, tailor your resume to each listing, and answer application questions in your own voice.",
+      },
     ],
     links: [{ rel: "canonical", href: "/" }],
   }),
@@ -25,201 +32,298 @@ function Logo() {
   );
 }
 
-const navLink = "transition-colors hover:text-[var(--sun)] focus-visible:outline-none focus-visible:underline underline-offset-4";
+const navLink =
+  "transition-colors hover:text-[var(--sun)] focus-visible:outline-none focus-visible:underline underline-offset-4";
+
+const sunButton =
+  "pop-btn inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink bg-[var(--sun)] px-6 py-3.5 text-base font-semibold text-ink shadow-[var(--shadow-card)]";
 
 function Nav() {
   return (
-    <header className="sticky top-0 z-30 backdrop-blur bg-cream/85 border-b-2 border-ink">
+    <header className="sticky top-0 z-30 bg-[var(--deep-space)]/95 backdrop-blur text-cream border-b-2 border-ink">
       <div className="container mx-auto px-6 h-16 flex items-center justify-between">
         <Logo />
         <nav className="flex items-center gap-6 text-sm font-medium">
-          <Link to="/resume-builder" className={`${navLink} hidden sm:inline`}>Resume Builder</Link>
-          <Link to="/pricing" className={navLink}>Pricing</Link>
-          <Link to="/login" className={`${navLink} hidden sm:inline`}>Sign in</Link>
-          <Button asChild size="sm">
-            <Link to="/signup">Get started</Link>
-          </Button>
+          <Link to="/resume-builder" className={`${navLink} hidden sm:inline`}>
+            Resume Builder
+          </Link>
+          <Link to="/pricing" className={navLink}>
+            Pricing
+          </Link>
+          <Link to="/login" className={`${navLink} hidden sm:inline`}>
+            Sign in
+          </Link>
+          <Link
+            to="/signup"
+            className="pop-btn rounded-lg border-2 border-ink bg-[var(--sun)] px-4 py-2 font-semibold text-ink shadow-[var(--shadow-card-sm)]"
+          >
+            Get started
+          </Link>
         </nav>
       </div>
     </header>
   );
 }
 
-/* The hero's one moment: a listing's keywords landing in tailored bullets. */
-function TailoredResumePreview() {
-  const keywords = ["Design systems", "User research", "Figma"];
+function SectionLabel({
+  children,
+  className = "text-ink/60",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
-    <div className="brand-card w-full max-w-[360px] p-5 text-left" aria-label="Example of a resume tailored to a job listing">
-      <div className="flex items-center justify-between gap-4 pb-4 border-b border-ink/10">
-        <div>
-          <p className="text-xs text-ink/60">Tailored for</p>
-          <p className="mt-1 text-sm font-medium">Product Designer · Northwind</p>
-        </div>
-        <span className="text-xs font-mono tabular-nums text-ink/60">3 keywords added</span>
-      </div>
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {keywords.map((k) => (
-          <li key={k} className="inline-flex items-center gap-1 rounded-md border border-ink/15 bg-cream px-2 py-1 text-xs">
-            <Check className="size-3 text-ink/60" aria-hidden /> {k}
-          </li>
-        ))}
-      </ul>
-      <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink/80">
-        <li>Led the <span className="mark-hl text-ink">design system</span> rebuild across 4 product teams, cutting UI review time by a third</li>
-        <li>Ran 30+ <span className="mark-hl text-ink">user research</span> sessions that reshaped the onboarding flow</li>
-      </ul>
-      <p className="mt-4 pt-4 border-t border-ink/10 text-xs font-mono tabular-nums text-ink/60">Tailored in about 60 seconds</p>
-    </div>
+    <p className={`font-mono text-xs font-semibold uppercase tracking-[0.12em] ${className}`}>
+      {children}
+    </p>
   );
 }
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="container mx-auto px-6 py-12 md:py-16 grid md:grid-cols-2 gap-12 items-center md:min-h-[calc(100svh-4rem)]">
+    <section className="bg-stars relative overflow-hidden bg-[var(--deep-space)] text-cream border-b-2 border-ink">
+      <div className="container mx-auto px-6 pt-12 pb-20 md:pt-16 md:pb-24 grid md:grid-cols-2 gap-12 items-center">
         <div>
-          <h1 className="font-serif text-5xl md:text-6xl font-medium tracking-tight leading-[1.04]">
-            <span className="mark-hl">Land</span> the role
-            <br />
-            you actually want
+          <p className="inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-[var(--butter)] px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.12em] text-[var(--butter)]">
+            <span className="size-2 rounded-full bg-[var(--mint)] animate-twinkle" aria-hidden />
+            All systems go
+          </p>
+          <h1 className="mt-5 font-serif text-5xl sm:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.02]">
+            Your career, cleared for <em className="text-[var(--sun)]">liftoff</em>
           </h1>
-          <p className="mt-6 text-lg text-ink/75 max-w-lg leading-relaxed">
-            Find roles that fit, tailor your resume to each listing, and send applications that sound like you, not a robot.
+          <p className="mt-6 text-lg text-cream/85 max-w-lg leading-relaxed">
+            Find roles that fit, tailor your resume to each listing, and answer application
+            questions in your own voice, not a robot's.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="shadow-[var(--shadow-card)] transition-[transform,background-color] active:translate-y-px">
-              <Link to="/signup">Start free <ArrowRight className="size-4" /></Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="bg-cream border-2 border-ink shadow-[var(--shadow-card-sm)]">
-              <Link to="/pricing">See pricing</Link>
-            </Button>
+            <Link to="/signup" className={sunButton}>
+              Start free <ArrowRight className="size-4" />
+            </Link>
+            <a
+              href="#how-it-works"
+              className="inline-flex items-center rounded-xl border-2 border-cream px-6 py-3.5 text-base font-semibold text-cream transition-colors hover:bg-cream/10"
+            >
+              See how it works
+            </a>
           </div>
-          <p className="mt-4 text-sm text-ink/60">Free forever, no card needed. Want more? Try Premium free for 3 days.</p>
+          <p className="mt-4 text-sm text-cream/70">
+            Free forever, no card needed. Want more? Try Premium free for 3 days.
+          </p>
         </div>
 
-        <div className="relative grid place-items-center">
-          <div className="relative grid place-items-center size-[320px] sm:size-[400px]">
-            <div className="absolute inset-0 rounded-full bg-[var(--sky)] border-2 border-ink" aria-hidden />
-            <img
-              src="/brand/mascot/astro-floating.svg"
-              alt="Astro the astronaut, floating in space"
-              width="420"
-              height="420"
-              fetchPriority="high"
-              className="relative w-[300px] sm:w-[380px] max-w-full -translate-y-6 animate-bob"
-            />
+        <div className="relative grid place-items-center min-h-[340px] sm:min-h-[440px]">
+          <div
+            className="absolute size-[320px] sm:size-[420px] rounded-full border-2 border-dashed border-cream/45 animate-orbit"
+            aria-hidden
+          >
+            <span className="absolute -top-3.5 left-1/2 size-[26px] rounded-full border-[2.5px] border-ink bg-[var(--butter)]" />
+            <span className="absolute bottom-10 right-2.5 size-4 rounded-full border-[2.5px] border-ink bg-[var(--sky)]" />
           </div>
-          <div className="relative -mt-24 sm:-mt-28 md:mr-[-8%] md:self-end md:justify-self-end w-full flex justify-center md:justify-end">
-            <TailoredResumePreview />
-          </div>
+          <div
+            className="absolute size-[230px] sm:size-[300px] rounded-full border-[3px] border-ink bg-[var(--sun)]"
+            aria-hidden
+          />
+          <img
+            src="/brand/mascot/astro-floating.svg"
+            alt="Astro the astronaut, floating in space"
+            width="340"
+            height="340"
+            fetchPriority="high"
+            className="relative w-[260px] sm:w-[340px] max-w-[90%] animate-bob"
+          />
         </div>
       </div>
     </section>
   );
 }
 
-function FeatureCard({
-  spot,
-  eyebrow,
-  title,
-  body,
-  highlight,
-  className,
-}: {
-  spot: string;
-  eyebrow: string;
-  title: string;
+type Step = {
+  label: string;
+  pill: string;
+  artBg: string;
+  img: string;
+  alt: string;
+  imgClass: string;
+  title: React.ReactNode;
   body: string;
-  highlight?: boolean;
-  className?: string;
-}) {
-  return (
-    <article className={`brand-card p-6 flex flex-col ${highlight ? "bg-[var(--mint)]" : ""} ${className || ""}`}>
-      <div className={`rounded-lg border-2 border-ink p-4 mb-6 grid place-items-center ${highlight ? "bg-cream" : "bg-[var(--cream)]"}`}>
-        <img src={spot} alt="" width="128" height="128" className="h-28 w-auto" />
-      </div>
-      <p className="text-sm text-ink/60">{eyebrow}</p>
-      <h3 className="mt-1 font-serif text-2xl font-medium tracking-tight">{title}</h3>
-      <p className="mt-3 text-ink/75 leading-relaxed text-[0.95rem]">{body}</p>
-    </article>
-  );
-}
+};
 
-function SectionLabel({ children, className = "text-ink/60" }: { children: React.ReactNode; className?: string }) {
-  return <p className={`text-sm font-medium ${className}`}>{children}</p>;
-}
+const steps: Step[] = [
+  {
+    label: "Step 1 · Find",
+    pill: "bg-[var(--butter)]",
+    artBg: "bg-[var(--sky)]",
+    img: "/brand/spot/search.svg",
+    alt: "",
+    imgClass: "w-[180px]",
+    title: "Jobs that fit, all in one place",
+    body: "Tell us the roles, cities and remote options you want. Fresh listings that match show up in one spot, not forty open tabs.",
+  },
+  {
+    label: "Step 2 · Tailor · 3 free every month",
+    pill: "bg-[var(--mint)]",
+    artBg: "bg-[var(--butter)]",
+    img: "/brand/mascot/astro-resume.svg",
+    alt: "Astro holding a resume",
+    imgClass: "w-[220px]",
+    title: "Paste a job, get a tailored resume",
+    body: "Copy the job description into the resume tailor and get a version built for that role in about a minute. Your best bullets move up, the right keywords get worked in, and it still sounds like you.",
+  },
+  {
+    label: "Step 3 · Apply",
+    pill: "bg-[var(--sky)]",
+    artBg: "bg-[var(--bloom)]",
+    img: "/brand/mascot/astro-laptop.svg",
+    alt: "Astro typing on a laptop",
+    imgClass: "w-[220px]",
+    title: "Application questions, responses generated for you",
+    body: "Save your accomplishments to your memory bank once. Launchpad turns them into answers for “Why this role?” and “Tell us about a time when…”",
+  },
+  {
+    label: "Step 4 · Interview",
+    pill: "bg-[var(--bloom)]",
+    artBg: "bg-[var(--mint)]",
+    img: "/brand/spot/chat-bubble.svg",
+    alt: "",
+    imgClass: "w-[180px]",
+    title: "More callbacks, fewer crickets",
+    body: "Applications that fit the role and sound like a real person stand out, so more of them turn into interviews.",
+  },
+  {
+    label: "Step 5 · Land it",
+    pill: "bg-[var(--butter)]",
+    artBg: "bg-[var(--sun)]",
+    img: "/brand/mascot/astro-floating.svg",
+    alt: "Astro celebrating",
+    imgClass: "w-[240px]",
+    title: (
+      <>
+        Land the job you <em className="text-[var(--sun)]">actually</em> want
+      </>
+    ),
+    body: "Offer in hand, liftoff. Your next chapter starts here.",
+  },
+];
 
-function Features() {
+function HowItWorks() {
   return (
-    <section className="bg-[var(--butter)] border-y-2 border-ink">
-      <div className="container mx-auto px-6 py-20">
-        <div className="max-w-2xl mb-12">
-          <SectionLabel>How it works</SectionLabel>
-          <h2 className="mt-2 font-serif text-4xl md:text-5xl font-medium tracking-tight">Job hunting, minus the busywork</h2>
-          <p className="mt-4 text-lg text-ink/75 leading-relaxed">You bring the ambition. We handle the copy-paste, the rewording and the second-guessing.</p>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6">
-          <FeatureCard
-            spot="/brand/spot/resume.svg"
-            eyebrow="Tailor · 3 free every month"
-            title="A resume made for every job"
-            body="Paste a job post. About a minute later, you have a resume that speaks its language, without rewriting a thing yourself."
-            highlight
-            className="md:col-span-2"
-          />
-          <FeatureCard
-            spot="/brand/spot/search.svg"
-            eyebrow="Find"
-            title="Jobs worth your time"
-            body="Tell us what you're after and where. We'll pull in fresh listings that fit."
-          />
-          <FeatureCard
-            spot="/brand/spot/chat-bubble.svg"
-            eyebrow="Reply"
-            title="Answers that sound like you"
-            body="Save your real wins once. We'll turn them into application answers in your own voice."
-          />
-          <FeatureCard
-            spot="/brand/spot/stars.svg"
-            eyebrow="Benchmark"
-            title="Know what to ask for"
-            body="See what your role pays in your city before the salary question comes up."
-          />
-          <FeatureCard
-            spot="/brand/spot/rocket.svg"
-            eyebrow="Coach"
-            title="A real person in your corner"
-            body="Book a coach for interview prep or a second pair of eyes on your resume."
-          />
-        </div>
+    <section id="how-it-works" className="scroll-mt-16">
+      <div className="container mx-auto px-6 pt-20 md:pt-24 pb-6 text-center max-w-3xl">
+        <SectionLabel>How it works</SectionLabel>
+        <h2 className="mt-3 font-serif text-4xl md:text-6xl font-medium tracking-tight leading-[1.05]">
+          Five steps from search to <em className="text-[var(--sun)]">hired</em>
+        </h2>
+        <p className="mt-4 text-lg text-ink/75 leading-relaxed max-w-xl mx-auto">
+          Here's where Launchpad does the heavy lifting at every stage of your job hunt.
+        </p>
       </div>
+      <ol className="container mx-auto max-w-5xl px-6 pt-6 pb-16 flex flex-col gap-12 md:gap-14 dashed-path">
+        {steps.map((step, i) => (
+          <li
+            key={step.label}
+            className={`flex flex-col items-center gap-6 md:gap-12 ${i % 2 ? "md:flex-row-reverse" : "md:flex-row"}`}
+          >
+            <div
+              className={`lift w-full md:flex-1 min-w-0 grid place-items-center rounded-3xl border-[2.5px] border-ink p-7 shadow-[5px_5px_0_0_var(--ink)] hover:rotate-[-2deg] ${step.artBg}`}
+            >
+              <img
+                src={step.img}
+                alt={step.alt}
+                width="240"
+                height="240"
+                loading="lazy"
+                className={`max-w-full h-auto animate-bob ${step.imgClass}`}
+                style={{ animationDelay: `${i * 0.4}s` }}
+              />
+            </div>
+            <div className="w-full md:flex-1 min-w-0 bg-cream py-2">
+              <p
+                className={`inline-block rounded-full border-2 border-ink px-3 py-0.5 text-[13px] font-bold ${step.pill}`}
+              >
+                {step.label}
+              </p>
+              <h3 className="mt-3 font-serif text-3xl md:text-[38px] font-medium leading-[1.1] tracking-tight">
+                {step.title}
+              </h3>
+              <p className="mt-2.5 text-[17px] leading-relaxed text-ink/75">{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
 
-function Showcase() {
+const moreTools = [
+  {
+    title: "Resume builder",
+    body: "Start from a clean template and download a polished PDF.",
+    img: "/brand/spot/resume.svg",
+    bg: "bg-[#cfe9ef]",
+    w: "w-[52px]",
+    premium: false,
+  },
+  {
+    title: "Memory bank",
+    body: "Save your real wins once. Reuse them in every answer.",
+    img: "/brand/spot/chat-bubble.svg",
+    bg: "bg-[#f9dde3]",
+    w: "w-[60px]",
+    premium: true,
+  },
+  {
+    title: "Salary estimator",
+    body: "Realistic ranges by role, city and experience.",
+    img: "/brand/spot/stars.svg",
+    bg: "bg-[#fff0c2]",
+    w: "w-[60px]",
+    premium: true,
+  },
+  {
+    title: "Career coaches",
+    body: "Book 1:1 help for interview prep and resume reviews.",
+    img: "/brand/spot/rocket.svg",
+    bg: "bg-[#d8f5ea]",
+    w: "w-[48px]",
+    premium: false,
+  },
+];
+
+function OnePlace() {
   return (
-    <section className="bg-[var(--deep-space)] text-cream border-y-2 border-ink">
-      <div className="container mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
-        <div className="relative grid place-items-center order-2 md:order-1">
-          <div className="absolute inset-0 m-auto size-[300px] rounded-full bg-[var(--butter)]" aria-hidden />
-          <img src="/brand/mascot/astro-laptop.svg" alt="Astro typing on a laptop" width="340" height="340" className="relative w-[340px] h-auto animate-bob" />
-        </div>
-        <div className="order-1 md:order-2">
-          <SectionLabel className="text-cream/70">Why Launchpad</SectionLabel>
-          <h2 className="mt-2 font-serif text-4xl md:text-5xl font-medium tracking-tight">Built for the messy middle of the job hunt</h2>
-          <ul className="mt-6 space-y-3 text-cream/85 text-[1.05rem]">
-            {[
-              "Stop tweaking the same resume at midnight",
-              "Stop ghosting promising listings because you're tired",
-              "Stop sending applications that sound like everyone else",
-            ].map((t) => (
-              <li key={t} className="flex gap-3"><Check className="size-5 text-[var(--mint)] mt-0.5 shrink-0" aria-hidden />{t}</li>
-            ))}
-          </ul>
-          <Button asChild size="lg" className="mt-8 bg-[var(--sun)] text-cream border-2 border-ink shadow-[var(--shadow-card)]">
-            <Link to="/signup">Try it free <ArrowRight className="size-4" /></Link>
-          </Button>
+    <section className="border-t-2 border-ink bg-[linear-gradient(115deg,var(--cream)_0%,#fde9cf_30%,#f3e6e4_55%,#cfe9ef_100%)]">
+      <div className="container mx-auto px-6 py-20 md:py-24">
+        <SectionLabel className="text-center text-ink/60">And there's more</SectionLabel>
+        <h2 className="mt-3 text-center font-serif text-4xl md:text-5xl font-medium tracking-tight">
+          Everything for the hunt, <em className="text-[#c4321a]">in one place</em>
+        </h2>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {moreTools.map((t) => (
+            <article
+              key={t.title}
+              className="lift relative rounded-[28px] border-2 border-ink bg-white p-7 text-center hover:shadow-[0_8px_0_-2px_var(--ink)]"
+            >
+              {t.premium && (
+                <span className="absolute right-4 top-4 rounded-full border-[1.5px] border-ink bg-[var(--butter)] px-2 py-0.5 text-[11px] font-bold">
+                  Premium
+                </span>
+              )}
+              <div
+                className={`mx-auto grid size-[92px] place-items-center rounded-full border-2 border-ink ${t.bg}`}
+              >
+                <img
+                  src={t.img}
+                  alt=""
+                  width="60"
+                  height="60"
+                  loading="lazy"
+                  className={`h-auto ${t.w}`}
+                />
+              </div>
+              <h3 className="mt-5 font-serif text-2xl font-medium">{t.title}</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-ink/75">{t.body}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -228,33 +332,72 @@ function Showcase() {
 
 function PricingTeaser() {
   return (
-    <section className="container mx-auto px-6 py-20">
-      <div className="text-center max-w-xl mx-auto mb-12">
-        <SectionLabel>Pricing</SectionLabel>
-        <h2 className="mt-2 font-serif text-4xl md:text-5xl font-medium tracking-tight">Free forever. Premium when you're ready.</h2>
-        <p className="mt-4 text-ink/75">The free plan never expires and never asks for a card. Premium comes with a 3-day free trial.</p>
-      </div>
-      <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <div className="brand-card p-8">
-          <p className="text-sm font-medium">Free</p>
-          <p className="font-serif text-4xl font-medium mt-1 tabular-nums">$0<span className="text-base font-sans text-ink/60 font-normal">/forever</span></p>
-          <p className="mt-1 text-sm text-ink/60">No card needed, ever</p>
-          <ul className="mt-6 space-y-2 text-sm">
-            {["3 tailored resumes every month", "Search fresh job listings", "Save every job you like", "Browse the coach marketplace"].map((f) => (
-              <li key={f} className="flex gap-2"><Check className="size-4 text-ink/60 mt-0.5 shrink-0" aria-hidden />{f}</li>
-            ))}
-          </ul>
+    <section className="bg-[var(--butter)] border-y-2 border-ink">
+      <div className="container mx-auto px-6 py-20 md:py-24">
+        <div className="text-center max-w-xl mx-auto mb-12">
+          <SectionLabel>Pricing</SectionLabel>
+          <h2 className="mt-3 font-serif text-4xl md:text-5xl font-medium tracking-tight">
+            Pick your <em className="text-[#c4321a]">fuel</em>
+          </h2>
+          <p className="mt-4 text-ink/75">
+            The free plan never expires and never asks for a card. Premium comes with a 3-day free
+            trial.
+          </p>
         </div>
-        <div className="brand-card p-8 bg-[var(--butter)]">
-          <p className="text-sm font-medium">Premium</p>
-          <p className="font-serif text-4xl font-medium mt-1 tabular-nums">$19<span className="text-base font-sans text-ink/70 font-normal">/month</span></p>
-          <p className="mt-1 text-sm text-ink/70">Free for your first 3 days. Cancel before then and you pay nothing.</p>
-          <ul className="mt-6 space-y-2 text-sm">
-            {["Everything in Free", "Unlimited tailored resumes", "Application answers in your voice", "Career memory bank", "Salary estimator", "Priority job refresh"].map((f) => (
-              <li key={f} className="flex gap-2"><Check className="size-4 text-ink mt-0.5 shrink-0" aria-hidden />{f}</li>
-            ))}
-          </ul>
-          <Button asChild className="mt-6 w-full" size="lg"><Link to="/signup">Start 3-day free trial</Link></Button>
+        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div className="lift rounded-[var(--radius)] border-2 border-ink bg-cream p-8 shadow-[var(--shadow-card)]">
+            <p className="text-sm font-semibold">Free</p>
+            <p className="font-serif text-5xl font-medium mt-1 tabular-nums">
+              $0<span className="ml-1 text-base font-sans text-ink/60 font-normal">forever</span>
+            </p>
+            <p className="mt-1 text-sm text-ink/60">No card needed, ever</p>
+            <ul className="mt-6 space-y-2 text-[15px]">
+              {[
+                "3 tailored resumes every month",
+                "Search fresh job listings",
+                "Save every job you like",
+                "Browse the coach marketplace",
+              ].map((f) => (
+                <li key={f} className="flex gap-2">
+                  <Check className="size-4 text-ink/60 mt-1 shrink-0" aria-hidden />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <Link
+              to="/signup"
+              className="pop-btn mt-6 flex w-full justify-center rounded-xl border-2 border-ink bg-white px-6 py-3 font-semibold shadow-[var(--shadow-card-sm)]"
+            >
+              Start free
+            </Link>
+          </div>
+          <div className="lift rounded-[var(--radius)] border-2 border-ink bg-[var(--deep-space)] p-8 text-cream shadow-[var(--shadow-card)]">
+            <p className="text-sm font-semibold text-[var(--butter)]">Premium</p>
+            <p className="font-serif text-5xl font-medium mt-1 tabular-nums">
+              $19<span className="ml-1 text-base font-sans text-cream/75 font-normal">a month</span>
+            </p>
+            <p className="mt-1 text-sm text-cream/75">
+              Free for your first 3 days. Cancel before then and you pay nothing.
+            </p>
+            <ul className="mt-6 space-y-2 text-[15px]">
+              {[
+                "Everything in Free",
+                "Unlimited tailored resumes",
+                "Application answers in your voice",
+                "Career memory bank",
+                "Salary estimator",
+                "Priority job refresh",
+              ].map((f) => (
+                <li key={f} className="flex gap-2">
+                  <Check className="size-4 text-[var(--mint)] mt-1 shrink-0" aria-hidden />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <Link to="/signup" className={`${sunButton} mt-6 w-full`}>
+              Start 3-day free trial
+            </Link>
+          </div>
         </div>
       </div>
     </section>
@@ -263,14 +406,24 @@ function PricingTeaser() {
 
 function CTA() {
   return (
-    <section className="container mx-auto px-6 pb-24">
-      <div className="brand-card p-12 text-center bg-[var(--bloom)]">
-        <h2 className="font-serif text-4xl md:text-5xl font-medium tracking-tight max-w-xl mx-auto">Ready when you are</h2>
-        <p className="mt-3 text-ink/75 max-w-md mx-auto">Setup takes about two minutes. Astro will be waiting.</p>
-        <Button asChild size="lg" className="mt-8 shadow-[var(--shadow-card)]">
-          <Link to="/signup">Create your account <ArrowRight className="size-4" /></Link>
-        </Button>
-      </div>
+    <section className="bg-stars bg-[var(--deep-space)] text-cream text-center px-6 py-20 md:py-24">
+      <img
+        src="/brand/spot/rocket.svg"
+        alt=""
+        width="110"
+        height="146"
+        loading="lazy"
+        className="mx-auto w-[110px] h-auto animate-bob"
+      />
+      <h2 className="mt-5 font-serif text-4xl md:text-6xl font-medium tracking-tight">
+        T-minus <em className="text-[var(--butter)]">two minutes</em>
+      </h2>
+      <p className="mt-3 text-lg text-cream/85 max-w-md mx-auto">
+        That's how long setup takes. Astro will be waiting.
+      </p>
+      <Link to="/signup" className={`${sunButton} mt-8`}>
+        Create your account <ArrowRight className="size-4" />
+      </Link>
     </section>
   );
 }
@@ -283,8 +436,12 @@ function Footer() {
           <BrandLogo size={22} className="text-ink align-middle" /> · © {new Date().getFullYear()}
         </p>
         <div className="flex gap-6">
-          <Link to="/pricing" className={navLink}>Pricing</Link>
-          <Link to="/login" className={navLink}>Sign in</Link>
+          <Link to="/pricing" className={navLink}>
+            Pricing
+          </Link>
+          <Link to="/login" className={navLink}>
+            Sign in
+          </Link>
         </div>
       </div>
     </footer>
@@ -297,8 +454,8 @@ function Landing() {
       <Nav />
       <main>
         <Hero />
-        <Features />
-        <Showcase />
+        <HowItWorks />
+        <OnePlace />
         <PricingTeaser />
         <CTA />
       </main>
