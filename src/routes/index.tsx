@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { Logo as BrandLogo } from "@/components/Logo";
 import { ArrowRight, Check } from "lucide-react";
 import type React from "react";
 
@@ -18,8 +19,8 @@ export const Route = createFileRoute("/")({
 
 function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 font-serif font-medium text-xl tracking-tight">
-      Launchpad
+    <Link to="/" aria-label="Launchpad home" className="text-xl">
+      <BrandLogo size={34} />
     </Link>
   );
 }
@@ -275,7 +276,7 @@ function Footer() {
     <footer className="border-t-2 border-ink bg-cream">
       <div className="container mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
         <p className="text-ink/60">
-          <span className="font-serif font-medium text-ink">Launchpad</span> · © {new Date().getFullYear()}
+          <BrandLogo size={22} className="text-ink align-middle" /> · © {new Date().getFullYear()}
         </p>
         <div className="flex gap-6">
           <Link to="/pricing" className={navLink}>Pricing</Link>

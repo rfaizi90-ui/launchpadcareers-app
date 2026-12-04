@@ -1,5 +1,6 @@
 import { createFileRoute, redirect, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { LogoMark } from "@/components/Logo";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { authStore } from "@/lib/auth-store";
@@ -105,7 +106,7 @@ function AdminPortal() {
       <header className="border-b border-border">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center justify-center size-9 rounded-lg bg-primary text-primary-foreground font-bold">A</span>
+            <LogoMark size={36} />
             <div>
               <h1 className="font-semibold">Launchpad Admin</h1>
               <p className="text-xs text-muted-foreground">Internal dashboard</p>

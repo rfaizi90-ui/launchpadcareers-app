@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/Logo";
 import { Loader2, Check, AlertTriangle } from "lucide-react";
 
 export const Route = createFileRoute("/unsubscribe")({
@@ -48,7 +49,7 @@ function UnsubscribePage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <div className="max-w-md w-full text-center rounded-2xl border border-border p-8" style={{ background: "var(--gradient-card, #FFFCF5)" }}>
-        <div className="text-2xl font-semibold mb-2">Launchpad</div>
+        <div className="text-2xl mb-6 flex justify-center"><Logo size={36} /></div>
         {state === "loading" && <p className="text-muted-foreground"><Loader2 className="size-5 animate-spin inline" /> Checking your link…</p>}
         {state === "ready" && (
           <>

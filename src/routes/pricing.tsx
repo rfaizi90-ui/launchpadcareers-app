@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/Logo";
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { authStore } from "@/lib/auth-store";
@@ -38,8 +39,8 @@ function Pricing() {
       <PaymentTestModeBanner />
       <header className="border-b-2 border-ink bg-cream">
         <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold">
-            Launchpad
+          <Link to="/" aria-label="Launchpad home" className="text-xl">
+            <Logo size={34} />
           </Link>
           <Button asChild size="sm"><Link to="/signup">Get started</Link></Button>
         </div>
