@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { GoogleButton, OrDivider } from "@/components/GoogleButton";
+import { Logo } from "@/components/Logo";
 
 function sanitizeNext(next: unknown): string | undefined {
   if (typeof next !== "string" || !next.startsWith("/") || next.startsWith("//")) return undefined;
@@ -82,15 +83,20 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
   return (
     <div className="min-h-screen bg-cream grid md:grid-cols-2">
       <div className="hidden md:flex flex-col justify-between p-12 bg-[var(--deep-space)] text-cream relative overflow-hidden border-r-2 border-ink">
-        <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold relative z-10">
-          Launchpad
+        <Link to="/" aria-label="Launchpad home" className="text-xl relative z-10 w-fit">
+          <Logo size={34} />
         </Link>
         <img src="/brand/mascot/astro-floating.svg" alt="" className="absolute right-0 top-8 w-[360px] opacity-95 animate-bob" aria-hidden />
       </div>
       <div className="flex items-center justify-center p-8">
         <div className="w-full max-w-sm">
-          <h1 className="font-serif text-3xl font-semibold tracking-tight">{title}</h1>
-          {subtitle && <p className="text-sm text-muted-foreground mt-1 mb-8">{subtitle}</p>}
+          <Link to="/" aria-label="Launchpad home" className="md:hidden inline-flex mb-8 text-xl">
+            <Logo size={34} />
+          </Link>
+          <div className="mb-8">
+            <h1 className="font-serif text-3xl font-semibold tracking-tight">{title}</h1>
+            {subtitle && <p className="text-sm text-muted-foreground mt-1">{subtitle}</p>}
+          </div>
           {children}
         </div>
       </div>
