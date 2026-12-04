@@ -55,7 +55,7 @@ function TailoredResumePreview() {
           <p className="text-xs text-ink/60">Tailored for</p>
           <p className="mt-1 text-sm font-medium">Product Designer · Northwind</p>
         </div>
-        <span className="text-xs font-mono tabular-nums text-ink/60">94% match</span>
+        <span className="text-xs font-mono tabular-nums text-ink/60">3 keywords added</span>
       </div>
       <ul className="mt-4 flex flex-wrap gap-2">
         {keywords.map((k) => (
@@ -94,7 +94,7 @@ function Hero() {
               <Link to="/pricing">See pricing</Link>
             </Button>
           </div>
-          <p className="mt-4 text-sm text-ink/60">Free plan, no credit card. Premium comes with a 3-day free trial</p>
+          <p className="mt-4 text-sm text-ink/60">Free forever, no card needed. Want more? Try Premium free for 3 days.</p>
         </div>
 
         <div className="relative grid place-items-center">
@@ -155,40 +155,41 @@ function Features() {
       <div className="container mx-auto px-6 py-20">
         <div className="max-w-2xl mb-12">
           <SectionLabel>How it works</SectionLabel>
-          <h2 className="mt-2 font-serif text-4xl md:text-5xl font-medium tracking-tight">Five tools, one calmer job search</h2>
+          <h2 className="mt-2 font-serif text-4xl md:text-5xl font-medium tracking-tight">Job hunting, minus the busywork</h2>
+          <p className="mt-4 text-lg text-ink/75 leading-relaxed">You bring the ambition. We handle the copy-paste, the rewording and the second-guessing.</p>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           <FeatureCard
             spot="/brand/spot/resume.svg"
-            eyebrow="Tailor · always free"
-            title="A fresh resume for every job"
-            body="Paste a listing and get a sharper resume in about a minute: reordered bullets, the listing's keywords worked in, a tighter summary. Others charge $20+/mo for this. We never will."
+            eyebrow="Tailor · 3 free every month"
+            title="A resume made for every job"
+            body="Paste a job post. About a minute later, you have a resume that speaks its language, without rewriting a thing yourself."
             highlight
             className="md:col-span-2"
           />
           <FeatureCard
             spot="/brand/spot/search.svg"
             eyebrow="Find"
-            title="Jobs that actually fit"
-            body="Tell us what you're after. We pull fresh listings, score every one for fit, and send a digest of the best matches."
+            title="Jobs worth your time"
+            body="Tell us what you're after and where. We'll pull in fresh listings that fit."
           />
           <FeatureCard
             spot="/brand/spot/chat-bubble.svg"
             eyebrow="Reply"
-            title="Replies that sound like you"
-            body="Build a memory bank of real wins. Launchpad uses it to draft 150–250 word answers that read like a thoughtful human wrote them."
+            title="Answers that sound like you"
+            body="Save your real wins once. We'll turn them into application answers in your own voice."
           />
           <FeatureCard
             spot="/brand/spot/stars.svg"
             eyebrow="Benchmark"
-            title="Know your number"
-            body="Estimate realistic salary ranges by role, location and experience, so you walk into negotiations with data instead of guesses."
+            title="Know what to ask for"
+            body="See what your role pays in your city before the salary question comes up."
           />
           <FeatureCard
             spot="/brand/spot/rocket.svg"
             eyebrow="Coach"
-            title="1:1 help when you need it"
-            body="Browse vetted coaches for interview prep, resume reviews and career guidance. Book a session in minutes."
+            title="A real person in your corner"
+            body="Book a coach for interview prep or a second pair of eyes on your resume."
           />
         </div>
       </div>
@@ -230,14 +231,16 @@ function PricingTeaser() {
     <section className="container mx-auto px-6 py-20">
       <div className="text-center max-w-xl mx-auto mb-12">
         <SectionLabel>Pricing</SectionLabel>
-        <h2 className="mt-2 font-serif text-4xl md:text-5xl font-medium tracking-tight">Free to start, worth it to stay</h2>
+        <h2 className="mt-2 font-serif text-4xl md:text-5xl font-medium tracking-tight">Free forever. Premium when you're ready.</h2>
+        <p className="mt-4 text-ink/75">The free plan never expires and never asks for a card. Premium comes with a 3-day free trial.</p>
       </div>
       <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
         <div className="brand-card p-8">
           <p className="text-sm font-medium">Free</p>
           <p className="font-serif text-4xl font-medium mt-1 tabular-nums">$0<span className="text-base font-sans text-ink/60 font-normal">/forever</span></p>
+          <p className="mt-1 text-sm text-ink/60">No card needed, ever</p>
           <ul className="mt-6 space-y-2 text-sm">
-            {["Job search with AI scoring", "Daily, weekly or monthly digest", "3 resume tailors per month", "Browse the coach marketplace"].map((f) => (
+            {["3 tailored resumes every month", "Search fresh job listings", "Save every job you like", "Browse the coach marketplace"].map((f) => (
               <li key={f} className="flex gap-2"><Check className="size-4 text-ink/60 mt-0.5 shrink-0" aria-hidden />{f}</li>
             ))}
           </ul>
@@ -245,8 +248,9 @@ function PricingTeaser() {
         <div className="brand-card p-8 bg-[var(--butter)]">
           <p className="text-sm font-medium">Premium</p>
           <p className="font-serif text-4xl font-medium mt-1 tabular-nums">$19<span className="text-base font-sans text-ink/70 font-normal">/month</span></p>
+          <p className="mt-1 text-sm text-ink/70">Free for your first 3 days. Cancel before then and you pay nothing.</p>
           <ul className="mt-6 space-y-2 text-sm">
-            {["3-day free trial", "Everything in Free", "Unlimited resume tailoring", "AI application replies", "Career memory bank", "Salary estimator", "Priority job refresh"].map((f) => (
+            {["Everything in Free", "Unlimited tailored resumes", "Application answers in your voice", "Career memory bank", "Salary estimator", "Priority job refresh"].map((f) => (
               <li key={f} className="flex gap-2"><Check className="size-4 text-ink mt-0.5 shrink-0" aria-hidden />{f}</li>
             ))}
           </ul>

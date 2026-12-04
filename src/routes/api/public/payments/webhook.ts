@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { type StripeEnv, verifyWebhook } from "@/lib/stripe.server";
+import { captureServerEvent } from "@/lib/analytics/posthog.server";
 
 let _supabase: ReturnType<typeof createClient<Database>> | null = null;
 function getSupabase() {
@@ -12,6 +13,31 @@ function getSupabase() {
     );
   }
   return _supabase;
+}
+
+/** Funnel events for PostHog. Never throws: analytics must not fail the webhook. */
+async function trackSubscriptionFunnel(subscription: any, env: StripeEnv, previousStatus?: string) {
+  const userId = subscription.metadata?.userId;
+  if (!userId) return;
+  const props = {
+    environment: env,
+    stripe_subscription_id: subscription.id,
+    plan: subscription.items?.data?.[0]?.price?.lookup_key ?? null,
+    value: (subscription.items?.data?.[0]?.price?.unit_amount ?? 0) / 100,
+    currency: subscription.currency ?? "usd",
+  };
+  try {
+    if (previousStatus === undefined) {
+      // New subscription: trialing = trial started; active = paid straight away.
+      if (subscription.status === "trialing") await captureServerEvent(userId, "trial_started", props);
+      else if (subscription.status === "active") await captureServerEvent(userId, "subscription_paid", { ...props, first_payment: true });
+    } else if (previousStatus === "trialing" && subscription.status === "active") {
+      // Trial converted: Stripe charged the first month.
+      await captureServerEvent(userId, "subscription_paid", { ...props, first_payment: true, from_trial: true });
+    }
+  } catch (e) {
+    console.error("[analytics] subscription funnel event failed", e);
+  }
 }
 
 async function handleSubscriptionCreated(subscription: any, env: StripeEnv) {
@@ -46,9 +72,10 @@ async function handleSubscriptionCreated(subscription: any, env: StripeEnv) {
   );
 
   await syncProfileTier(userId, subscription.status, periodEnd);
+  await trackSubscriptionFunnel(subscription, env);
 }
 
-async function handleSubscriptionUpdated(subscription: any, env: StripeEnv) {
+async function handleSubscriptionUpdated(subscription: any, env: StripeEnv, previousAttributes?: any) {
   const item = subscription.items?.data?.[0];
   const priceId = item?.price?.lookup_key
     || item?.price?.metadata?.lovable_external_id
@@ -73,6 +100,9 @@ async function handleSubscriptionUpdated(subscription: any, env: StripeEnv) {
 
   const userId = subscription.metadata?.userId;
   if (userId) await syncProfileTier(userId, subscription.status, periodEnd);
+  if (typeof previousAttributes?.status === "string") {
+    await trackSubscriptionFunnel(subscription, env, previousAttributes.status);
+  }
 }
 
 async function handleSubscriptionDeleted(subscription: any, env: StripeEnv) {
@@ -110,7 +140,7 @@ async function handleWebhook(req: Request, env: StripeEnv) {
       await handleSubscriptionCreated(event.data.object, env);
       break;
     case "customer.subscription.updated":
-      await handleSubscriptionUpdated(event.data.object, env);
+      await handleSubscriptionUpdated(event.data.object, env, (event.data as any).previous_attributes);
       break;
     case "customer.subscription.deleted":
       await handleSubscriptionDeleted(event.data.object, env);

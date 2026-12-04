@@ -12,6 +12,7 @@ import { useEffect } from "react";
 
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
+import { AnalyticsBridge } from "@/components/AnalyticsBridge";
 
 function NotFoundComponent() {
   return (
@@ -221,6 +222,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AnalyticsBridge />
       <Outlet />
       <Toaster position="top-right" theme="light" />
     </QueryClientProvider>
