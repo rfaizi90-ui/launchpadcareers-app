@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Briefcase, FileText, MessageSquareQuote, BookHeart, LogOut, User, DollarSign, Menu, Store, Handshake } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Logo } from "@/components/Logo";
+import { Logo, LogoMark } from "@/components/Logo";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { useEffect, useState } from "react";
@@ -113,6 +113,9 @@ export function MobileTopBar() {
           <SidebarContent onNavigate={() => setOpen(false)} />
         </SheetContent>
       </Sheet>
+      <Link to="/dashboard/jobs" aria-label="Launchpad home" className="flex-none">
+        <LogoMark size={28} />
+      </Link>
       <div className="flex items-center gap-2 font-serif font-medium">
         {current?.label || "Launchpad"}
       </div>
