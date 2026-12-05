@@ -13,9 +13,9 @@ export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
       { title: "Pricing — Launchpad" },
-      { name: "description", content: "Free for the basics. $19/month for the full Launchpad toolkit." },
+      { name: "description", content: "Free forever, no card needed. Premium is $19 a month with a 3-day free trial." },
       { property: "og:title", content: "Pricing — Launchpad" },
-      { property: "og:description", content: "Free to start. $19/month unlocks unlimited resume tailoring, AI replies, and more." },
+      { property: "og:description", content: "Free forever, no card needed. Premium adds unlimited tailored resumes and application answers in your voice." },
     ],
     links: [{ rel: "canonical", href: "/pricing" }],
   }),
