@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { authStore } from "@/lib/auth-store";
+import { track, trackConversion } from "@/lib/analytics/client";
 import { useServerFn } from "@tanstack/react-start";
 import { tailorResume, parseResumeText, extractMilestones } from "@/lib/resume.functions";
 import { Button } from "@/components/ui/button";
@@ -196,6 +197,7 @@ function ResumeCard({ r, isBase, onEdit, onDeleted }: {
       const { downloadResumePdf } = await import("@/components/ResumePDF");
       await downloadResumePdf(data, cardTemplate, `${(r.label || data.name || "resume").replace(/\s+/g, "_")}.pdf`);
       toast.success("Download started");
+      trackConversion("resume_pdf_downloaded", { template: cardTemplate, resume_type: r.resume_type });
     } catch (e: any) { toast.error(e.message || "Download failed"); }
     finally { setDownloading(false); }
   };
@@ -324,6 +326,7 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
       const { downloadResumePdf } = await import("@/components/ResumePDF");
       await downloadResumePdf(data, template, `${(data.name || "resume").replace(/\s+/g, "_")}.pdf`);
       toast.success("Download started");
+      trackConversion("resume_pdf_downloaded", { template, resume_type: loadedRow?.resume_type ?? "base" });
     } catch (e: any) { toast.error(e.message || "Download failed"); }
     finally { setDownloading(false); }
   };
@@ -356,6 +359,7 @@ function BaseResumeView({ resumeId, onSaved }: { resumeId: string | null; onSave
             user_id: user.id, label, content, is_base: true, resume_type: "base",
           }).select("id").single();
           if (error) throw error;
+          track("resume_created", { resume_type: "base", template });
           await onSaved(inserted?.id);
         }
       }
@@ -530,6 +534,7 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
         company_name: company, job_title: jobTitle,
       }).select().single();
       if (error) throw error;
+      track("resume_created", { resume_type: "tailored", template });
       setSavedRow(row as ResumeRow);
       await onDone();
       setStep(3);
@@ -544,6 +549,7 @@ function TailorView({ baseResume, onDone, onGoLibrary }: {
       const { downloadResumePdf } = await import("@/components/ResumePDF");
       await downloadResumePdf(tailoredData, template, `${makeTailoredLabel(company, jobTitle).replace(/\s+/g, "_")}.pdf`);
       toast.success("Download started");
+      trackConversion("resume_pdf_downloaded", { template, resume_type: "tailored" });
     } catch (e: any) { toast.error(e.message); }
   };
 
