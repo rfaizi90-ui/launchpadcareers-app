@@ -176,7 +176,7 @@ function StartPage() {
                   className={`flex flex-col items-center gap-6 md:gap-12 ${i % 2 ? "md:flex-row-reverse" : "md:flex-row"}`}
                 >
                   <div
-                    className={`lift w-full md:flex-1 min-w-0 aspect-[4/3] grid place-items-center overflow-hidden rounded-3xl border-[2.5px] border-ink shadow-[5px_5px_0_0_var(--ink)] ${style.artBg}`}
+                    className={`lift w-full md:flex-1 min-w-0 min-h-[300px] py-6 md:py-0 md:min-h-0 md:aspect-[4/3] grid place-items-center overflow-hidden rounded-3xl border-[2.5px] border-ink shadow-[5px_5px_0_0_var(--ink)] ${style.artBg}`}
                   >
                     {step.image ? (
                       <img
@@ -254,7 +254,7 @@ function StartPage() {
 
 function PreviewFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-[84%] h-[80%] rounded-xl border-2 border-ink bg-white p-5 text-left text-[11px] sm:text-[13px] leading-snug flex flex-col gap-2 shadow-[var(--shadow-card-sm)]">
+    <div className="w-[88%] md:w-[84%] md:h-[80%] rounded-xl border-2 border-ink bg-white p-5 text-left text-[11px] sm:text-[13px] leading-snug flex flex-col gap-2 shadow-[var(--shadow-card-sm)]">
       {children}
     </div>
   );
