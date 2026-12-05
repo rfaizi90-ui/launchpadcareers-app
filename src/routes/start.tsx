@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Download, FileText, Sparkles } from "lucide-react";
 import type React from "react";
-import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import {
   Accordion,
@@ -79,10 +78,33 @@ const FAQ: { q: string; a: string }[] = [
   },
 ];
 
+const sunButton =
+  "pop-btn inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink bg-[var(--sun)] px-7 py-4 text-lg font-semibold text-ink shadow-[var(--shadow-card)]";
+
+const STEP_STYLES = [
+  { pill: "bg-[var(--butter)]", artBg: "bg-[var(--sky)]" },
+  { pill: "bg-[var(--mint)]", artBg: "bg-[var(--butter)]" },
+  { pill: "bg-[var(--sky)]", artBg: "bg-[var(--bloom)]" },
+];
+
+function SectionLabel({
+  children,
+  className = "text-ink/60",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <p className={`font-mono text-xs font-semibold uppercase tracking-[0.12em] ${className}`}>
+      {children}
+    </p>
+  );
+}
+
 function StartPage() {
   return (
     <div className="min-h-screen bg-cream text-ink">
-      <header className="border-b-2 border-ink bg-cream">
+      <header className="bg-[var(--deep-space)] text-cream border-b-2 border-ink">
         <div className="container mx-auto px-6 h-16 flex items-center">
           <Link to="/" aria-label="Launchpad home" className="text-xl">
             <Logo size={34} />
@@ -91,76 +113,135 @@ function StartPage() {
       </header>
 
       <main>
-        <section className="container mx-auto px-6 pt-14 pb-16 md:pt-20 text-center">
-          <h1 className="font-serif text-5xl md:text-6xl font-medium tracking-tight leading-[1.05] max-w-3xl mx-auto">
-            Tailor your resume to any job in <span className="mark-hl">60 seconds</span>
-          </h1>
-          <p className="mt-6 text-lg text-ink/75 max-w-xl mx-auto leading-relaxed">
-            Paste a job post and get a resume that speaks its language. No rewriting, no guesswork.
-          </p>
-          <Button
-            asChild
-            size="lg"
-            className="mt-8 shadow-[var(--shadow-card)] transition-[transform,background-color] active:translate-y-px"
-          >
-            <Link to="/signup">
-              Start free <ArrowRight className="size-4" />
-            </Link>
-          </Button>
-          <p className="mt-4 text-sm text-ink/60">Free forever, no card needed.</p>
-        </section>
+        <section className="bg-stars relative overflow-hidden bg-[var(--deep-space)] text-cream border-b-2 border-ink">
+          <div className="container mx-auto px-6 pt-12 pb-20 md:pt-16 md:pb-24 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <p className="inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-[var(--butter)] px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.12em] text-[var(--butter)]">
+                <span
+                  className="size-2 rounded-full bg-[var(--mint)] animate-twinkle"
+                  aria-hidden
+                />
+                Free resume tailor
+              </p>
+              <h1 className="mt-5 font-serif text-5xl sm:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.02]">
+                Tailor your resume to any job in <em className="text-[var(--sun)]">60 seconds</em>
+              </h1>
+              <p className="mt-6 text-lg text-cream/85 max-w-lg leading-relaxed">
+                Paste a job post and get a resume that speaks its language. No rewriting, no
+                guesswork.
+              </p>
+              <Link to="/signup" className={`${sunButton} mt-8`}>
+                Start free <ArrowRight className="size-5" />
+              </Link>
+              <p className="mt-4 text-sm text-cream/70">Free forever, no card needed.</p>
+            </div>
 
-        <section className="bg-[var(--butter)] border-y-2 border-ink">
-          <div className="container mx-auto px-6 py-16 grid gap-8 md:grid-cols-3">
-            {STEPS.map((step, i) => (
-              <figure key={step.title} className="flex flex-col">
-                <div className="brand-card overflow-hidden aspect-[4/3] grid place-items-center bg-cream">
-                  {step.image ? (
-                    <img
-                      src={step.image}
-                      alt={step.title}
-                      className="w-full h-full object-cover object-top"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <step.preview />
-                  )}
-                </div>
-                <figcaption className="mt-5">
-                  <p className="text-sm font-mono tabular-nums text-ink/60">Step {i + 1}</p>
-                  <h2 className="mt-1 font-serif text-2xl font-medium tracking-tight">
-                    {step.title}
-                  </h2>
-                  <p className="mt-2 text-ink/75 leading-relaxed">{step.body}</p>
-                </figcaption>
-              </figure>
-            ))}
+            <div className="relative grid place-items-center min-h-[340px] sm:min-h-[440px]">
+              <div
+                className="absolute size-[320px] sm:size-[420px] rounded-full border-2 border-dashed border-cream/45 animate-orbit"
+                aria-hidden
+              >
+                <span className="absolute -top-3.5 left-1/2 size-[26px] rounded-full border-[2.5px] border-ink bg-[var(--butter)]" />
+                <span className="absolute bottom-10 right-2.5 size-4 rounded-full border-[2.5px] border-ink bg-[var(--sky)]" />
+              </div>
+              <div
+                className="absolute size-[230px] sm:size-[300px] rounded-full border-[3px] border-ink bg-[var(--sun)]"
+                aria-hidden
+              />
+              <img
+                src="/brand/mascot/astro-resume.svg"
+                alt="Astro holding a freshly tailored resume"
+                width="320"
+                height="320"
+                fetchPriority="high"
+                className="relative w-[240px] sm:w-[320px] max-w-[90%] animate-bob"
+              />
+            </div>
           </div>
         </section>
 
-        <section className="container mx-auto px-6 py-16 max-w-2xl">
-          <h2 className="font-serif text-3xl md:text-4xl font-medium tracking-tight text-center">
-            Questions
-          </h2>
-          <Accordion type="single" collapsible className="mt-8">
-            {FAQ.map((item) => (
-              <AccordionItem key={item.q} value={item.q} className="border-ink/15">
-                <AccordionTrigger className="text-left text-base font-medium">
-                  {item.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-ink/75 leading-relaxed">
-                  {item.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+        <section>
+          <div className="container mx-auto px-6 pt-20 md:pt-24 pb-6 text-center max-w-3xl">
+            <SectionLabel>How it works</SectionLabel>
+            <h2 className="mt-3 font-serif text-4xl md:text-6xl font-medium tracking-tight leading-[1.05]">
+              Three steps, <em className="text-[var(--sun)]">one minute</em>
+            </h2>
+          </div>
+          <ol className="container mx-auto max-w-5xl px-6 pt-6 pb-20 flex flex-col gap-12 md:gap-14 dashed-path">
+            {STEPS.map((step, i) => {
+              const style = STEP_STYLES[i % STEP_STYLES.length];
+              return (
+                <li
+                  key={step.title}
+                  className={`flex flex-col items-center gap-6 md:gap-12 ${i % 2 ? "md:flex-row-reverse" : "md:flex-row"}`}
+                >
+                  <div
+                    className={`lift w-full md:flex-1 min-w-0 aspect-[4/3] grid place-items-center overflow-hidden rounded-3xl border-[2.5px] border-ink shadow-[5px_5px_0_0_var(--ink)] ${style.artBg}`}
+                  >
+                    {step.image ? (
+                      <img
+                        src={step.image}
+                        alt={step.title}
+                        className="w-full h-full object-cover object-top"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <step.preview />
+                    )}
+                  </div>
+                  <div className="w-full md:flex-1 min-w-0 bg-cream py-2">
+                    <p
+                      className={`inline-block rounded-full border-2 border-ink px-3 py-0.5 text-[13px] font-bold ${style.pill}`}
+                    >
+                      Step {i + 1}
+                    </p>
+                    <h3 className="mt-3 font-serif text-3xl md:text-[38px] font-medium leading-[1.1] tracking-tight">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2.5 text-[17px] leading-relaxed text-ink/75">{step.body}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        <section className="bg-[var(--butter)] border-y-2 border-ink">
+          <div className="container mx-auto px-6 py-20 max-w-2xl">
+            <SectionLabel className="text-center text-ink/60">Questions</SectionLabel>
+            <h2 className="mt-3 font-serif text-4xl md:text-5xl font-medium tracking-tight text-center">
+              Before you <em className="text-[#c4321a]">launch</em>
+            </h2>
+            <Accordion
+              type="single"
+              collapsible
+              className="mt-10 rounded-[var(--radius)] border-2 border-ink bg-cream px-6 shadow-[var(--shadow-card)]"
+            >
+              {FAQ.map((item, i) => (
+                <AccordionItem
+                  key={item.q}
+                  value={item.q}
+                  className={i === FAQ.length - 1 ? "border-b-0" : "border-ink/15"}
+                >
+                  <AccordionTrigger className="text-left font-serif text-xl font-medium">
+                    {item.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-[15px] text-ink/75 leading-relaxed">
+                    {item.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
         </section>
       </main>
 
-      <footer className="border-t-2 border-ink">
-        <div className="container mx-auto px-6 py-8 text-sm text-ink/60 flex flex-wrap gap-6 justify-between">
-          <span>Launchpad · © {new Date().getFullYear()}</span>
-          <Link to="/pricing" className="hover:text-[var(--sun)]">
+      <footer className="border-t-2 border-ink bg-cream">
+        <div className="container mx-auto px-6 py-10 flex flex-wrap items-center justify-between gap-4 text-sm text-ink/60">
+          <span>
+            <Logo size={22} className="text-ink align-middle" /> · © {new Date().getFullYear()}
+          </span>
+          <Link to="/pricing" className="transition-colors hover:text-[var(--sun)]">
             Pricing
           </Link>
         </div>
@@ -173,7 +254,7 @@ function StartPage() {
 
 function PreviewFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-[86%] h-[82%] rounded-lg border-2 border-ink bg-white p-4 text-left text-[11px] leading-snug flex flex-col gap-2 shadow-[var(--shadow-card-sm)]">
+    <div className="w-[84%] h-[80%] rounded-xl border-2 border-ink bg-white p-5 text-left text-[11px] sm:text-[13px] leading-snug flex flex-col gap-2 shadow-[var(--shadow-card-sm)]">
       {children}
     </div>
   );

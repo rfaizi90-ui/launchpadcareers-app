@@ -63,7 +63,7 @@ function Pricing() {
           </div>
         ) : (
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <Tier name="Free" price="$0" cadence="forever" note="No card needed, ever." features={["3 tailored resumes every month", "Search fresh job listings", "Save unlimited jobs", "Browse the coach marketplace"]} cta="Start free" />
+            <Tier name="Free" price="$0" cadence="forever" note="No card needed, ever." features={["3 tailored resumes every month", "Search fresh job listings", "Save every job you like", "Browse the coach marketplace"]} cta="Start free" />
             <Tier
               highlighted
               name="Premium"
