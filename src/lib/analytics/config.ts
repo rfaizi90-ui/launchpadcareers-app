@@ -16,7 +16,15 @@ export const ANALYTICS_CONFIG = {
 
 /** The funnel events. Names are what show up in PostHog. */
 export type FunnelEvent =
-  "signup" | "resume_created" | "resume_pdf_downloaded" | "trial_started" | "subscription_paid";
+  | "signup"
+  | "resume_created"
+  | "resume_pdf_downloaded"
+  | "trial_started"
+  | "subscription_paid"
+  // Guest resume builder (the ad funnel's entry point)
+  | "guest_tailor_used"
+  | "download_gate_shown"
+  | "guest_resume_imported";
 
 /** Funnel events that are also sent to Meta, and the name Meta sees. */
 export const META_EVENT_NAMES = {
