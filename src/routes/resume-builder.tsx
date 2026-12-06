@@ -372,7 +372,11 @@ function TailorPanel({
       track("guest_tailor_used", { has_company: !!company.trim() });
       toast.success("Tailored. Here's your new version.");
     } catch (e) {
-      toast.error(e instanceof Error && e.message ? e.message : "Couldn't tailor your resume. Please try again.");
+      toast.error(
+        e instanceof Error && e.message
+          ? e.message
+          : "Couldn't tailor your resume. Please try again.",
+      );
     } finally {
       setLoading(false);
     }
