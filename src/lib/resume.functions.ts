@@ -136,12 +136,40 @@ async function sha256Hex(input: string): Promise<string> {
   return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-/** Throws if this visitor (or all guests together) exceeded the hourly limit; otherwise records the use. */
-async function enforceGuestRateLimit(): Promise<void> {
+/** Signed-out resume tailors allowed per visitor (IP) per day. */
+const GUEST_TAILORS_PER_IP_PER_DAY = 2;
+
+type GuestLimit = {
+  /** Separates limits per feature in the shared guest_ai_usage table. */
+  scope: "guest-ai" | "guest-tailor";
+  perIp: number;
+  windowMs: number;
+  message: string;
+};
+
+const GUEST_IMPORT_LIMIT: GuestLimit = {
+  scope: "guest-ai",
+  perIp: GUEST_PER_IP_PER_HOUR,
+  windowMs: 60 * 60 * 1000,
+  message: "Too many imports right now. Create a free account to keep importing, or try again later.",
+};
+
+const GUEST_TAILOR_LIMIT: GuestLimit = {
+  scope: "guest-tailor",
+  perIp: GUEST_TAILORS_PER_IP_PER_DAY,
+  windowMs: 24 * 60 * 60 * 1000,
+  message: `You've used your ${GUEST_TAILORS_PER_IP_PER_DAY} free tailors for today. Create a free account to get ${FREE_TAILORS_PER_MONTH} more every month.`,
+};
+
+/**
+ * Throws if this visitor exceeded the limit for this feature, or all guests together
+ * exceeded the hourly ceiling; otherwise records the use.
+ */
+async function enforceGuestRateLimit(limit: GuestLimit = GUEST_IMPORT_LIMIT): Promise<void> {
   const url = process.env.SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) {
-    console.error("[parseResumeTextGuest] rate limit disabled: missing SUPABASE_SERVICE_ROLE_KEY");
+    console.error("[guest-ai] rate limit disabled: missing SUPABASE_SERVICE_ROLE_KEY");
     return;
   }
   const headers = getRequest()?.headers;
@@ -149,21 +177,23 @@ async function enforceGuestRateLimit(): Promise<void> {
     headers?.get("cf-connecting-ip") ||
     headers?.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     "unknown";
-  const ipHash = await sha256Hex(`guest-ai:${ip}`);
+  const ipHash = await sha256Hex(`${limit.scope}:${ip}`);
   const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
-  const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const since = new Date(Date.now() - limit.windowMs).toISOString();
+  const hourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
 
   const [mine, all] = await Promise.all([
     admin.from("guest_ai_usage").select("id", { count: "exact", head: true }).eq("ip_hash", ipHash).gte("created_at", since),
-    admin.from("guest_ai_usage").select("id", { count: "exact", head: true }).gte("created_at", since),
+    admin.from("guest_ai_usage").select("id", { count: "exact", head: true }).gte("created_at", hourAgo),
   ]);
   if (mine.error || all.error) {
     // Table missing (migration not applied yet) — log, don't break the builder.
-    console.error("[parseResumeTextGuest] rate limit check failed:", (mine.error || all.error)?.message);
+    console.error("[guest-ai] rate limit check failed:", (mine.error || all.error)?.message);
     return;
   }
-  if ((mine.count ?? 0) >= GUEST_PER_IP_PER_HOUR || (all.count ?? 0) >= GUEST_GLOBAL_PER_HOUR) {
-    throw new Error("Too many imports right now. Create a free account to keep importing, or try again later.");
+  if ((mine.count ?? 0) >= limit.perIp) throw new Error(limit.message);
+  if ((all.count ?? 0) >= GUEST_GLOBAL_PER_HOUR) {
+    throw new Error("Lots of people are using Launchpad right now. Create a free account to keep going, or try again later.");
   }
   await admin.from("guest_ai_usage").insert({ ip_hash: ipHash });
 }
@@ -184,6 +214,45 @@ export const parseResumeTextGuest = createServerFn({ method: "POST" })
     } catch (e) {
       console.error("[parseResumeTextGuest] error:", e);
       throw toPlainError(e, "Parse failed");
+    }
+  });
+
+const TailorGuestInput = z.object({
+  resumeContent: z.string().min(20).max(20000),
+  jobDescription: z.string().min(20).max(20000),
+});
+
+export type TailorGuestOutput = {
+  tailored: ResumeData;
+  changes: string[];
+  gaps: string[];
+};
+
+// Public, unauthenticated tailoring for the guest /resume-builder: the ad funnel's
+// entry point. Rate-limited per visitor; returns structured data so the builder
+// can render it in a template straight away. Nothing is stored.
+export const tailorResumeGuest = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => {
+    const r = TailorGuestInput.safeParse(d);
+    if (!r.success) throw new Error("Invalid input: " + r.error.issues.map((i) => i.message).join(", "));
+    return r.data;
+  })
+  .handler(async ({ data }): Promise<TailorGuestOutput> => {
+    try {
+      await enforceGuestRateLimit(GUEST_TAILOR_LIMIT);
+      const out = await callAIJson<TailorOutput>(TAILOR_PROMPT(data.resumeContent, data.jobDescription));
+      if (!out || typeof (out as any).tailored_resume !== "string") {
+        throw new Error("AI returned an unexpected shape");
+      }
+      const tailored = await callAIJson<ResumeData>(PARSE_PROMPT(String((out as any).tailored_resume)));
+      return {
+        tailored,
+        changes: Array.isArray((out as any).changes) ? (out as any).changes.map(String) : [],
+        gaps: Array.isArray((out as any).gaps) ? (out as any).gaps.map(String) : [],
+      };
+    } catch (e) {
+      console.error("[tailorResumeGuest] error:", e);
+      throw toPlainError(e, "Tailor failed");
     }
   });
 

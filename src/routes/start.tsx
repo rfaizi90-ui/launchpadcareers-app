@@ -130,7 +130,7 @@ function StartPage() {
                 Paste a job post and get a resume that speaks its language. No rewriting, no
                 guesswork.
               </p>
-              <Link to="/signup" className={`${sunButton} mt-8`}>
+              <Link to="/resume-builder" className={`${sunButton} mt-8`}>
                 Start free <ArrowRight className="size-5" />
               </Link>
               <p className="mt-4 text-sm text-cream/70">Free forever, no card needed.</p>

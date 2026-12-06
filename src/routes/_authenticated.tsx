@@ -1,6 +1,10 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { authStore, readySessionOrTimeout } from "@/lib/auth-store";
+import { importGuestResume } from "@/lib/guest-resume";
+import { track } from "@/lib/analytics/client";
 
 export const Route = createFileRoute("/_authenticated")({
   component: Guard,
@@ -33,6 +37,25 @@ function PendingSpinner() {
 }
 
 function Guard() {
+  const qc = useQueryClient();
+
+  // Save a resume built on the public builder before signup into the new account.
+  useEffect(() => {
+    void authStore.ready().then(async (session) => {
+      const userId = session?.user?.id;
+      if (!userId) return;
+      try {
+        if (await importGuestResume(userId)) {
+          track("guest_resume_imported");
+          await qc.invalidateQueries({ queryKey: ["resumes"] });
+          toast.success("We saved the resume you built. It's in My Resumes, ready to download.");
+        }
+      } catch (e) {
+        console.error("[guest-resume] import failed", e);
+      }
+    });
+  }, [qc]);
+
   useEffect(() => {
     let active = true;
     // Check the current state on mount, not just future events: on a direct page
@@ -50,7 +73,10 @@ function Guard() {
         window.location.assign("/");
       }
     });
-    return () => { active = false; unsub(); };
+    return () => {
+      active = false;
+      unsub();
+    };
   }, []);
   return <Outlet />;
 }
