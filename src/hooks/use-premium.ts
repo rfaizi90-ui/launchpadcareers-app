@@ -3,25 +3,21 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { authStore } from "@/lib/auth-store";
 import { getStripeEnvironment } from "@/lib/stripe";
+import { hasPremiumAccess, isEntitled } from "@/lib/premium";
 
-type SubRow = { status: string | null; current_period_end: string | null };
+// Premium rules live in src/lib/premium.ts so the server uses the same ones.
+export { isEntitled };
+
+export type PremiumInfo = { premium: boolean; viaAdmin: boolean };
 
 /**
- * Premium = an entitled row in the `subscriptions` table (written by the Stripe
- * webhook). This is the single source of truth, matching `isPremium()` on the server.
+ * Premium = admin role, or an entitled row in the `subscriptions` table (written
+ * by the Stripe webhook). Matches `isPremium()` on the server.
+ *
+ * Returns `null` while loading. `viaAdmin` is true when access comes from the
+ * admin role alone (no paid plan, so there is no billing to manage).
  */
-export function isEntitled(sub: SubRow | null | undefined): boolean {
-  if (!sub?.status) return false;
-  const now = Date.now();
-  const end = sub.current_period_end ? new Date(sub.current_period_end).getTime() : null;
-  const notExpired = end === null || end > now;
-  if ((sub.status === "active" || sub.status === "trialing" || sub.status === "past_due") && notExpired) return true;
-  if (sub.status === "canceled" && end !== null && end > now) return true;
-  return false;
-}
-
-/** Returns `null` while loading, then `true`/`false`. Never stays `null` on errors. */
-export function usePremium(): boolean | null {
+export function usePremiumInfo(): PremiumInfo | null {
   // Start "unknown" on both server and client so the first render matches the
   // server HTML (avoids a hydration mismatch); the effect fills in the user.
   const [userId, setUserId] = useState<string | undefined>(undefined);
@@ -45,21 +41,33 @@ export function usePremium(): boolean | null {
     queryFn: async () => {
       let env: "sandbox" | "live" = "sandbox";
       try { env = getStripeEnvironment(); } catch { /* fall back to sandbox */ }
-      const { data: sub, error } = await supabase
-        .from("subscriptions")
-        .select("status,current_period_end")
-        .eq("user_id", userId!)
-        .eq("environment", env)
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-      if (error) throw error;
-      return isEntitled(sub);
+      const [subRes, roleRes] = await Promise.all([
+        supabase
+          .from("subscriptions")
+          .select("status,current_period_end")
+          .eq("user_id", userId!)
+          .eq("environment", env)
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle(),
+        supabase.from("user_roles").select("role").eq("user_id", userId!).eq("role", "admin").maybeSingle(),
+      ]);
+      if (subRes.error) throw subRes.error;
+      const isAdmin = !!roleRes.data;
+      const entitled = isEntitled(subRes.data);
+      return { premium: hasPremiumAccess({ isAdmin, sub: subRes.data }), viaAdmin: isAdmin && !entitled };
     },
   });
 
   if (!authReady) return null;
-  if (!userId) return false;
-  if (isError) return false;
+  const none: PremiumInfo = { premium: false, viaAdmin: false };
+  if (!userId) return none;
+  if (isError) return none;
   return data === undefined ? null : data;
+}
+
+/** Returns `null` while loading, then `true`/`false`. Never stays `null` on errors. */
+export function usePremium(): boolean | null {
+  const info = usePremiumInfo();
+  return info === null ? null : info.premium;
 }

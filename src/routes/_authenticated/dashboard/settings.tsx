@@ -11,7 +11,7 @@ import { toast } from "sonner";
 import { User, LogOut, Check, Loader2, CreditCard } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
-import { usePremium } from "@/hooks/use-premium";
+import { usePremiumInfo } from "@/hooks/use-premium";
 import { createPortalSession } from "@/lib/payments.functions";
 import { getStripeEnvironment } from "@/lib/stripe";
 
@@ -68,11 +68,11 @@ function ProfilePage() {
 
   // Plan comes from the Stripe-backed `subscriptions` table (same check the
   // server uses), not the legacy profiles.subscription_tier column.
-  const premium = usePremium();
+  const premiumInfo = usePremiumInfo();
 
-  if (loading || premium === null) return <div className="p-8 text-muted-foreground">Loading...</div>;
+  if (loading || premiumInfo === null) return <div className="p-8 text-muted-foreground">Loading...</div>;
 
-  const tier: Tier = premium ? "premium" : "free";
+  const tier: Tier = premiumInfo.premium ? "premium" : "free";
 
   return (
     <div className="p-4 md:p-8 max-w-3xl mx-auto">
@@ -102,20 +102,21 @@ function ProfilePage() {
         <Button onClick={save} disabled={saving}>{saving ? "Saving…" : "Save changes"}</Button>
       </section>
 
-      <SubscriptionSection tier={tier} />
+      <SubscriptionSection tier={tier} viaAdmin={premiumInfo.viaAdmin} />
 
       <Button variant="outline" onClick={signOut} className="mt-6"><LogOut className="size-4" /> Sign out</Button>
     </div>
   );
 }
 
-function SubscriptionSection({ tier }: { tier: Tier }) {
+function SubscriptionSection({ tier, viaAdmin }: { tier: Tier; viaAdmin: boolean }) {
   const isPremium = tier === "premium";
   return (
     <section className="rounded-2xl border border-border p-6" style={{ background: "var(--gradient-card)" }}>
       <h2 className="font-semibold mb-1 flex items-center gap-2"><CreditCard className="size-4 text-muted-foreground" /> Subscription</h2>
       <p className="text-sm text-muted-foreground mb-4">
         Current plan: <span className="font-medium text-foreground">{isPremium ? "Premium" : "Free"}</span>
+        {viaAdmin && <span> — included with your admin account, no charge.</span>}
       </p>
 
       <div className="grid sm:grid-cols-2 gap-4">
@@ -130,7 +131,7 @@ function SubscriptionSection({ tier }: { tier: Tier }) {
       </div>
 
       <div className="mt-5 flex gap-2 justify-end">
-        {!isPremium ? (
+        {viaAdmin ? null : !isPremium ? (
           <UpgradeDialog />
         ) : (
           <ManageBillingButton />
