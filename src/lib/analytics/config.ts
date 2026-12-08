@@ -11,7 +11,7 @@ export const ANALYTICS_CONFIG = {
   /** US cloud. Use "https://eu.i.posthog.com" if the project is in the EU. */
   posthogHost: "https://us.i.posthog.com",
   /** Meta Events Manager → Data sources → your dataset (pixel) ID, digits only. */
-  metaPixelId: "",
+  metaPixelId: "2619035751915047",
 } as const;
 
 /** The funnel events. Names are what show up in PostHog. */
