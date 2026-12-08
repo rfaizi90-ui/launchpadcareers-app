@@ -7,7 +7,7 @@
  */
 export const ANALYTICS_CONFIG = {
   /** PostHog → Project settings → Project API key (starts with "phc_"). */
-  posthogKey: "",
+  posthogKey: "phc_rpFPfyuWDqVq8jJzWi4snZKp5a5MAB5nZDjK6BNSnVRb",
   /** US cloud. Use "https://eu.i.posthog.com" if the project is in the EU. */
   posthogHost: "https://us.i.posthog.com",
   /** Meta Events Manager → Data sources → your dataset (pixel) ID, digits only. */
