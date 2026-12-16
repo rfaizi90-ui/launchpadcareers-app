@@ -44,6 +44,9 @@ function Nav() {
       <div className="container mx-auto px-6 h-16 flex items-center justify-between">
         <Logo />
         <nav className="flex items-center gap-6 text-sm font-medium">
+          <Link to="/tools" className={`${navLink} hidden md:inline`}>
+            Free tools
+          </Link>
           <Link to="/resume-builder" className={`${navLink} hidden sm:inline`}>
             Resume Builder
           </Link>
@@ -436,6 +439,9 @@ function Footer() {
           <BrandLogo size={22} className="text-ink align-middle" /> · © {new Date().getFullYear()}
         </p>
         <div className="flex gap-6">
+          <Link to="/tools" className={navLink}>
+            Free tools
+          </Link>
           <Link to="/pricing" className={navLink}>
             Pricing
           </Link>

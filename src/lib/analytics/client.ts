@@ -147,6 +147,20 @@ export function track(event: FunnelEvent, properties: Record<string, unknown> = 
  * Funnel event to PostHog, the Meta Pixel and the Meta Conversions API.
  * The Pixel and the server share one event id, so Meta counts it once.
  */
+/**
+ * Saves a property on this visitor the first time only, so every later event
+ * (signup, PDF download) carries it. Used to remember which free tool brought
+ * someone in.
+ */
+export function registerOnce(properties: Record<string, string>) {
+  if (!isBrowser()) return;
+  try {
+    window.posthog?.register_once(properties);
+  } catch {
+    /* ignore */
+  }
+}
+
 export function trackConversion(event: MetaFunnelEvent, properties: Record<string, unknown> = {}) {
   if (!isBrowser()) return;
   const eventId = newEventId();
