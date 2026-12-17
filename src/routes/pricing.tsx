@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
-import { Logo } from "@/components/Logo";
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { authStore } from "@/lib/auth-store";
@@ -38,14 +38,7 @@ function Pricing() {
   return (
     <div className="min-h-screen bg-cream text-ink">
       <PaymentTestModeBanner />
-      <header className="border-b-2 border-ink bg-cream">
-        <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-          <Link to="/" aria-label="Launchpad home" className="text-xl">
-            <Logo size={34} />
-          </Link>
-          <Button asChild size="sm"><Link to="/signup">Get started</Link></Button>
-        </div>
-      </header>
+      <SiteHeader />
       <main className="container mx-auto px-6 py-20">
         <div className="text-center mb-12">
           <h1 className="font-serif text-5xl font-semibold tracking-tight">Simple, honest pricing</h1>
@@ -64,7 +57,7 @@ function Pricing() {
           </div>
         ) : (
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <Tier name="Free" price="$0" cadence="forever" note="No card needed, ever." features={["3 tailored resumes every month", "Search fresh job listings", "Save every job you like", "Browse the coach marketplace"]} cta="Start free" />
+            <Tier name="Free" price="$0" cadence="forever" note="No card needed, ever." features={["1 tailored resume every day", "Search fresh job listings", "Save every job you like", "Browse the coach marketplace"]} cta="Start free" />
             <Tier
               highlighted
               name="Premium"

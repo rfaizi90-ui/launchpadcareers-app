@@ -4,7 +4,7 @@ import { FREE_TOOLS, ToolsLayout } from "@/components/tools/ToolsLayout";
 
 const PAGE_URL = "https://launchpadcareers.app/tools";
 const DESCRIPTION =
-  "Free job search tools for first jobs and career changes. Check your resume's keywords against any job post. No sign-up.";
+  "Free job search tools for first jobs and career changes. Build a resume and check its keywords against any job post. No sign-up.";
 
 export const Route = createFileRoute("/tools/")({
   component: ToolsHub,
@@ -53,15 +53,15 @@ function ToolsHub() {
             </li>
           ))}
           <li className="rounded-3xl border-2 border-dashed border-ink/40 p-6 flex flex-col justify-center">
-            <h2 className="font-serif text-2xl font-medium">Resume builder</h2>
+            <h2 className="font-serif text-2xl font-medium">Tailor your resume</h2>
             <p className="mt-2 text-ink/70">
-              Build your resume and tailor it to any job post with AI. Free to start.
+              Paste a job post and get your resume rewritten for it with AI. 1 free a day.
             </p>
             <Link
-              to="/resume-builder"
+              to="/tailor-resume"
               className="mt-4 inline-flex items-center gap-1.5 font-semibold hover:text-[var(--sun)]"
             >
-              Open the builder <ArrowRight className="size-4" aria-hidden />
+              Tailor my resume <ArrowRight className="size-4" aria-hidden />
             </Link>
           </li>
         </ul>

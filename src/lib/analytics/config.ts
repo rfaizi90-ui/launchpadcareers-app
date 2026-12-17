@@ -27,7 +27,9 @@ export type FunnelEvent =
   | "guest_resume_imported"
   // Free SEO tools (/tools/*)
   | "tool_used"
-  | "tool_cta_clicked";
+  | "tool_cta_clicked"
+  // Free resume builder download (no account, so kept apart from resume_pdf_downloaded and Meta)
+  | "builder_pdf_downloaded";
 
 /** Funnel events that are also sent to Meta, and the name Meta sees. */
 export const META_EVENT_NAMES = {

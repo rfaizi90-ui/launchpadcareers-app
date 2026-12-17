@@ -8,8 +8,8 @@ import { getRequest } from "@tanstack/react-start/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { ResumeData } from "./resume-types";
 
-/** Free plan: this many tailored resumes per calendar month (UTC). */
-const FREE_TAILORS_PER_MONTH = 3;
+/** Free plan: this many tailored resumes per rolling 24 hours. */
+const FREE_TAILORS_PER_DAY = 1;
 
 function toPlainError(e: unknown, fallback: string): Error {
   if (e instanceof Error) return new Error(e.message || fallback);
@@ -45,20 +45,19 @@ export const tailorResume = createServerFn({ method: "POST" })
       const db = supabase as unknown as SupabaseClient;
       const premium = await isPremium(supabase, userId);
       if (!premium) {
-        const now = new Date();
-        const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
+        const dayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
         const { count, error } = await db
           .from("ai_usage")
           .select("id", { count: "exact", head: true })
           .eq("user_id", userId)
           .eq("kind", "tailor")
-          .gte("created_at", monthStart);
+          .gte("created_at", dayAgo);
         if (error) {
           // Table missing (migration not applied yet) — don't block users over it.
           console.error("[tailorResume] usage check failed:", error.message);
-        } else if ((count ?? 0) >= FREE_TAILORS_PER_MONTH) {
+        } else if ((count ?? 0) >= FREE_TAILORS_PER_DAY) {
           throw new Error(
-            `You've used your ${FREE_TAILORS_PER_MONTH} free tailored resumes this month. Upgrade to Premium for unlimited tailoring.`,
+            "You've used today's free tailored resume. Come back tomorrow for another, or upgrade to Premium for unlimited tailoring.",
           );
         }
       }
@@ -137,7 +136,7 @@ async function sha256Hex(input: string): Promise<string> {
 }
 
 /** Signed-out resume tailors allowed per visitor (IP) per day. */
-const GUEST_TAILORS_PER_IP_PER_DAY = 2;
+const GUEST_TAILORS_PER_IP_PER_DAY = 1;
 
 type GuestLimit = {
   /** Separates limits per feature in the shared guest_ai_usage table. */
@@ -158,7 +157,7 @@ const GUEST_TAILOR_LIMIT: GuestLimit = {
   scope: "guest-tailor",
   perIp: GUEST_TAILORS_PER_IP_PER_DAY,
   windowMs: 24 * 60 * 60 * 1000,
-  message: `You've used your ${GUEST_TAILORS_PER_IP_PER_DAY} free tailors for today. Create a free account to get ${FREE_TAILORS_PER_MONTH} more every month.`,
+  message: `You've used today's free tailor. Create a free account to tailor ${FREE_TAILORS_PER_DAY} resume every day.`,
 };
 
 /**
@@ -198,7 +197,7 @@ async function enforceGuestRateLimit(limit: GuestLimit = GUEST_IMPORT_LIMIT): Pr
   await admin.from("guest_ai_usage").insert({ ip_hash: ipHash });
 }
 
-// Public, unauthenticated parser used by the guest /resume-builder.
+// Public, unauthenticated parser used by the guest /tailor-resume.
 // No DB writes, just an AI call to extract structured resume JSON.
 export const parseResumeTextGuest = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => {
@@ -228,7 +227,7 @@ export type TailorGuestOutput = {
   gaps: string[];
 };
 
-// Public, unauthenticated tailoring for the guest /resume-builder: the ad funnel's
+// Public, unauthenticated tailoring for the guest /tailor-resume: the ad funnel's
 // entry point. Rate-limited per visitor; returns structured data so the builder
 // can render it in a template straight away. Nothing is stored.
 export const tailorResumeGuest = createServerFn({ method: "POST" })
