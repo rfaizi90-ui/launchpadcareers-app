@@ -10,6 +10,6 @@ Launchpad combines AI-powered job matching, unlimited resume tailoring, applicat
 - [Resume Builder](/resume-builder): Free resume builder, no AI and no sign-up — fill in details, pick a template, download as PDF.
 - [Tailor Resume](/tailor-resume): Paste a job post and get your resume rewritten for it with AI. 1 free tailored resume a day; download needs a free account.
 - [Resume Keyword Checker](/tools/resume-keyword-checker): Free tool that compares a resume to a job post and lists the keywords it is missing. Runs in the browser, no sign-up.
-- [Pricing](/pricing): Free plan and $19/month Premium plan with unlimited tailoring.
+- [Pricing](/pricing): Free plan and $9/month Premium plan with unlimited tailoring.
 - [Sign in](/login): Sign in to your Launchpad account.
 - [Sign up](/signup): Create a free Launchpad account.

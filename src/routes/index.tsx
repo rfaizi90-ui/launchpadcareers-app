@@ -420,7 +420,7 @@ function PricingTeaser() {
           <div className="lift rounded-[var(--radius)] border-2 border-ink bg-[var(--deep-space)] p-8 text-cream shadow-[var(--shadow-card)]">
             <p className="text-sm font-semibold text-[var(--butter)]">Premium</p>
             <p className="font-serif text-5xl font-medium mt-1 tabular-nums">
-              $19<span className="ml-1 text-base font-sans text-cream/75 font-normal">a month</span>
+              $9<span className="ml-1 text-base font-sans text-cream/75 font-normal">a month</span>
             </p>
             <p className="mt-1 text-sm text-cream/75">
               Free for your first 3 days. Cancel before then and you pay nothing.
