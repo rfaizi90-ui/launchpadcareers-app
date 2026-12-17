@@ -24,7 +24,10 @@ export type FunnelEvent =
   // Guest resume builder (the ad funnel's entry point)
   | "guest_tailor_used"
   | "download_gate_shown"
-  | "guest_resume_imported";
+  | "guest_resume_imported"
+  // Free SEO tools (/tools/*)
+  | "tool_used"
+  | "tool_cta_clicked";
 
 /** Funnel events that are also sent to Meta, and the name Meta sees. */
 export const META_EVENT_NAMES = {

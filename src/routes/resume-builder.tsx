@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Logo } from "@/components/Logo";
+import { SiteFooter } from "@/components/SiteFooter";
 import {
   Dialog,
   DialogContent,
@@ -42,6 +43,7 @@ import {
   writeGuestDraft,
 } from "@/lib/guest-resume";
 import { track } from "@/lib/analytics/client";
+import { takeToolHandoff } from "@/lib/tool-handoff";
 
 /** Where people land after creating an account from the download prompt. */
 const AFTER_SIGNUP = "/dashboard/resume";
@@ -78,6 +80,8 @@ function GuestResumeBuilder() {
   const [showGate, setShowGate] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [parsing, setParsing] = useState(false);
+  /** A job post carried over from a free tool page, to prefill the tailor box. */
+  const [handoffJob, setHandoffJob] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
   const parseFn = useServerFn(parseResumeTextGuest);
 
@@ -108,6 +112,25 @@ function GuestResumeBuilder() {
     }
   };
 
+  const importPastedResume = async (text: string) => {
+    setParsing(true);
+    try {
+      toast.info("Bringing in your resume…");
+      const parsed = await parseFn({ data: { text } });
+      setData((d) => ({ ...emptyResume, ...parsed, photo: d.photo }));
+      setVersion("original");
+      toast.success("Resume imported. Check it over, then tailor it to the job.");
+    } catch (err) {
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : "Couldn't import your resume. Paste or upload it below.",
+      );
+    } finally {
+      setParsing(false);
+    }
+  };
+
   // Load the draft saved in this browser.
   useEffect(() => {
     const draft = readGuestDraft();
@@ -124,6 +147,17 @@ function GuestResumeBuilder() {
       });
     }
     setHydrated(true);
+
+    // Arrived from a free tool (e.g. the keyword checker): bring the job post along,
+    // and import the pasted resume if the builder is still empty.
+    const handoff = takeToolHandoff();
+    if (handoff) {
+      if (handoff.jobDescription.trim()) setHandoffJob(handoff.jobDescription);
+      const empty = !draft || !hasResumeContent(draft.data);
+      if (empty && handoff.resumeText.trim().length >= 20) {
+        void importPastedResume(handoff.resumeText);
+      }
+    }
   }, []);
 
   // Persist on change, debounced so typing doesn't serialize the whole resume on every keystroke.
@@ -192,6 +226,7 @@ function GuestResumeBuilder() {
         <TailorPanel
           resume={data}
           hasTailored={!!tailored}
+          initialJobDescription={handoffJob}
           onTailored={onTailored}
           onImport={() => fileRef.current?.click()}
         />
@@ -287,6 +322,8 @@ function GuestResumeBuilder() {
         )}
       </div>
 
+      <SiteFooter />
+
       <Dialog open={showGate} onOpenChange={setShowGate}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
@@ -337,11 +374,13 @@ function GuestResumeBuilder() {
 function TailorPanel({
   resume,
   hasTailored,
+  initialJobDescription,
   onTailored,
   onImport,
 }: {
   resume: ResumeData;
   hasTailored: boolean;
+  initialJobDescription?: string;
   onTailored: (t: GuestTailored) => void;
   onImport: () => void;
 }) {
@@ -351,6 +390,10 @@ function TailorPanel({
   const [jd, setJd] = useState("");
   const [loading, setLoading] = useState(false);
   const ready = hasResumeContent(resume);
+
+  useEffect(() => {
+    if (initialJobDescription) setJd((cur) => cur || initialJobDescription);
+  }, [initialJobDescription]);
 
   const run = async () => {
     if (!ready) return toast.error("Add your experience below, or import your resume, first.");

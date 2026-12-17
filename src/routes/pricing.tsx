@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { Check } from "lucide-react";
@@ -78,6 +79,7 @@ function Pricing() {
           </div>
         )}
       </main>
+      <SiteFooter />
     </div>
   );
 }
