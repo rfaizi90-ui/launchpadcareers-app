@@ -67,7 +67,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What does Premium add, and how does the trial work?",
-    a: "Premium is $19 a month for unlimited tailored resumes, application answers in your voice and the salary estimator. It starts with a 3-day free trial. Cancel before the trial ends and you won't be charged.",
+    a: "Premium is $9 a month for unlimited tailored resumes, application answers in your voice and the salary estimator. It starts with a 3-day free trial. Cancel before the trial ends and you won't be charged.",
   },
   {
     q: "Will it make things up on my resume?",

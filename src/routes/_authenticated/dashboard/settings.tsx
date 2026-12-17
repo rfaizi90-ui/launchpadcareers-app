@@ -125,7 +125,7 @@ function SubscriptionSection({ tier, viaAdmin }: { tier: Tier; viaAdmin: boolean
           features={["Job search & scoring", "Basic resume builder", "1 tailored resume / day"]}
         />
         <PlanCard
-          name="Premium" price="$19/mo" highlight current={isPremium}
+          name="Premium" price="$9/mo" highlight current={isPremium}
           features={["3-day free trial", "Everything in Free", "Unlimited tailored resumes", "Career memory bank", "Daily/weekly job alerts", "Priority AI"]}
         />
       </div>
@@ -172,7 +172,7 @@ function UpgradeDialog() {
           <DialogHeader>
             <DialogTitle>Start your 3-day free trial</DialogTitle>
             <DialogDescription>
-              Premium is $19/month after your trial. Cancel any time.
+              Premium is $9/month after your trial. Cancel any time.
             </DialogDescription>
           </DialogHeader>
           {open && (

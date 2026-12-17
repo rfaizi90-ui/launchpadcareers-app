@@ -14,7 +14,7 @@ export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
       { title: "Pricing — Launchpad" },
-      { name: "description", content: "Free forever, no card needed. Premium is $19 a month with a 3-day free trial." },
+      { name: "description", content: "Free forever, no card needed. Premium is $9 a month with a 3-day free trial." },
       { property: "og:title", content: "Pricing — Launchpad" },
       { property: "og:description", content: "Free forever, no card needed. Premium adds unlimited tailored resumes and application answers in your voice." },
     ],
@@ -61,7 +61,7 @@ function Pricing() {
             <Tier
               highlighted
               name="Premium"
-              price="$19"
+              price="$9"
               cadence="per month"
               note="Free for your first 3 days. Cancel before the trial ends and you won't be charged."
               features={["Everything in Free", "Unlimited tailored resumes", "Application answers in your voice", "Career memory bank", "Salary estimator", "Priority job refresh"]}

@@ -46,7 +46,7 @@ const PRINCIPLES: { title: string; body: string }[] = [
   },
   {
     title: "Free to start, honest about the rest",
-    body: "The free plan never asks for a card and includes 1 tailored resume every day. Premium is $19 a month, and we say exactly what it adds.",
+    body: "The free plan never asks for a card and includes 1 tailored resume every day. Premium is $9 a month, and we say exactly what it adds.",
   },
   {
     title: "Built for people starting out",
