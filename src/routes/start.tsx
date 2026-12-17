@@ -63,7 +63,7 @@ const STEPS: { title: string; body: string; image?: string; preview: () => React
 const FAQ: { q: string; a: string }[] = [
   {
     q: "Is it really free?",
-    a: "Yes. The free plan is free forever and never asks for a card. It includes 3 tailored resumes every month, job search and saved jobs.",
+    a: "Yes. The free plan is free forever and never asks for a card. It includes 1 tailored resume every day, job search and saved jobs.",
   },
   {
     q: "What does Premium add, and how does the trial work?",
@@ -131,7 +131,7 @@ function StartPage() {
                 Paste a job post and get a resume that speaks its language. No rewriting, no
                 guesswork.
               </p>
-              <Link to="/resume-builder" className={`${sunButton} mt-8`}>
+              <Link to="/tailor-resume" className={`${sunButton} mt-8`}>
                 Start free <ArrowRight className="size-5" />
               </Link>
               <p className="mt-4 text-sm text-cream/70">Free forever, no card needed.</p>

@@ -1,5 +1,5 @@
 /**
- * The resume a visitor builds on /resume-builder before signing up. It lives in
+ * The resume a visitor builds on /resume-builder or /tailor-resume before signing up. It lives in
  * this browser until they create an account, then importGuestResume() saves it
  * to their account so nothing they made is lost.
  */

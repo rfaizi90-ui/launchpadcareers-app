@@ -122,7 +122,7 @@ function SubscriptionSection({ tier, viaAdmin }: { tier: Tier; viaAdmin: boolean
       <div className="grid sm:grid-cols-2 gap-4">
         <PlanCard
           name="Free" price="$0" current={!isPremium}
-          features={["Job search & scoring", "Basic resume builder", "3 tailored resumes / month"]}
+          features={["Job search & scoring", "Basic resume builder", "1 tailored resume / day"]}
         />
         <PlanCard
           name="Premium" price="$19/mo" highlight current={isPremium}

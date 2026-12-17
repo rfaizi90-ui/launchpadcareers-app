@@ -41,7 +41,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'What does "Tailor my resume to this job" do?',
-    a: "It opens our resume builder with your resume and this job post already filled in. There, AI rewrites your resume in the job's language using only your real experience. You can tailor 2 resumes a day without an account; downloading the PDF needs a free account.",
+    a: "It opens Tailor Resume with your resume and this job post already filled in. There, AI rewrites your resume in the job's language using only your real experience. You get 1 free tailored resume a day; downloading the PDF needs a free account.",
   },
 ];
 
@@ -202,7 +202,7 @@ function Checker() {
   const tailor = () => {
     writeToolHandoff({ tool: TOOL, resumeText: resume, jobDescription: job });
     track("tool_cta_clicked", { tool: TOOL, score: report?.score });
-    void navigate({ to: "/resume-builder" });
+    void navigate({ to: "/tailor-resume" });
   };
 
   const copyMissing = async () => {
@@ -379,7 +379,7 @@ function Results({
               <Sparkles className="size-4" aria-hidden /> Want the rewrite done for you?
             </p>
             <p className="text-sm text-ink/70 mt-1">
-              Open your resume and this job post in our builder. AI rewrites your resume in the
+              Open your resume and this job post in Tailor Resume. AI rewrites your resume in the
               job's language using only your real experience. Free, no account needed to try.
             </p>
           </div>
@@ -529,13 +529,12 @@ function Guide() {
         <h3 className="font-semibold text-xl text-ink pt-2">Tailor for every application</h3>
         <p>
           Each job post uses its own words, so the resume that matches one may miss the next. Keep
-          one full base resume, then make a tailored copy for each job you really want. That's what
-          our{" "}
+          one full base resume, then make a tailored copy for each job you really want. That's what{" "}
           <Link
-            to="/resume-builder"
+            to="/tailor-resume"
             className="underline underline-offset-4 hover:text-[var(--sun)]"
           >
-            free resume builder
+            Tailor Resume
           </Link>{" "}
           does: paste a job post and it rewrites your resume for it in about a minute, using only
           your real experience.
@@ -570,11 +569,11 @@ function MoreTools() {
           Ready to <em className="text-[var(--butter)]">tailor it</em>?
         </h2>
         <p className="mt-3 text-cream/85 max-w-xl mx-auto">
-          Build your resume and tailor it to any job post. Free to start, no account needed until
+          Get your resume rewritten for any job post with AI. 1 free a day, no account needed until
           you download.
         </p>
-        <Link to="/resume-builder" className={cn(sunButton, "mt-7")}>
-          Open the resume builder <ArrowRight className="size-4" aria-hidden />
+        <Link to="/tailor-resume" className={cn(sunButton, "mt-7")}>
+          Tailor my resume <ArrowRight className="size-4" aria-hidden />
         </Link>
         {others.length > 0 && (
           <ul className="mt-10 flex flex-wrap justify-center gap-4 text-sm">

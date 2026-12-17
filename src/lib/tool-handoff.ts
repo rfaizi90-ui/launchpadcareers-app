@@ -1,5 +1,5 @@
 /**
- * Carries what a visitor typed into a free tool (/tools/*) over to /resume-builder,
+ * Carries what a visitor typed into a free tool (/tools/*) over to /tailor-resume,
  * so they don't paste their resume and the job post twice. Lives in this browser
  * only and is cleared as soon as the builder picks it up.
  */

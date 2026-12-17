@@ -36,6 +36,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link to="/tailor-resume" className={link}>
+                Tailor Resume
+              </Link>
+            </li>
+            <li>
               <Link to="/pricing" className={link}>
                 Pricing
               </Link>

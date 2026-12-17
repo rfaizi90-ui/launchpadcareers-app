@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Logo as BrandLogo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import { ArrowRight, Check } from "lucide-react";
 import type React from "react";
 
@@ -25,49 +25,8 @@ export const Route = createFileRoute("/")({
   }),
 });
 
-function Logo() {
-  return (
-    <Link to="/" aria-label="Launchpad home" className="text-xl">
-      <BrandLogo size={34} />
-    </Link>
-  );
-}
-
-const navLink =
-  "transition-colors hover:text-[var(--sun)] focus-visible:outline-none focus-visible:underline underline-offset-4";
-
 const sunButton =
   "pop-btn inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink bg-[var(--sun)] px-6 py-3.5 text-base font-semibold text-ink shadow-[var(--shadow-card)]";
-
-function Nav() {
-  return (
-    <header className="sticky top-0 z-30 bg-[var(--deep-space)]/95 backdrop-blur text-cream border-b-2 border-ink">
-      <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-        <Logo />
-        <nav className="flex items-center gap-6 text-sm font-medium">
-          <Link to="/tools" className={`${navLink} hidden md:inline`}>
-            Free tools
-          </Link>
-          <Link to="/resume-builder" className={`${navLink} hidden sm:inline`}>
-            Resume Builder
-          </Link>
-          <Link to="/pricing" className={navLink}>
-            Pricing
-          </Link>
-          <Link to="/login" className={`${navLink} hidden sm:inline`}>
-            Sign in
-          </Link>
-          <Link
-            to="/signup"
-            className="pop-btn rounded-lg border-2 border-ink bg-[var(--sun)] px-4 py-2 font-semibold text-ink shadow-[var(--shadow-card-sm)]"
-          >
-            Get started
-          </Link>
-        </nav>
-      </div>
-    </header>
-  );
-}
 
 function SectionLabel({
   children,
@@ -164,7 +123,7 @@ const steps: Step[] = [
     body: "Tell us the roles, cities and remote options you want. Fresh listings that match show up in one spot, not forty open tabs.",
   },
   {
-    label: "Step 2 · Tailor · 3 free every month",
+    label: "Step 2 · Tailor · 1 free every day",
     pill: "bg-[var(--mint)]",
     artBg: "bg-[var(--butter)]",
     img: "/brand/mascot/astro-resume.svg",
@@ -357,7 +316,7 @@ function PricingTeaser() {
             <p className="mt-1 text-sm text-ink/60">No card needed, ever</p>
             <ul className="mt-6 space-y-2 text-[15px]">
               {[
-                "3 tailored resumes every month",
+                "1 tailored resume every day",
                 "Search fresh job listings",
                 "Save every job you like",
                 "Browse the coach marketplace",
@@ -435,7 +394,7 @@ function CTA() {
 function Landing() {
   return (
     <div className="min-h-screen bg-cream text-ink">
-      <Nav />
+      <SiteHeader />
       <main>
         <Hero />
         <HowItWorks />

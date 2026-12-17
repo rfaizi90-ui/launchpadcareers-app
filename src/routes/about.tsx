@@ -46,7 +46,7 @@ const PRINCIPLES: { title: string; body: string }[] = [
   },
   {
     title: "Free to start, honest about the rest",
-    body: "The free plan never asks for a card and includes 3 tailored resumes a month. Premium is $19 a month, and we say exactly what it adds.",
+    body: "The free plan never asks for a card and includes 1 tailored resume every day. Premium is $19 a month, and we say exactly what it adds.",
   },
   {
     title: "Built for people starting out",
@@ -153,10 +153,10 @@ function AboutPage() {
           Ready for <em className="text-[var(--butter)]">liftoff</em>?
         </h2>
         <p className="mt-3 text-cream/85 max-w-md mx-auto">
-          Build your resume and tailor it to your next job. Free to start.
+          Tailor your resume to your next job. Free to start.
         </p>
-        <Link to="/resume-builder" className={`${sunButton} mt-7`}>
-          Open the resume builder <ArrowRight className="size-4" aria-hidden />
+        <Link to="/tailor-resume" className={`${sunButton} mt-7`}>
+          Tailor your resume <ArrowRight className="size-4" aria-hidden />
         </Link>
       </section>
     </ToolsLayout>

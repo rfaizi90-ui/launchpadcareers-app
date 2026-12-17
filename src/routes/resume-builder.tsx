@@ -1,575 +1,456 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Logo } from "@/components/Logo";
-import { SiteFooter } from "@/components/SiteFooter";
+import { useEffect, useState } from "react";
+import { ArrowRight, Download, Loader2, Sparkles } from "lucide-react";
+import { toast } from "sonner";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
-import {
-  Download,
-  ArrowRight,
-  Upload,
-  Loader2,
-  Check,
-  Sparkles,
-  AlertCircle,
-  RotateCcw,
-} from "lucide-react";
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { FREE_TOOLS, sunButton, ToolsLayout } from "@/components/tools/ToolsLayout";
+import { ResumeForm } from "@/components/resume/ResumeForm";
+import { ResumeTemplate, TEMPLATES } from "@/components/resume-templates";
 import type { ResumeData, TemplateId } from "@/lib/resume-types";
 import { emptyResume } from "@/lib/resume-types";
-import { ResumeTemplate, TEMPLATES } from "@/components/resume-templates";
-import { ResumeForm } from "@/components/resume/ResumeForm";
-import { cn } from "@/lib/utils";
-import { authStore } from "@/lib/auth-store";
-import { toast } from "sonner";
-import { useServerFn } from "@tanstack/react-start";
-import { parseResumeTextGuest, tailorResumeGuest } from "@/lib/resume.functions";
-import { extractTextFromFile } from "@/lib/extract-resume-file";
-import { shrinkImageDataUrl } from "@/lib/image";
-import { resumeToPlainText } from "@/lib/resume-storage";
 import {
   type GuestTailored,
   hasResumeContent,
   readGuestDraft,
   writeGuestDraft,
 } from "@/lib/guest-resume";
-import { track } from "@/lib/analytics/client";
-import { takeToolHandoff } from "@/lib/tool-handoff";
+import { registerOnce, track } from "@/lib/analytics/client";
+import { cn } from "@/lib/utils";
 
-/** Where people land after creating an account from the download prompt. */
-const AFTER_SIGNUP = "/dashboard/resume";
+const TOOL = "resume-builder" as const;
+const PAGE_URL = "https://launchpadcareers.app/resume-builder";
+const TITLE = "Free Resume Builder: Make a Resume and Download a PDF, No Sign-Up | Launchpad";
+const DESCRIPTION =
+  "Fill in your details, pick from 6 clean templates and download your resume as a PDF. Free, no account needed.";
+
+const FAQ: { q: string; a: string }[] = [
+  {
+    q: "Is the resume builder really free?",
+    a: "Yes. You can fill in your resume, switch between all 6 templates and download the PDF as many times as you like. There's no sign-up and no watermark.",
+  },
+  {
+    q: "Do I need an account?",
+    a: "No. Your resume is saved in this browser as you type, so you can close the page and come back on the same device. If you create a free account later, your resume moves into it.",
+  },
+  {
+    q: "Can applicant tracking systems read the PDF?",
+    a: "Yes. The PDF is made of real text, not an image, so the software employers use to screen resumes can read every word. Simpler templates like Minimal Centered and Banner Sections are the safest choice for very large companies.",
+  },
+  {
+    q: "Does it use AI?",
+    a: "No. This builder only formats what you type. If you want your resume rewritten for a specific job post, use Tailor Resume: it uses AI on your real experience and gives you 1 free tailored resume a day.",
+  },
+  {
+    q: "Should I add a photo?",
+    a: "In the US, most employers prefer resumes without a photo, so leave it out unless the job asks for one. Every template works without it.",
+  },
+];
 
 export const Route = createFileRoute("/resume-builder")({
-  component: GuestResumeBuilder,
+  component: ResumeBuilderPage,
   head: () => ({
     meta: [
-      { title: "Free AI Resume Builder — Tailor your resume to any job | Launchpad" },
-      {
-        name: "description",
-        content:
-          "Build your resume, then paste a job post and get a version tailored to it in about a minute. Free to start.",
-      },
-      { property: "og:title", content: "Free AI Resume Builder — Launchpad" },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: "Free Resume Builder — Launchpad" },
       {
         property: "og:description",
-        content:
-          "Build your resume and tailor it to any job post in about a minute. No account needed to start.",
+        content: "Make a resume, pick a template and download a PDF. Free, no sign-up.",
+      },
+      { property: "og:url", content: PAGE_URL },
+    ],
+    links: [{ rel: "canonical", href: PAGE_URL }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              name: "Free Resume Builder",
+              url: PAGE_URL,
+              description: DESCRIPTION,
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Any",
+              browserRequirements: "Requires JavaScript",
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+              publisher: { "@id": "https://launchpadcareers.app/#organization" },
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: FAQ.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ],
+        }),
       },
     ],
-    links: [{ rel: "canonical", href: "/resume-builder" }],
   }),
 });
 
-type Version = "original" | "tailored";
+function ResumeBuilderPage() {
+  return (
+    <ToolsLayout>
+      <section className="bg-stars bg-[var(--deep-space)] text-cream border-b-2 border-ink">
+        <div className="container mx-auto px-6 pt-10 pb-14 md:pt-14 md:pb-16 max-w-7xl">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--butter)]">
+            Free tool
+          </p>
+          <h1 className="mt-4 font-serif text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight leading-[1.05]">
+            Free <em className="text-[var(--sun)]">resume builder</em>
+          </h1>
+          <p className="mt-4 text-lg text-cream/85 max-w-2xl leading-relaxed">
+            Fill in your details, pick a template and download a clean PDF. No sign-up, no
+            watermark.
+          </p>
+        </div>
+      </section>
 
-function GuestResumeBuilder() {
+      <div className="container mx-auto px-4 md:px-6 max-w-7xl -mt-6 relative">
+        <Builder />
+      </div>
+
+      <HowItWorks />
+      <Guide />
+      <Faq />
+      <TailorCta />
+    </ToolsLayout>
+  );
+}
+
+function Builder() {
   const [data, setData] = useState<ResumeData>(emptyResume);
-  const [tailored, setTailored] = useState<GuestTailored | null>(null);
-  const [version, setVersion] = useState<Version>("original");
   const [template, setTemplate] = useState<TemplateId>("banner-sections");
+  /** A tailored version made on /tailor-resume, kept so saving here doesn't erase it. */
+  const [tailored, setTailored] = useState<GuestTailored | null>(null);
   const [tab, setTab] = useState<"edit" | "preview">("edit");
-  const [showGate, setShowGate] = useState(false);
   const [hydrated, setHydrated] = useState(false);
-  const [parsing, setParsing] = useState(false);
-  /** A job post carried over from a free tool page, to prefill the tailor box. */
-  const [handoffJob, setHandoffJob] = useState("");
-  const fileRef = useRef<HTMLInputElement>(null);
-  const parseFn = useServerFn(parseResumeTextGuest);
+  const [downloading, setDownloading] = useState(false);
+  const [started, setStarted] = useState(false);
 
-  const showingTailored = version === "tailored" && !!tailored;
-  const current = showingTailored ? tailored!.data : data;
-  const setCurrent = (next: ResumeData) => {
-    if (showingTailored) setTailored((t) => (t ? { ...t, data: next } : t));
-    else setData(next);
-  };
-
-  const onUploadResume = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    setParsing(true);
-    try {
-      toast.info("Reading your resume…");
-      const text = await extractTextFromFile(f);
-      if (!text || text.length < 20) throw new Error("Couldn't read text from this file");
-      const parsed = await parseFn({ data: { text } });
-      setData({ ...emptyResume, ...parsed, photo: data.photo });
-      setVersion("original");
-      toast.success("Resume imported. Check it over, then tailor it to a job.");
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to import");
-    } finally {
-      setParsing(false);
-      if (fileRef.current) fileRef.current.value = "";
-    }
-  };
-
-  const importPastedResume = async (text: string) => {
-    setParsing(true);
-    try {
-      toast.info("Bringing in your resume…");
-      const parsed = await parseFn({ data: { text } });
-      setData((d) => ({ ...emptyResume, ...parsed, photo: d.photo }));
-      setVersion("original");
-      toast.success("Resume imported. Check it over, then tailor it to the job.");
-    } catch (err) {
-      toast.error(
-        err instanceof Error
-          ? err.message
-          : "Couldn't import your resume. Paste or upload it below.",
-      );
-    } finally {
-      setParsing(false);
-    }
-  };
-
-  // Load the draft saved in this browser.
   useEffect(() => {
     const draft = readGuestDraft();
     if (draft) {
       setData(draft.data);
       if (draft.template) setTemplate(draft.template);
-      if (draft.tailored) {
-        setTailored(draft.tailored);
-        setVersion("tailored");
-      }
-      // Shrink any full-size photo saved by an older version of the builder.
-      void shrinkImageDataUrl(draft.data.photo).then((small) => {
-        if (small && small !== draft.data.photo) setData((d) => ({ ...d, photo: small }));
-      });
+      setTailored(draft.tailored ?? null);
     }
     setHydrated(true);
-
-    // Arrived from a free tool (e.g. the keyword checker): bring the job post along,
-    // and import the pasted resume if the builder is still empty.
-    const handoff = takeToolHandoff();
-    if (handoff) {
-      if (handoff.jobDescription.trim()) setHandoffJob(handoff.jobDescription);
-      const empty = !draft || !hasResumeContent(draft.data);
-      if (empty && handoff.resumeText.trim().length >= 20) {
-        void importPastedResume(handoff.resumeText);
-      }
-    }
   }, []);
 
-  // Persist on change, debounced so typing doesn't serialize the whole resume on every keystroke.
+  // Saved in this browser (the same draft /tailor-resume uses), debounced.
   useEffect(() => {
     if (!hydrated) return;
     const t = setTimeout(() => writeGuestDraft({ data, template, tailored }), 500);
     return () => clearTimeout(t);
   }, [data, template, tailored, hydrated]);
 
-  // Signed-in users get the full builder in the dashboard (their draft is saved there automatically).
-  useEffect(() => {
-    void authStore.ready().then((session) => {
-      if (session) {
-        toast.info("You're signed in. Opening your resume dashboard.");
-        window.location.replace(AFTER_SIGNUP);
-      }
-    });
-  }, []);
-
-  const onDownload = () => {
-    track("download_gate_shown", { has_tailored: !!tailored });
-    setShowGate(true);
+  const onChange = (next: ResumeData) => {
+    setData(next);
+    if (!started) {
+      setStarted(true);
+      registerOnce({ entry_tool: TOOL });
+      track("tool_used", { tool: TOOL });
+    }
   };
 
-  const onTailored = (t: GuestTailored) => {
-    setTailored(t);
-    setVersion("tailored");
-    setTab("preview");
-  };
-
-  return (
-    <div className="min-h-screen bg-cream text-ink">
-      <header className="sticky top-0 z-30 bg-[var(--deep-space)]/95 backdrop-blur text-cream border-b-2 border-ink">
-        <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-          <Link to="/" aria-label="Launchpad home" className="text-xl">
-            <Logo size={34} />
-          </Link>
-          <nav className="flex items-center gap-5 text-sm font-medium">
-            <Link
-              to="/pricing"
-              className="hover:text-[var(--sun)] transition-colors hidden sm:inline"
-            >
-              Pricing
-            </Link>
-            <Link
-              to="/login"
-              search={{ next: AFTER_SIGNUP }}
-              className="hover:text-[var(--sun)] transition-colors"
-            >
-              Sign in
-            </Link>
-          </nav>
-        </div>
-      </header>
-
-      <div className="container mx-auto px-4 md:px-8 py-8 max-w-7xl">
-        <div className="mb-6">
-          <h1 className="font-serif text-4xl md:text-5xl font-medium tracking-tight">
-            Build it once. <em className="text-[var(--sun)]">Tailor it</em> to every job.
-          </h1>
-          <p className="mt-2 text-ink/70">
-            Free to build and tailor. Create a free account when you're ready to download.
-          </p>
-        </div>
-
-        <TailorPanel
-          resume={data}
-          hasTailored={!!tailored}
-          initialJobDescription={handoffJob}
-          onTailored={onTailored}
-          onImport={() => fileRef.current?.click()}
-        />
-
-        <div className="rounded-2xl border-2 border-ink p-4 flex flex-wrap items-center gap-3 mt-6 mb-4 bg-white">
-          <input
-            ref={fileRef}
-            type="file"
-            accept=".pdf,.docx,.txt"
-            className="hidden"
-            onChange={onUploadResume}
-          />
-          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-            <span className="text-xs text-muted-foreground">Template:</span>
-            {TEMPLATES.map((t) => (
-              <button
-                key={t.id}
-                onClick={() => setTemplate(t.id)}
-                className={cn(
-                  "rounded-md border px-3 py-1.5 text-xs transition",
-                  template === t.id
-                    ? "border-primary bg-primary/10 text-foreground"
-                    : "border-border text-muted-foreground hover:border-primary/40",
-                )}
-              >
-                {t.name}
-              </button>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-2 lg:ml-auto">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => fileRef.current?.click()}
-              disabled={parsing}
-            >
-              {parsing ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <Upload className="size-4" />
-              )}
-              {parsing ? "Reading…" : "Import resume"}
-            </Button>
-            <Button size="sm" onClick={onDownload}>
-              <Download className="size-4" /> Download PDF
-            </Button>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 mb-4">
-          <Toggle
-            value={tab}
-            onChange={setTab}
-            options={[
-              { value: "edit", label: "Edit" },
-              { value: "preview", label: "Preview" },
-            ]}
-          />
-          {tailored && (
-            <Toggle
-              value={version}
-              onChange={setVersion}
-              options={[
-                { value: "original", label: "Original" },
-                {
-                  value: "tailored",
-                  label: `Tailored${tailored.company ? ` for ${tailored.company}` : ""}`,
-                },
-              ]}
-            />
-          )}
-        </div>
-
-        {showingTailored && <TailorNotes tailored={tailored!} />}
-
-        {tab === "edit" ? (
-          <div className="grid grid-cols-1 xl:grid-cols-[1fr_520px] gap-6">
-            <div className="rounded-2xl border-2 border-ink p-5 bg-white">
-              <ResumeForm data={current} onChange={setCurrent} />
-            </div>
-            <div className="rounded-2xl border-2 border-ink p-4 overflow-auto hidden xl:block bg-white">
-              <PreviewScaled data={current} template={template} />
-            </div>
-          </div>
-        ) : (
-          <div className="rounded-2xl border-2 border-ink p-4 overflow-auto bg-white">
-            <div className="flex justify-center">
-              <div className="shadow-2xl">
-                <ResumeTemplate template={template} data={current} />
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      <SiteFooter />
-
-      <Dialog open={showGate} onOpenChange={setShowGate}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <div className="size-10 rounded-full bg-[var(--sun)]/20 inline-flex items-center justify-center mb-2">
-              <Download className="size-5 text-ink" />
-            </div>
-            <DialogTitle className="font-serif text-2xl">
-              Create a free account to download
-            </DialogTitle>
-            <DialogDescription>
-              {tailored
-                ? "Your original and tailored resumes come with you. They'll be waiting in your account, ready to download as PDFs."
-                : "Your resume comes with you. It'll be waiting in your account, ready to download as a PDF."}
-            </DialogDescription>
-          </DialogHeader>
-          <ul className="text-sm space-y-2 my-2">
-            <li className="flex gap-2">
-              <Check className="size-4 mt-0.5 shrink-0 text-ink/60" aria-hidden /> Download clean,
-              text-based PDFs
-            </li>
-            <li className="flex gap-2">
-              <Check className="size-4 mt-0.5 shrink-0 text-ink/60" aria-hidden /> 3 tailored
-              resumes every month, free
-            </li>
-            <li className="flex gap-2">
-              <Check className="size-4 mt-0.5 shrink-0 text-ink/60" aria-hidden /> Free forever, no
-              card needed
-            </li>
-          </ul>
-          <DialogFooter className="flex-col sm:flex-col gap-2">
-            <Button asChild className="w-full">
-              <Link to="/signup" search={{ next: AFTER_SIGNUP }}>
-                Create free account <ArrowRight className="size-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" className="w-full">
-              <Link to="/login" search={{ next: AFTER_SIGNUP }}>
-                I already have an account
-              </Link>
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </div>
-  );
-}
-
-function TailorPanel({
-  resume,
-  hasTailored,
-  initialJobDescription,
-  onTailored,
-  onImport,
-}: {
-  resume: ResumeData;
-  hasTailored: boolean;
-  initialJobDescription?: string;
-  onTailored: (t: GuestTailored) => void;
-  onImport: () => void;
-}) {
-  const tailorFn = useServerFn(tailorResumeGuest);
-  const [company, setCompany] = useState("");
-  const [jobTitle, setJobTitle] = useState("");
-  const [jd, setJd] = useState("");
-  const [loading, setLoading] = useState(false);
-  const ready = hasResumeContent(resume);
-
-  useEffect(() => {
-    if (initialJobDescription) setJd((cur) => cur || initialJobDescription);
-  }, [initialJobDescription]);
-
-  const run = async () => {
-    if (!ready) return toast.error("Add your experience below, or import your resume, first.");
-    if (jd.trim().length < 50)
-      return toast.error("Paste the full job post so there's enough to tailor to.");
-    setLoading(true);
+  const onDownload = async () => {
+    if (!hasResumeContent(data)) {
+      return toast.error("Add your name and some experience first.");
+    }
+    setDownloading(true);
     try {
-      const r = await tailorFn({
-        data: { resumeContent: resumeToPlainText(resume), jobDescription: jd },
-      });
-      onTailored({
-        data: { ...emptyResume, ...r.tailored, photo: resume.photo },
-        changes: r.changes,
-        gaps: r.gaps,
-        company: company.trim(),
-        jobTitle: jobTitle.trim(),
-        jobDescription: jd,
-      });
-      track("guest_tailor_used", { has_company: !!company.trim() });
-      toast.success("Tailored. Here's your new version.");
+      const { downloadResumePdf } = await import("@/components/ResumePDF");
+      const name = (data.name || "resume").trim().replace(/\s+/g, "_");
+      await downloadResumePdf(data, template, `${name}_resume.pdf`);
+      track("builder_pdf_downloaded", { template });
+      toast.success("Download started");
     } catch (e) {
       toast.error(
-        e instanceof Error && e.message
-          ? e.message
-          : "Couldn't tailor your resume. Please try again.",
+        e instanceof Error && e.message ? e.message : "Download failed. Please try again.",
       );
     } finally {
-      setLoading(false);
+      setDownloading(false);
     }
   };
 
   return (
-    <section className="rounded-3xl border-[2.5px] border-ink bg-[var(--butter)] p-5 md:p-7 shadow-[5px_5px_0_0_var(--ink)]">
-      <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-ink bg-[var(--sun)]">
-          <Sparkles className="size-5" aria-hidden />
-        </span>
-        <div>
-          <h2 className="font-serif text-2xl md:text-3xl font-medium tracking-tight">
-            {hasTailored ? "Tailor to another job" : "Tailor to a job"}
-          </h2>
-          <p className="text-sm text-ink/70 mt-1">
-            Paste a job post. In about a minute you get your resume rewritten in its language, using
-            only your real experience.
-          </p>
+    <section
+      aria-label="Resume builder"
+      className="rounded-3xl border-[2.5px] border-ink bg-white p-4 md:p-6 shadow-[5px_5px_0_0_var(--ink)]"
+    >
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="flex items-center gap-2 flex-1 min-w-0 w-full sm:w-auto overflow-x-auto sm:flex-wrap pb-1 sm:pb-0">
+          <span className="text-xs font-semibold text-ink/60 mr-1 shrink-0">Template:</span>
+          {TEMPLATES.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setTemplate(t.id)}
+              aria-pressed={template === t.id}
+              title={t.description}
+              className={cn(
+                "shrink-0 rounded-lg border-2 px-3 py-1.5 text-xs font-medium transition",
+                template === t.id
+                  ? "border-ink bg-[var(--butter)]"
+                  : "border-ink/20 text-ink/70 hover:border-ink/60",
+              )}
+            >
+              {t.name}
+            </button>
+          ))}
         </div>
-      </div>
-
-      {!ready && (
-        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border-2 border-dashed border-ink/40 bg-cream/70 p-3 text-sm">
-          <span>First, add your experience below or import your current resume.</span>
-          <Button size="sm" variant="outline" onClick={onImport}>
-            <Upload className="size-4" /> Import resume
-          </Button>
-        </div>
-      )}
-
-      <div className="mt-5 grid gap-4 md:grid-cols-[1fr_1fr]">
-        <div className="space-y-2">
-          <Label htmlFor="g-company">Company (optional)</Label>
-          <Input
-            id="g-company"
-            value={company}
-            onChange={(e) => setCompany(e.target.value)}
-            placeholder="e.g. Brightline"
-            className="bg-white"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="g-title">Job title (optional)</Label>
-          <Input
-            id="g-title"
-            value={jobTitle}
-            onChange={(e) => setJobTitle(e.target.value)}
-            placeholder="e.g. Marketing Coordinator"
-            className="bg-white"
-          />
-        </div>
-        <div className="space-y-2 md:col-span-2">
-          <Label htmlFor="g-jd">Job post</Label>
-          <Textarea
-            id="g-jd"
-            value={jd}
-            onChange={(e) => setJd(e.target.value)}
-            placeholder="Paste the full job description here"
-            className="min-h-[140px] bg-white"
-          />
-        </div>
-      </div>
-      <div className="mt-4 flex flex-wrap items-center gap-3">
         <button
           type="button"
-          onClick={run}
-          disabled={loading}
-          className="pop-btn inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-[var(--sun)] px-5 py-3 font-semibold text-ink shadow-[var(--shadow-card-sm)] disabled:opacity-60"
+          onClick={onDownload}
+          disabled={downloading}
+          className={cn(sunButton, "w-full sm:w-auto px-5 py-2.5 text-sm")}
         >
-          {loading ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
-          {loading ? "Tailoring… about a minute" : "Tailor my resume"}
+          {downloading ? (
+            <Loader2 className="size-4 animate-spin" aria-hidden />
+          ) : (
+            <Download className="size-4" aria-hidden />
+          )}
+          {downloading ? "Preparing PDF…" : "Download PDF"}
         </button>
-        <span className="text-xs text-ink/60">2 free tailors a day without an account.</span>
+      </div>
+
+      <div className="mt-4 inline-flex rounded-lg border-2 border-ink bg-white p-1 xl:hidden">
+        {(["edit", "preview"] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            onClick={() => setTab(v)}
+            className={cn(
+              "px-4 py-1.5 text-sm rounded-md transition capitalize",
+              tab === v ? "bg-ink text-cream" : "text-ink/60 hover:text-ink",
+            )}
+          >
+            {v}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 xl:grid-cols-[1fr_520px] gap-6">
+        <div
+          className={cn(
+            "rounded-2xl border-2 border-ink/15 p-4 md:p-5",
+            tab !== "edit" && "hidden xl:block",
+          )}
+        >
+          <ResumeForm data={data} onChange={onChange} />
+        </div>
+        <div
+          className={cn(
+            "rounded-2xl border-2 border-ink/15 p-3 overflow-auto bg-cream/40",
+            tab !== "preview" && "hidden xl:block",
+          )}
+        >
+          <div className="xl:sticky xl:top-20">
+            <PreviewScaled data={data} template={template} />
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-function TailorNotes({ tailored }: { tailored: GuestTailored }) {
-  if (!tailored.changes.length && !tailored.gaps.length) return null;
+/** Fits the 816px-wide template into whatever width the column has. */
+function PreviewScaled({ data, template }: { data: ResumeData; template: TemplateId }) {
+  const [box, setBox] = useState<HTMLDivElement | null>(null);
+  const [scale, setScale] = useState(0.6);
+  useEffect(() => {
+    if (!box) return;
+    const ro = new ResizeObserver(([entry]) =>
+      setScale(Math.min(1, entry.contentRect.width / 816)),
+    );
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [box]);
   return (
-    <div className="mb-4 grid gap-4 md:grid-cols-2">
-      {tailored.changes.length > 0 && (
-        <div className="rounded-2xl border-2 border-ink bg-white p-4">
-          <p className="flex items-center gap-2 font-semibold text-sm">
-            <RotateCcw className="size-4" aria-hidden /> What changed
-          </p>
-          <ul className="mt-2 space-y-1.5 text-sm text-ink/80">
-            {tailored.changes.map((c) => (
-              <li key={c} className="flex gap-2">
-                <Check className="size-4 mt-0.5 shrink-0 text-ink/50" aria-hidden />
-                {c}
+    <div ref={setBox} className="w-full">
+      <div style={{ height: 1056 * scale }} className="overflow-hidden">
+        <div
+          className="origin-top-left shadow-xl"
+          style={{ transform: `scale(${scale})`, width: 816 }}
+        >
+          <ResumeTemplate template={template} data={data} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function HowItWorks() {
+  const steps = [
+    {
+      title: "Fill in your details",
+      body: "Contact info, experience, education and skills. It saves as you type.",
+    },
+    {
+      title: "Pick a template",
+      body: "Switch between 6 clean, readable designs and see the change instantly.",
+    },
+    {
+      title: "Download the PDF",
+      body: "A text-based PDF that applicant tracking systems can read. Free, no sign-up.",
+    },
+  ];
+  return (
+    <section className="container mx-auto px-6 max-w-5xl py-16">
+      <h2 className="font-serif text-3xl md:text-4xl font-medium tracking-tight">How it works</h2>
+      <ol className="mt-6 grid gap-4 md:grid-cols-3">
+        {steps.map((s, i) => (
+          <li
+            key={s.title}
+            className="rounded-2xl border-2 border-ink bg-white p-5 shadow-[var(--shadow-card-sm)]"
+          >
+            <span className="grid size-9 place-items-center rounded-full border-2 border-ink bg-[var(--sky)] font-semibold">
+              {i + 1}
+            </span>
+            <h3 className="mt-3 font-semibold text-lg">{s.title}</h3>
+            <p className="mt-1 text-sm text-ink/70">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Guide() {
+  return (
+    <section className="border-y-2 border-ink bg-white">
+      <article className="container mx-auto px-6 max-w-3xl py-16 space-y-5 text-ink/85 leading-relaxed">
+        <h2 className="font-serif text-3xl md:text-4xl font-medium tracking-tight text-ink">
+          How to write a resume when you're just starting out
+        </h2>
+        <p>
+          Recruiters often skim a resume in under a minute, so a good one is short, clear and easy
+          to scan. For a first job, an internship or a career change, one page is almost always
+          enough.
+        </p>
+
+        <h3 className="font-semibold text-xl text-ink pt-2">What to include</h3>
+        <ul className="list-disc pl-6 space-y-2">
+          <li>
+            <strong>Contact details:</strong> name, city and state, phone, email and a LinkedIn
+            link. No full street address needed.
+          </li>
+          <li>
+            <strong>A short summary:</strong> two or three lines on who you are and the kind of role
+            you want. Career changers can use this to connect the old field to the new one.
+          </li>
+          <li>
+            <strong>Experience:</strong> jobs, internships, part-time work, volunteering and real
+            projects all count. List the most recent first.
+          </li>
+          <li>
+            <strong>Education:</strong> school, degree or program, and graduation year. Add relevant
+            courses or a strong GPA if you have little work experience.
+          </li>
+          <li>
+            <strong>Skills:</strong> the tools and abilities the jobs you want ask for, such as
+            Excel, Canva, customer service or Spanish.
+          </li>
+        </ul>
+
+        <h3 className="font-semibold text-xl text-ink pt-2">Write bullets that show results</h3>
+        <p>
+          Start each bullet with an action verb and say what changed because of you. "Answered
+          customer emails" becomes "Answered 40+ customer emails a day and cut reply time to under 2
+          hours". Use real numbers when you have them, and never invent them.
+        </p>
+
+        <h3 className="font-semibold text-xl text-ink pt-2">
+          Keep it readable for people and software
+        </h3>
+        <p>
+          Many employers use an applicant tracking system (ATS) to collect resumes. Stick to clear
+          section headings, a readable font and a text-based PDF, which is what this builder makes.
+          Then check that your resume uses the job's own words with our free{" "}
+          <Link
+            to="/tools/resume-keyword-checker"
+            className="underline underline-offset-4 hover:text-[var(--sun)]"
+          >
+            resume keyword checker
+          </Link>
+          .
+        </p>
+
+        <h3 className="font-semibold text-xl text-ink pt-2">One base resume, tailored copies</h3>
+        <p>
+          Keep this resume as your full base version. For each job you really want, make a copy that
+          leads with what that job asks for.{" "}
+          <Link
+            to="/tailor-resume"
+            className="underline underline-offset-4 hover:text-[var(--sun)]"
+          >
+            Tailor Resume
+          </Link>{" "}
+          does that with AI in about a minute, using only your real experience.
+        </p>
+      </article>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section className="container mx-auto px-6 max-w-3xl py-16">
+      <h2 className="font-serif text-3xl md:text-4xl font-medium tracking-tight">Questions</h2>
+      <Accordion type="single" collapsible className="mt-6">
+        {FAQ.map((f) => (
+          <AccordionItem key={f.q} value={f.q} className="border-b-2 border-ink/15">
+            <AccordionTrigger className="text-left text-base font-semibold">{f.q}</AccordionTrigger>
+            <AccordionContent className="text-ink/75 leading-relaxed">{f.a}</AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </section>
+  );
+}
+
+function TailorCta() {
+  const others = FREE_TOOLS.filter((t) => t.to !== "/resume-builder");
+  return (
+    <section className="bg-stars bg-[var(--deep-space)] text-cream border-t-2 border-ink">
+      <div className="container mx-auto px-6 max-w-5xl py-16 text-center">
+        <h2 className="font-serif text-3xl md:text-5xl font-medium tracking-tight">
+          Now <em className="text-[var(--butter)]">tailor it</em> to a job
+        </h2>
+        <p className="mt-3 text-cream/85 max-w-xl mx-auto">
+          Paste a job post and get your resume rewritten in that job's language, using only your
+          real experience. Your resume from this page comes with you.
+        </p>
+        <Link
+          to="/tailor-resume"
+          onClick={() => track("tool_cta_clicked", { tool: TOOL })}
+          className={cn(sunButton, "mt-7")}
+        >
+          <Sparkles className="size-4" aria-hidden /> Tailor my resume{" "}
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
+        {others.length > 0 && (
+          <ul className="mt-10 flex flex-wrap justify-center gap-4 text-sm">
+            {others.map((t) => (
+              <li key={t.to}>
+                <Link to={t.to} className="underline underline-offset-4 hover:text-[var(--sun)]">
+                  {t.name}
+                </Link>
               </li>
             ))}
           </ul>
-        </div>
-      )}
-      {tailored.gaps.length > 0 && (
-        <div className="rounded-2xl border-2 border-ink bg-[var(--bloom)]/40 p-4">
-          <p className="flex items-center gap-2 font-semibold text-sm">
-            <AlertCircle className="size-4" aria-hidden /> Worth addressing
-          </p>
-          <ul className="mt-2 space-y-1.5 text-sm text-ink/80">
-            {tailored.gaps.map((g) => (
-              <li key={g}>• {g}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function Toggle<T extends string>({
-  value,
-  onChange,
-  options,
-}: {
-  value: T;
-  onChange: (v: T) => void;
-  options: { value: T; label: string }[];
-}) {
-  return (
-    <div className="inline-flex rounded-lg border-2 border-ink bg-white p-1">
-      {options.map((o) => (
-        <button
-          key={o.value}
-          onClick={() => onChange(o.value)}
-          className={cn(
-            "px-4 py-1.5 text-sm rounded-md transition",
-            value === o.value
-              ? "bg-primary text-primary-foreground"
-              : "text-muted-foreground hover:text-foreground",
-          )}
-        >
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function PreviewScaled({ data, template }: { data: ResumeData; template: TemplateId }) {
-  return (
-    <div
-      className="origin-top-left"
-      style={{ transform: "scale(0.6)", width: 816, height: 1056 * 0.6 }}
-    >
-      <ResumeTemplate template={template} data={data} />
-    </div>
+        )}
+      </div>
+    </section>
   );
 }
