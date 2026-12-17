@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Logo as BrandLogo } from "@/components/Logo";
+import { SiteFooter } from "@/components/SiteFooter";
 import { ArrowRight, Check } from "lucide-react";
 import type React from "react";
 
@@ -431,29 +432,6 @@ function CTA() {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="border-t-2 border-ink bg-cream">
-      <div className="container mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
-        <p className="text-ink/60">
-          <BrandLogo size={22} className="text-ink align-middle" /> · © {new Date().getFullYear()}
-        </p>
-        <div className="flex gap-6">
-          <Link to="/tools" className={navLink}>
-            Free tools
-          </Link>
-          <Link to="/pricing" className={navLink}>
-            Pricing
-          </Link>
-          <Link to="/login" className={navLink}>
-            Sign in
-          </Link>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
 function Landing() {
   return (
     <div className="min-h-screen bg-cream text-ink">
@@ -465,7 +443,7 @@ function Landing() {
         <PricingTeaser />
         <CTA />
       </main>
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }

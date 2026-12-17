@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import type React from "react";
 import { Logo } from "@/components/Logo";
+import { SiteFooter } from "@/components/SiteFooter";
 
-/** Header and footer for the free tool pages (/tools/*), matching the homepage. */
+/** Header and footer for the free tool pages (/tools/*), /about and /careers, matching the homepage. */
 
 const navLink =
   "transition-colors hover:text-[var(--sun)] focus-visible:outline-none focus-visible:underline underline-offset-4";
@@ -48,27 +49,7 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main>{children}</main>
-      <footer className="border-t-2 border-ink bg-cream">
-        <div className="container mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
-          <p className="text-ink/60">
-            <Logo size={22} className="text-ink align-middle" /> · © {new Date().getFullYear()}
-          </p>
-          <div className="flex flex-wrap justify-center gap-6">
-            <Link to="/tools" className={navLink}>
-              Free tools
-            </Link>
-            <Link to="/resume-builder" className={navLink}>
-              Resume Builder
-            </Link>
-            <Link to="/pricing" className={navLink}>
-              Pricing
-            </Link>
-            <Link to="/login" className={navLink}>
-              Sign in
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

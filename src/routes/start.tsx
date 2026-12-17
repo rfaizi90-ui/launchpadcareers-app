@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Download, FileText, Sparkles } from "lucide-react";
 import type React from "react";
 import { Logo } from "@/components/Logo";
+import { SiteFooter } from "@/components/SiteFooter";
 import {
   Accordion,
   AccordionContent,
@@ -236,16 +237,7 @@ function StartPage() {
         </section>
       </main>
 
-      <footer className="border-t-2 border-ink bg-cream">
-        <div className="container mx-auto px-6 py-10 flex flex-wrap items-center justify-between gap-4 text-sm text-ink/60">
-          <span>
-            <Logo size={22} className="text-ink align-middle" /> · © {new Date().getFullYear()}
-          </span>
-          <Link to="/pricing" className="transition-colors hover:text-[var(--sun)]">
-            Pricing
-          </Link>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
