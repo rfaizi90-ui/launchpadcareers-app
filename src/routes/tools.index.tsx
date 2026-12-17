@@ -15,6 +15,8 @@ export const Route = createFileRoute("/tools/")({
       { property: "og:title", content: "Free Resume and Job Search Tools" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: PAGE_URL },
+      { property: "og:image", content: "https://launchpadcareers.app/og/tools.png" },
+      { name: "twitter:image", content: "https://launchpadcareers.app/og/tools.png" },
     ],
     links: [{ rel: "canonical", href: PAGE_URL }],
   }),

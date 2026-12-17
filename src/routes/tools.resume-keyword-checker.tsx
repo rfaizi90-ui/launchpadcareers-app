@@ -57,6 +57,14 @@ export const Route = createFileRoute("/tools/resume-keyword-checker")({
         content: "See which keywords from the job post your resume is missing. Free, no sign-up.",
       },
       { property: "og:url", content: PAGE_URL },
+      {
+        property: "og:image",
+        content: "https://launchpadcareers.app/og/resume-keyword-checker.png",
+      },
+      {
+        name: "twitter:image",
+        content: "https://launchpadcareers.app/og/resume-keyword-checker.png",
+      },
       { name: "twitter:title", content: "Free Resume Keyword Checker" },
       {
         name: "twitter:description",

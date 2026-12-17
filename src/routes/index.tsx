@@ -293,6 +293,89 @@ function OnePlace() {
   );
 }
 
+const freeTools: {
+  to: "/resume-builder" | "/tools/resume-keyword-checker" | "/tailor-resume";
+  img: string;
+  bg: string;
+  title: string;
+  body: string;
+  tag: string;
+}[] = [
+  {
+    to: "/resume-builder",
+    img: "/brand/spot/resume.svg",
+    bg: "bg-[var(--sky)]/30",
+    title: "Resume builder",
+    body: "Fill in your details, pick from 6 templates and download a PDF.",
+    tag: "No sign-up",
+  },
+  {
+    to: "/tools/resume-keyword-checker",
+    img: "/brand/spot/search.svg",
+    bg: "bg-[var(--mint)]/40",
+    title: "Keyword checker",
+    body: "See which keywords from a job post your resume is missing.",
+    tag: "No sign-up",
+  },
+  {
+    to: "/tailor-resume",
+    img: "/brand/spot/stars.svg",
+    bg: "bg-[var(--butter)]/60",
+    title: "Tailor your resume",
+    body: "Paste a job post and get your resume rewritten for it with AI.",
+    tag: "1 free a day",
+  },
+];
+
+function FreeTools() {
+  return (
+    <section className="border-t-2 border-ink bg-white">
+      <div className="container mx-auto px-6 py-20 md:py-24">
+        <SectionLabel className="text-center text-ink/60">Free tools</SectionLabel>
+        <h2 className="mt-3 text-center font-serif text-4xl md:text-5xl font-medium tracking-tight">
+          Start with a <em className="text-[#c4321a]">free tool</em>
+        </h2>
+        <p className="mt-4 text-center text-ink/70 max-w-xl mx-auto">
+          No account needed to try them. Your work carries over if you sign up later.
+        </p>
+        <ul className="mt-12 grid gap-5 md:grid-cols-3 max-w-5xl mx-auto">
+          {freeTools.map((t) => (
+            <li key={t.to}>
+              <Link
+                to={t.to}
+                className="lift group flex h-full flex-col rounded-[28px] border-2 border-ink bg-cream p-7 hover:shadow-[0_8px_0_-2px_var(--ink)]"
+              >
+                <div className="flex items-center justify-between">
+                  <span
+                    className={`grid size-16 place-items-center rounded-full border-2 border-ink ${t.bg}`}
+                  >
+                    <img
+                      src={t.img}
+                      alt=""
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      className="h-auto w-10"
+                    />
+                  </span>
+                  <span className="rounded-full border-[1.5px] border-ink bg-white px-2.5 py-0.5 text-[11px] font-bold">
+                    {t.tag}
+                  </span>
+                </div>
+                <h3 className="mt-5 font-serif text-2xl font-medium">{t.title}</h3>
+                <p className="mt-1.5 flex-1 text-[15px] leading-relaxed text-ink/75">{t.body}</p>
+                <span className="mt-5 inline-flex items-center gap-1.5 font-semibold group-hover:text-[var(--sun)]">
+                  Try it free <ArrowRight className="size-4" aria-hidden />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function PricingTeaser() {
   return (
     <section className="bg-[var(--butter)] border-y-2 border-ink">
@@ -399,6 +482,7 @@ function Landing() {
         <Hero />
         <HowItWorks />
         <OnePlace />
+        <FreeTools />
         <PricingTeaser />
         <CTA />
       </main>

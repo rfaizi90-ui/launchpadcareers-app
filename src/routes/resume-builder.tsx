@@ -63,6 +63,8 @@ export const Route = createFileRoute("/resume-builder")({
         content: "Make a resume, pick a template and download a PDF. Free, no sign-up.",
       },
       { property: "og:url", content: PAGE_URL },
+      { property: "og:image", content: "https://launchpadcareers.app/og/resume-builder.png" },
+      { name: "twitter:image", content: "https://launchpadcareers.app/og/resume-builder.png" },
     ],
     links: [{ rel: "canonical", href: PAGE_URL }],
     scripts: [
