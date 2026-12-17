@@ -66,6 +66,8 @@ export const Route = createFileRoute("/tailor-resume")({
         content: "Paste a job post, get a resume written for it in about a minute. Free to start.",
       },
       { property: "og:url", content: PAGE_URL },
+      { property: "og:image", content: "https://launchpadcareers.app/og/tailor-resume.png" },
+      { name: "twitter:image", content: "https://launchpadcareers.app/og/tailor-resume.png" },
     ],
     links: [{ rel: "canonical", href: PAGE_URL }],
   }),
